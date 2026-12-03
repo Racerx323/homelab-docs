@@ -240,6 +240,56 @@ model request. Its notification helper attempts a macOS-specific command and
 ignores errors; Linux desktop notifications were not demonstrated. Automatic
 guard execution in a fresh IDE session was not independently requalified here.
 
+## Retrieval markers reappearing
+
+On December 2, 2026, the installed Headroom 0.44.0 wrapper detector recognized
+literal retrieval calls inside `functions.exec`, but not computed dispatch such
+as `tools[load('retrieve')]` or `tools[t.name]`. The latter returned the original
+text to JavaScript, then allowed it to be compressed again when emitted into
+the conversation. This looked like failed retrieval even though the stored
+content was intact.
+
+Use the literal tool name and emit the recovered text in the same call:
+
+```javascript
+const result = await tools.mcp__headroom__headroom_retrieve({hash: "HASH"});
+const payload = JSON.parse(result.content.find(item => item.type === "text").text);
+text(payload.original_content);
+```
+
+Check for tool errors and inspect the payload before concluding retrieval failed.
+If the displayed output is another marker, compare the returned
+`original_content` with the source inside the execution cell and report the
+comparison separately. Do not print the entire tool wrapper repeatedly or emit
+stored content later without a recognizable retrieval call. A bounded excerpt
+can be emitted during the literal retrieval call when only that excerpt is needed.
+
+Qualification recovered 12,511 characters through the literal call and verified
+exact equality with the local source. Native wrapper checks protected literal
+calls, including parsing before emission, and did not protect computed dispatch.
+These checks establish the observed invocation distinction; they do not guarantee
+every future runtime or output path behaves identically.
+
+The November 21 optimizer log identified `headroom learn --agent codex` as the
+producer of the faulty Tool Discovery recommendation in `$HOME/.codex/AGENTS.md`.
+Learning analyzes sessions; the writer reuses recommendations from the existing
+generated block. There was no separate editable pattern file for this rule.
+
+On December 2, the corrected Tool Discovery recommendation was supplied directly
+to the installed `headroom.learn.writer.CodexWriter`. Its dry run preserved the
+other eight lessons; applying it matched the preview. This regenerated the block
+through its owner without editing vendor code or rerunning session-wide analysis.
+The temporary personal and workspace overrides were then removed. Corrected
+recommendation input, before/after copies and verification are retained in local
+evidence under `homelab-docs/analysis/headroom-retrieval-learning-20261202`.
+
+The writer carries forward sections absent from a new learning result and replaces
+same-named sections when new recommendations are supplied. Future optimization
+can therefore change this rule again. Review its preview before applying: Tool
+Discovery must retain literal retrieval and must not recommend computed dispatch.
+Repeat the native wrapper check after a runtime upgrade. No runtime restart,
+compression disablement, or deployment replay was needed for this correction.
+
 ## Windows Headroom and WSL networking
 
 **Observed:** Windows `.wslconfig` requests `networkingMode=Mirrored`, with

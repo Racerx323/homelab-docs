@@ -474,13 +474,16 @@ adoption and required-check enforcement are separate follow-up changes.
 #### homelab-ntp adoption
 
 On December 9, 2026, local review confirmed an existing repository-only workflow
-and README badge in `homelab-ntp`. The local revision pins the action and npm
+and README badge in `homelab-ntp`. The workflow pins the action and npm
 CLI to 1.12.3, matching the installed WSL CLI. From the repository root, run
 `harness-score . --gate maturity --min-level 0`. Run its publication safeguards with
 `node --test .github/tests/harness-score-workflow.test.cjs` from that checkout.
-The public repository already has a `badges` branch containing the SVG.
-Live CI, publication, and README rendering for the revised safeguards await
-qualification after publication.
+The [pull-request scan](https://github.com/Racerx323/homelab-ntp/actions/runs/48404159799)
+skipped badge publication. After merge, the
+[main run](https://github.com/Racerx323/homelab-ntp/actions/runs/48404418159)
+scored commit `50e2102b` at L2 (71/108, 66%) and published its badge.
+The hosted SVG matched the run artifact byte for byte. GitHub's rendered README
+linked the badge to the workflow.
 
 #### Editor and agent integration
 

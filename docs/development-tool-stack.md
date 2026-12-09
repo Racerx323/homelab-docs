@@ -372,7 +372,7 @@ for command options.
 | Codex CLI | 0.160.0 (WSL, October 4) | Repository-aware implementation and troubleshooting |
 | GitHub Copilot CLI | 1.0.91 (runtime version verified October 4) | Command-line development assistance |
 | CodeRabbit CLI | 0.7.6 | AI review of local changes and committed ranges |
-| harness-score | 1.8.3 (WSL, October 22) | Deterministic repository harness-maturity audit; initial CI pilot in `frame-and-sample` |
+| harness-score | 1.12.3 (WSL, December 9) | Deterministic repository harness-maturity audit; initial CI pilot in `frame-and-sample` |
 | vexp CLI | 3.3.2 | Local multi-repository context, impact analysis, and completion checks |
 | LikeC4 CLI | 1.59.4 (WSL); CI pins 1.59.1 | Architecture-as-code modeling, validation, previews, and model queries |
 | Erode CLI | 0.11.0 (package metadata) | AI-assisted comparison of code changes with the LikeC4 model |
@@ -396,7 +396,7 @@ and scores context, skills, hooks, sensors, CI, and hygiene. The installed WSL
 CLI was verified as 1.8.3 on October 22, 2026. The scanner makes no model or
 network requests; obtaining the npm package still requires registry access.
 
-Run from the individual repository root, using the same version as CI:
+The October 22 pilot used this command from the repository root:
 
 ```bash
 npx --yes harness-score@1.8.3 . --gate maturity --min-level 0
@@ -470,6 +470,20 @@ update the action SHA and npm version together. Repeat the clean-snapshot scan
 and publication tests; compare maturity-model changes before changing any gate.
 Choose a minimum level after reviewing the pilot results. Broader repository
 adoption and required-check enforcement are separate follow-up changes.
+
+#### homelab-ntp adoption
+
+On December 9, 2026, local review confirmed an existing repository-only workflow
+and README badge in `homelab-ntp`. The workflow pins the action and npm
+CLI to 1.12.3, matching the installed WSL CLI. From the repository root, run
+`harness-score . --gate maturity --min-level 0`. Run its publication safeguards with
+`node --test .github/tests/harness-score-workflow.test.cjs` from that checkout.
+The [pull-request scan](https://github.com/Racerx323/homelab-ntp/actions/runs/48404159799)
+skipped badge publication. After merge, the
+[main run](https://github.com/Racerx323/homelab-ntp/actions/runs/48404418159)
+scored commit `50e2102b` at L2 (71/108, 66%) and published its badge.
+The hosted SVG matched the run artifact byte for byte. GitHub's rendered README
+linked the badge to the workflow.
 
 #### Editor and agent integration
 
@@ -1271,7 +1285,7 @@ complete test suite was executed.
 | `homelab-monitoring-observability` | Apache and Munin configuration documentation | Shared checks plus the Munin scaffold hook |
 | `homelab-network` | Network documentation and repository scaffolding | Shared checks for applicable files |
 | `homelab-notification` | Bash, Podman Compose YAML, JSON examples, service configuration | Compose schemas, lifecycle/update policy hooks, and manual or scheduled Trivy image scans |
-| `homelab-ntp` | NTPsec documentation and configuration scaffolding | Shared checks plus offline NTP baseline validation |
+| `homelab-ntp` | NTPsec documentation and configuration scaffolding | Shared checks plus offline NTP baseline validation. December 9 local review confirmed Harness Score CI and badge safeguards |
 | `homelab-scripts` | PowerShell, registry files, Task Scheduler XML, Markdown | Pester 5 on Windows plus baseline validation |
 | `homelab-server-configs` | Server configuration, inventory, and Nautobot automation | Shared checks; shell/deployment policies, Nautobot and Backblaze schemas, offline contract regressions, and Ansible syntax checks |
 | `homelab-terraform` | Terraform HCL and Markdown | Terraform, TFLint, terraform-docs, and Trivy CI |

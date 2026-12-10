@@ -7,8 +7,8 @@ model {
         dnsRepository "homelab-dns"
         proxyRepository "homelab-server-configs"
       }
-      link https://github.com/Racerx323/homelab-dns "DNS and Keepalived source"
-      link https://github.com/Racerx323/homelab-server-configs "Caddy and synchronization source"
+      link https://github.com/Racerx323/homelab-dns "DNS source"
+      link https://github.com/Racerx323/homelab-server-configs "Keepalived, Caddy and synchronization source"
 
       ownershipGroup = service "PIHOLE_DUALSTACK" {
         description "One Keepalived sync group controlling the DNS and Proxy IPv4 and IPv6 VIPs as a coupled ownership unit."
@@ -170,8 +170,8 @@ model {
   homelab.dnsPlatform.node2.notificationQueue -[routes]-> homelab.dnsPlatform.node2.notificationWorker "path and timer activation"
   homelab.dnsPlatform.node2.notificationWorker -[notifies]-> homelab.notificationPlatform.appriseApi "bounded at-least-once delivery"
 
-  portfolio.dnsRepo -[configures]-> homelab.dnsPlatform.node1.keepalived "Keepalived and DNS sources"
-  portfolio.dnsRepo -[configures]-> homelab.dnsPlatform.node2.keepalived "Keepalived and DNS sources"
+  portfolio.serverConfigsRepo -[configures]-> homelab.dnsPlatform.node1.keepalived "Keepalived configuration"
+  portfolio.serverConfigsRepo -[configures]-> homelab.dnsPlatform.node2.keepalived "Keepalived configuration"
   portfolio.dnsRepo -[configures]-> homelab.dnsPlatform.node1.unbound "resolver and local-zone sources"
   portfolio.dnsRepo -[configures]-> homelab.dnsPlatform.node2.unbound "resolver and local-zone sources"
   portfolio.serverConfigsRepo -[configures]-> homelab.dnsPlatform.node1.caddy "Caddy, synchronization, and notification client"

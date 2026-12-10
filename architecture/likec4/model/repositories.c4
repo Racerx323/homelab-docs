@@ -14,7 +14,7 @@ model {
     }
     dnsRepo = repository "homelab-dns" {
       #repository #homelab
-      description "Highly available Pi-hole, Unbound, and Keepalived DNS configuration, plus the Nebula-Sync installer."
+      description "Highly available Pi-hole and Unbound DNS configuration, plus the Nebula-Sync installer."
       link https://github.com/Racerx323/homelab-dns "GitHub"
     }
     notificationRepo = repository "homelab-notification" {
@@ -39,7 +39,7 @@ model {
     }
     serverConfigsRepo = repository "homelab-server-configs" {
       #repository #homelab
-      description "Server configuration, Podman Compose workloads, and infrastructure automation."
+      description "Server configuration including Keepalived and msmtp, Podman Compose workloads, and infrastructure automation."
       link https://github.com/Racerx323/homelab-server-configs "GitHub"
     }
     terraformRepo = repository "homelab-terraform" {

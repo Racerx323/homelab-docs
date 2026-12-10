@@ -106,11 +106,11 @@ version-controlled architecture data.
 | --- | --- | --- |
 | [`homelab-docs`](https://github.com/Racerx323/homelab-docs) | Central documentation and development-tool inventory | Active |
 | [`homelab-network`](https://github.com/Racerx323/homelab-network) | UniFi topology, hardware, VLANs, and LoRaWAN notes | Documented |
-| [`homelab-dns`](https://github.com/Racerx323/homelab-dns) | Pi-hole, Unbound, Keepalived, and DNS support tools | Configuration and guides |
+| [`homelab-dns`](https://github.com/Racerx323/homelab-dns) | Pi-hole, Unbound, and DNS support tools | Configuration and guides |
 | [`homelab-notification`](https://github.com/Racerx323/homelab-notification) | Podman deployment of Apprise API and optional Mailrise | Deployable |
 | [`homelab-ntp`](https://github.com/Racerx323/homelab-ntp) | NTPsec server and client configuration | Scaffolded |
 | [`homelab-monitoring-observability`](https://github.com/Racerx323/homelab-monitoring-observability) | Monitoring service configuration | Scaffolded |
-| [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Webmin, watchdog, and server configuration | Scaffolded |
+| [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Keepalived, msmtp, Webmin, watchdog, and server configuration | Configuration and guides |
 | [`homelab-terraform`](https://github.com/Racerx323/homelab-terraform) | Infrastructure-as-code environments and reusable modules | Scaffolded |
 | [`homelab-scripts`](https://github.com/Racerx323/homelab-scripts) | Windows and WSL administration and automation | Active |
 

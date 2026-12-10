@@ -38,7 +38,7 @@ and implementation status are:
 - **DNS:** Highly available Pi-hole, Unbound, and Keepalived design
 - **Notifications:** Apprise API with optional Mailrise SMTP relay
 - **Time synchronization:** NTPsec server and client scaffolding
-- **Automation:** Terraform, Bash, PowerShell 7, Windows registry files, and
+- **Automation:** Bash, PowerShell 7, Windows registry files, and
   Task Scheduler templates
 
 <!--- ## 💻 Hardware Inventory
@@ -62,8 +62,6 @@ future implementation; the repository ecosystem table identifies that scope.
 ### Core Infrastructure
 
 - **Hypervisor:** Not currently chosen or documented.
-- **Terraform:** Provides infrastructure-as-code environments and reusable
-  modules.
 - **[Podman](https://podman.io/):** Runs containers without requiring a central
   daemon and supports rootful or rootless systemd-managed services.
 - **[Caddy](https://caddyserver.com/):** Provides reverse proxying and automatic
@@ -111,7 +109,6 @@ version-controlled architecture data.
 | [`homelab-ntp`](https://github.com/Racerx323/homelab-ntp) | NTPsec server and client configuration | Scaffolded |
 | [`homelab-monitoring-observability`](https://github.com/Racerx323/homelab-monitoring-observability) | Monitoring service configuration | Scaffolded |
 | [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Apache2, Keepalived, msmtp, Webmin, watchdog, and server configuration | Configuration and guides |
-| [`homelab-terraform`](https://github.com/Racerx323/homelab-terraform) | Infrastructure-as-code environments and reusable modules | Scaffolded |
 | [`homelab-scripts`](https://github.com/Racerx323/homelab-scripts) | Windows and WSL administration and automation | Active |
 
 ## 📁 Repository Structure
@@ -200,8 +197,6 @@ validation coverage. Detailed setup is documented in:
 ## 🗺️ Future Goals & Roadmap
 
 - [ ] Select and document the hypervisor platform.
-- [ ] Replace the empty Terraform environments and modules with reviewed,
-  environment-specific infrastructure definitions.
 - [ ] Add version-controlled Caddy configuration and deployment guidance.
 - [ ] Expand Podman deployment patterns to additional suitable services.
 - [ ] Populate the NTPsec, monitoring, and server-configuration scaffolds.

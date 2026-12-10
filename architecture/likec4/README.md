@@ -17,7 +17,7 @@ deployment topology.
 - `notification-flow`: persistent local enqueue and at-least-once Apprise delivery
 - `notification-platform`: remote Apprise API and Mailrise platform
 - `observability`: Prometheus, Grafana, Alertmanager, exporters, and independent optional Munin
-- `provisioning-and-operations`: Terraform, server configuration, scripts, and sync automation
+- `provisioning-and-operations`: server configuration, scripts, and sync automation
 - `deployment-homelab`: complete physical deployment
 - `reverse-proxy-deployment`: both HA nodes, Caddy and lsyncd instances, coupled VIPs, and Apprise API
 - `dns-ha-dot-query`, `dns-ha-upgrade`, `dns-failover`, `alert-delivery`, and `pi-hole-sync`: supporting sequence views
@@ -86,8 +86,6 @@ Run the interactive viewer from the project directory:
 likec4 start .
 ```
 
-The NTP deployment and the boundary between `homelab-terraform` and
-`homelab-server-configs` remain conservative because their current READMEs do
-not provide a complete topology. Alertmanager retains its documented direct
+The NTP deployment model remains conservative because the current README does not provide a complete topology. Alertmanager retains its documented direct
 receiver integrations; no Alertmanager-to-Apprise relationship is asserted
 without configuration evidence.

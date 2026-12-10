@@ -2,14 +2,10 @@ model {
   extend homelab {
     automation = system "Provisioning and Operations" {
       #operations
-      description "Infrastructure provisioning, host configuration, workstation utilities, and Pi-hole synchronization."
+      description "Host configuration, workstation utilities, and Pi-hole synchronization."
 
-      terraform = automation "Terraform Provisioner" {
-        metadata { repository "homelab-terraform"; evidence "VMs and networks are documented; provider details remain unspecified" }
-        link https://github.com/Racerx323/homelab-terraform "Source repository"
-      }
       serverConfiguration = automation "Server Configuration Automation" {
-        metadata { repository "homelab-server-configs"; evidence "Terraform, Docker Compose, Bash, and PowerShell" }
+        metadata { repository "homelab-server-configs"; evidence "Podman Compose, Bash, and PowerShell" }
         link https://github.com/Racerx323/homelab-server-configs "Source repository"
       }
       windowsWslScripts = automation "Windows and WSL Utilities" {
@@ -27,10 +23,7 @@ model {
     }
   }
 
-  operator -[uses]-> homelab.automation.terraform "applies infrastructure changes"
   operator -[uses]-> homelab.automation.serverConfiguration "configures hosts and workloads"
-  homelab.automation.terraform -[provisions]-> homelab.networkPlatform "provisions network resources where supported"
-  homelab.automation.terraform -[provisions]-> homelab.dnsPlatform "provisions VM capacity where supported"
   homelab.automation.serverConfiguration -[configures]-> homelab.observability "deploys container configuration"
   homelab.automation.serverConfiguration -[configures]-> homelab.notificationPlatform "deploys service configuration"
   homelab.automation.windowsWslScripts -[notifies]-> homelab.notificationPlatform.appriseApi "WSL repository sync status"

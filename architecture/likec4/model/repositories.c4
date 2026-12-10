@@ -42,11 +42,6 @@ model {
       description "Server configuration including Keepalived and msmtp, Podman Compose workloads, and infrastructure automation."
       link https://github.com/Racerx323/homelab-server-configs "GitHub"
     }
-    terraformRepo = repository "homelab-terraform" {
-      #repository #homelab
-      description "Terraform configurations for VMs, networks, and related infrastructure."
-      link https://github.com/Racerx323/homelab-terraform "GitHub"
-    }
     mediaRepo = repository "frame-and-sample" {
       #repository #optional
       description "Independent knowledge base for live video production, capture, audio, NDI, OBS, and Wirecast."
@@ -62,8 +57,6 @@ model {
   portfolio.docsRepo -[documents]-> portfolio.ntpRepo
   portfolio.docsRepo -[documents]-> portfolio.scriptsRepo
   portfolio.docsRepo -[documents]-> portfolio.serverConfigsRepo
-  portfolio.docsRepo -[documents]-> portfolio.terraformRepo
-  portfolio.terraformRepo -[provisions]-> portfolio.serverConfigsRepo "provides infrastructure for"
   portfolio.serverConfigsRepo -[configures]-> portfolio.observabilityRepo "hosts and configures workloads"
   portfolio.scriptsRepo -[uses]-> portfolio.notificationRepo "sends WSL sync notifications"
   portfolio.networkRepo -[hosts]-> portfolio.dnsRepo "provides network connectivity"

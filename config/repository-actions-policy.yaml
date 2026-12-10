@@ -27,9 +27,6 @@ profiles:
   powershell:
     required_workflows:
       - .github/workflows/windows-powershell-tests.yml
-  terraform:
-    required_workflows:
-      - .github/workflows/terraform.yml
 
 repositories:
   frame-and-sample:
@@ -68,7 +65,3 @@ repositories:
     default_branch: main
     visibility: public
     profiles: [baseline]
-  homelab-terraform:
-    default_branch: main
-    visibility: public
-    profiles: [baseline, terraform]

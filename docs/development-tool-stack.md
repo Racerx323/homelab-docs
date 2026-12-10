@@ -244,8 +244,6 @@ pull-request coverage are governed by
 Gitleaks runs on every pre-commit invocation. Trivy usage is repository
 specific:
 
-- `homelab-terraform` scans Terraform configuration for high and critical
-  findings.
 - `homelab-notification` provides manual scans for the Apprise API and Mailrise
   container images.
 
@@ -267,21 +265,6 @@ skopeo inspect docker://docker.io/library/alpine:latest
 | TFLint | 0.63.1 | Finds Terraform errors and provider-specific problems |
 | terraform-docs | 0.24.0 | Generates module input and output documentation |
 | Trivy | 0.75.0 | Scans infrastructure-as-code configuration |
-
-Use this local validation sequence from `homelab-terraform`:
-
-```bash
-terraform fmt -check -recursive
-terraform init -backend=false
-terraform validate
-tflint --recursive
-terraform-docs markdown table .
-trivy config --exit-code 1 --severity HIGH,CRITICAL .
-pre-commit run --all-files
-```
-
-Do not run `terraform apply` as part of routine validation. Review a saved plan
-before making infrastructure changes.
 
 ## Configuration management and orchestration
 
@@ -946,7 +929,7 @@ coderabbit review --plain
 The CLI is sufficient for terminal and Codex review workflows; a VS Code
 extension is optional.
 
-The eleven surveyed local checkouts have `.coderabbit.yaml` files that inherit
+The ten checkouts listed below have `.coderabbit.yaml` files that inherit
 CodeRabbit organization settings and apply the shared draft-first policy:
 
 - automatic reviews remain enabled for ready pull requests;
@@ -1268,11 +1251,10 @@ Python/jq-wrapper package named `yq`.
 
 ## Repository validation coverage
 
-The October 4 local survey read hook IDs, workflow files, and shared workflow
-references from eleven checkouts. Each configures ShellCheck, shfmt,
+The ten checkouts listed below configure ShellCheck, shfmt,
 markdownlint-cli2, yamllint, actionlint, GitHub issue-form and Compose schema
 validation, JSON parsing, and Gitleaks. A hook runs only when its file filters or
-stage apply. All eleven configure the shared baseline validation workflow.
+stage apply. All ten configure the shared baseline validation workflow.
 
 The table records configured coverage; it does not claim every repository's
 complete test suite was executed.
@@ -1288,7 +1270,6 @@ complete test suite was executed.
 | `homelab-ntp` | NTPsec documentation and configuration scaffolding | Shared checks plus offline NTP baseline validation. December 9 local review confirmed Harness Score CI and badge safeguards |
 | `homelab-scripts` | PowerShell, registry files, Task Scheduler XML, Markdown | Pester 5 on Windows plus baseline validation |
 | `homelab-server-configs` | Apache vhosts, server configuration, inventory, and Nautobot automation | Shared checks; shell/deployment policies, Nautobot and Backblaze schemas, offline contract regressions, and Ansible syntax checks |
-| `homelab-terraform` | Terraform HCL and Markdown | Terraform, TFLint, terraform-docs, and Trivy CI |
 | `personal-codex-skills` | Standalone skill sources, evaluation fixtures, and maintenance helpers | Shared baseline workflow; manual skill metadata and browser lifecycle evaluations |
 
 The PowerShell workflow is intentionally path-filtered to the two Windows tool

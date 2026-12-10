@@ -172,7 +172,7 @@ codex
 Starting Codex in another repository selects that repository automatically:
 
 ```bash
-cd /home/aaron/code/homelab-terraform
+cd /home/aaron/code/homelab-docs
 codex
 ```
 

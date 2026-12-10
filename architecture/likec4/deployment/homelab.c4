@@ -76,7 +76,6 @@ deployment {
 
     managementZone = zone "Management Workstation" {
       operatorWorkstation = workstation "Operator Workstation" {
-        terraform = instanceOf homelab.automation.terraform
         serverConfiguration = instanceOf homelab.automation.serverConfiguration
         windowsWslScripts = instanceOf homelab.automation.windowsWslScripts
       }

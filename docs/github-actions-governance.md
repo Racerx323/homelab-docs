@@ -34,7 +34,6 @@ pre-commit hook, and any workflows required by its assigned profiles.
 | Mermaid and LikeC4 | `homelab-docs` |
 | Container security | `homelab-notification` |
 | PowerShell | `homelab-scripts` |
-| Terraform | `homelab-terraform` |
 
 The reusable baseline is pinned to the immutable commit recorded in
 `config/repository-actions-policy.yaml`. The remote audit was verified on July
@@ -47,8 +46,7 @@ result does not validate the revised manifest.
 The reusable baseline installs the versions recorded in
 [Development Tool Stack](development-tool-stack.md) and runs the common local
 pre-commit hook IDs. It also scans repository history with Gitleaks. Specialized
-checks such as Bats, LikeC4, Mermaid, Pester, container-image scans, and
-Terraform validation stay in repository-specific workflows.
+checks such as Bats, LikeC4, Mermaid, Pester, and container-image scans stay in repository-specific workflows.
 
 Caller workflows reference the reusable workflow by a full 40-character commit
 SHA. A central workflow update therefore has no effect on callers until its new

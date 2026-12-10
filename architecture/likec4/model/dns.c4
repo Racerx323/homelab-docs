@@ -43,7 +43,7 @@ model {
         lighttpd = service "lighttpd 1.4.69" {
           metadata { owner "Debian package plus accepted transformation" }
         }
-        caddy = service "Caddy 2.11.4" {
+        caddy = service "Caddy" {
           metadata { owner "homelab-server-configs" }
         }
         webHealthMonitor = service "Pi-hole web monitor" {
@@ -79,7 +79,7 @@ model {
         lighttpd = service "lighttpd 1.4.69" {
           metadata { owner "Debian package plus accepted transformation" }
         }
-        caddy = service "Caddy 2.11.4" {
+        caddy = service "Caddy" {
           metadata { owner "homelab-server-configs" }
         }
         webHealthMonitor = service "Pi-hole web monitor" {

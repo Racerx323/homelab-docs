@@ -6,10 +6,10 @@ questions, and Serena for targeted symbol reads, references, and edits.
 
 ## Installed state
 
-On November 3, 2026, the owner authorized the upstream upgrade. uv installed
-`serena-agent==2.1.0` with Python 3.13.16 into its separate tool environment.
-GitHub and PyPI were checked again immediately before installation; both still
-identified 2.1.0 as latest stable. Headroom's 1.7.0 environment was retained.
+Codex uses the standalone uv installation of `serena-agent==2.1.0` on Python
+3.13.16. On December 10, 2026, GitHub and PyPI both listed 2.1.0 as the latest
+stable release. A fresh MCP connection through the saved Codex registration
+reported 2.1.0 and exposed the REPL interface.
 
 | Component | Current selection |
 | --- | --- |
@@ -65,67 +65,14 @@ The initial post-reload hook check found no registered Serena hooks, and
 authorized the two adapted reminders documented below. The upstream
 `serena-hooks` executable remains installed but is not used by those reminders.
 
-## Before migration
-
-The November 3, 2026 inspection found:
-
-| Component | Observed state |
-| --- | --- |
-| Headroom Desktop | Ubuntu package 0.9.55 |
-| Serena | `serena-agent` 1.7.0, installed by pip in `$HOME/.local/share/Headroom/headroom/serena-venv` |
-| Python | Managed environment uses Python 3.12 |
-| Codex registration | `$HOME/.codex/config.toml`, server name `serena`, absolute managed `bin/serena` command |
-| Launch arguments | `start-mcp-server --project-from-cwd --context codex --open-web-dashboard False` |
-| Language-server runner | Registration sets `UVX=/home/aaron/.local/bin/uvx`; standalone uv/uvx 0.12.23 |
-| Bundled uv | Not installed in the existing Serena environment |
-| Headroom receipt | `$HOME/.local/share/Headroom/headroom/tools/serena.json`: enabled, version 1.7.0 |
-| Global configuration | `$HOME/.serena/serena_config.yml`; registered projects and language-server settings |
-| Repository configuration | `.serena/project.yml`; homelab-docs selects `bash`, `yaml`, and `markdown` |
-| Project data | `.serena` under each repository; includes memories and generated caches |
-
-This installation is upstream Serena with Headroom-managed integration, rather
-than a modified Serena fork. All 205 installed files under `serena/` and
-`solidlsp/` matched the official PyPI 1.7.0 wheel byte for byte, with no missing
-or additional non-bytecode files. All 222 hashed installed RECORD entries also
-matched. No direct-URL/editable-install metadata was present. This comparison
-covers Serena's package files, not every third-party dependency or live process.
-
-The reference wheel's SHA-256 was
-`6dbf1459670d96fb0595f84932adef34260a6fe14ba5135b901fdb3c8c76e891`,
-verified against PyPI metadata before comparison.
-
-GitHub's latest-release API and PyPI both identified **2.1.0** as latest stable,
-published October 19, 2026. The 2.1.0 package accepts Python `>=3.11,<3.15`;
-the upstream installation guide selects Python 3.13. The reference 2.1.0 wheel
-matched PyPI SHA-256
-`cc6ae542c39b4de5d98cdf35a4ceb0b551f316c5f22e9d0f0b0c5f35d6b95d87`.
-Recheck releases at each upgrade; these are dated observations.
-
-The initial inspection downloaded reference artifacts into `/tmp` and compared
-source and metadata. The later authorized upgrade is recorded above. The earlier 1.7.0
-Python symbol-query qualification is recorded in the
-[development tool inventory](development-tool-stack.md#serena-installation-and-wsl-ipv4-workaround).
-
 ## Ownership and update choice
 
-Headroom Desktop's tagged 0.9.55 installer source still pins Linux Serena to
-1.7.0 and bundled uv to 0.12.23. Its install/update path retires the old
-environment, creates a clean environment, installs those pins, runs `--help`,
-refreshes registration, and applies dashboard/global Git-ignore integration.
-An Update action can therefore repair the missing bundled uvx while retaining
-Serena 1.7.0. It does not provide upstream 2.1.0.
-
-For latest stable, use a separate user-owned uv tool installation and switch
-the existing Codex registration after qualification. Retain Headroom's managed
-environment as a rollback target. Installing packages directly into that
-environment creates drift that a Headroom update can replace.
-
-Headroom's registration helper uses an ownership ledger: it force-replaces or
-removes an entry only when the current command, arguments, and environment
-match a recorded Headroom installation. A changed user-owned registration is
-intended to be preserved. This is source-level evidence from tag 0.9.55, not a
-live regeneration test. Check the registration after Headroom updates, addon
-toggles, or repair; a GUI receipt alone does not identify Codex's selected server.
+Headroom manages a separate installation of `serena-agent` 2.1.0 on Python
+3.12.12 under `~/.local/share/Headroom/headroom/serena-venv`. Use uv to update
+the standalone copy that Codex launches. Manage the bundled copy through
+Headroom. After a Headroom update or repair, check the command in the existing
+Codex `serena` registration and confirm the server version through a fresh
+MCP connection.
 
 ## Prepare and install a standalone release
 
@@ -158,7 +105,7 @@ used the pinned uv command below and a targeted Codex configuration update.
 4. Review the configuration changes introduced by v2 before its first launch.
    Adopt its `REPL` interface together with the agent instructions described
    below. Use `--agent-interface tools` only for a temporary compatibility
-   session or rollback investigation. v2 can also generate and persist
+   session. v2 can also generate and persist
    `auth_secret` in the global configuration.
 5. Review `trusted_project_path_patterns`: the existing configuration trusts
    `**`, while new v2 configurations default to trusting no projects. Carrying
@@ -197,9 +144,7 @@ activation, readiness checks, and required validation. Their v2 additions are:
   not an operating-system sandbox.
 
 Review any repository-specific instructions that hard-code individual tool
-names before onboarding that repository to REPL. Rollback sessions must use the
-interface exposed by their older server. Do not paste a future-only instruction
-block over the working 1.7.0 rules.
+names before onboarding that repository to REPL. Follow the interface exposed by the configured server.
 
 ### Registration
 
@@ -465,7 +410,7 @@ exercises overview, symbol lookup, and references and writes logs under
 and configuration; it is not a zero-write inspection. Review its log and exit
 status, then still qualify the real restarted MCP session.
 
-## Upgrade, rollback, and removal
+## Upgrade and removal
 
 For each upgrade, recheck the latest stable release and notes, back up configuration
 and memories, and record the current uv tool requirement. The exact version pin
@@ -476,15 +421,7 @@ configuration review, restart, and functional acceptance. Upstream's plain
 `uv tool upgrade serena-agent` applies when the installation's constraint allows
 the newer version.
 
-To roll back this migration, close active clients and restore only the
-saved Serena registration pointing to Headroom's managed executable, including
-its original arguments and `UVX`. Restore global/project configuration changed
-by the new version after reviewing intervening changes. Preserve newer memories
-for review rather than blindly overwriting them. Restart and repeat readiness
-and symbol-query checks; changing the executable alone may leave migrated state.
-
-To remove the standalone package, first remove its MCP registration or route it
-back to the retained managed installation, then run:
+To remove the standalone package, first remove its Codex MCP registration, then run:
 
 ```bash
 "$HOME/.local/bin/uv" tool uninstall serena-agent
@@ -510,8 +447,6 @@ version management; an upgrade is not a reason to change it.
   [configuration](https://oraios.github.io/serena/02-usage/050_configuration.html),
   [project workflow](https://oraios.github.io/serena/02-usage/040_workflow.html),
   and [memories](https://oraios.github.io/serena/02-usage/045_memories.html).
-- [Headroom Desktop 0.9.55 tool manager](https://github.com/gglucass/headroom-desktop/blob/v0.9.55/src-tauri/src/tool_manager.rs):
-  `serena_pinned_version`, `install_serena`, and `SERENA_MCP_HELPER`.
 - [uv tool lifecycle](https://docs.astral.sh/uv/concepts/tools/).
 - [Serena client configuration](https://oraios.github.io/serena/02-usage/030_clients.html)
   and [official OpenAI MCP configuration](https://developers.openai.com/codex/mcp/).

@@ -8,12 +8,12 @@ and generate Mermaid from LikeC4 when another platform needs Mermaid source.
 ## Install the pinned CLI
 
 The required Mermaid CLI version is stored in `.mermaid-version`. Install that
-version under the active NVM-managed Node.js installation:
+version under the shared user-local prefix with the active Node.js runtime:
 
 ```bash
 nvm use default
 MERMAID_VERSION="$(tr -d '[:space:]' < .mermaid-version)"
-npm install --global --allow-scripts=puppeteer \
+npm install --global --prefix "$HOME/.local" --allow-scripts=puppeteer \
     "@mermaid-js/mermaid-cli@${MERMAID_VERSION}"
 mmdc --version
 ```
@@ -60,12 +60,6 @@ env -u MERMAID_PUPPETEER_CONFIG -u PUPPETEER_EXECUTABLE_PATH \
 env -u MERMAID_PUPPETEER_CONFIG -u PUPPETEER_EXECUTABLE_PATH \
     pre-commit run --all-files
 ```
-
-On September 29, 2026, Mermaid CLI 12.0.0 with bundled Puppeteer 25.12.0
-required chrome-headless-shell 154.0.8037.57. Installing that revision repaired
-default launch; both checks passed without the earlier Chromium override.
-These versions record that qualification, not values to hard-code into future
-browser installation commands.
 
 ### Optional existing browser override
 
@@ -167,12 +161,10 @@ the exact pin so local and CI validation use the same reviewed release.
 npm view @mermaid-js/mermaid-cli version
 ```
 
-On September 29, 2026, the registry returned 12.0.0, already installed locally.
-The repository pin was advanced from 11.16.0 to 12.0.0 without a runtime change.
-For a later version change, install the selected release:
+Install the selected release:
 
 ```bash
-npm install --global --allow-scripts=puppeteer \
+npm install --global --prefix "$HOME/.local" --allow-scripts=puppeteer \
     @mermaid-js/mermaid-cli@NEW_VERSION
 mmdc --version
 ```

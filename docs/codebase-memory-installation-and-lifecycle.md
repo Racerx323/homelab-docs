@@ -7,37 +7,30 @@ missing or stale coverage.
 
 ## Installed state
 
-On November 4, 2026, the owner authorized migration from Headroom-managed CBM
-0.11.0 to standalone upstream 0.12.1. GitHub's latest stable release was checked
-again immediately before installation. The Linux amd64 portable archive and
-published checksum file matched GitHub's release-asset SHA-256 values; the
-extracted executable was checked after installation. The checksum signature
-bundle was retained but was not cryptographically verified.
+Standalone 0.13.0 uses the upstream portable amd64 archive on Ubuntu 24.04.
+The standard archive requires glibc 2.43. The portable archive digest matched
+the GitHub release asset, and the installed executable matched the extracted file.
 
 | Component | Selection |
 | --- | --- |
 | Executable | `$HOME/.local/bin/codebase-memory-mcp`, a symlink to the selected release |
-| Release directory | `$HOME/.local/share/codebase-memory-mcp/releases/0.12.1` |
+| Release directory | `$HOME/.local/share/codebase-memory-mcp/releases/0.13.0` |
 | Updater and notices | Release-owned `install.sh`, `LICENSE`, and `THIRD_PARTY_NOTICES.md` beside the executable |
 | Codex registration | Existing `codebase-memory` server in `$HOME/.codex/config.toml` |
 | Cache and settings | `$HOME/.cache/codebase-memory-mcp`; directory mode `0700` |
 | Personal skill | `$HOME/.agents/skills/codebase-memory`; complete bundle deployed from `personal-codex-skills` |
 | Workspace instructions | `$HOME/code/AGENTS.md`; existing discovery order retained |
 | Shell selection | User-owned `user:standalone_cbm` blocks after Headroom's blocks in `.bashrc` and `.profile` |
-| Rollback snapshot | Private `$HOME/.local/share/codebase-memory-mcp/maintenance/20261104-upgrade/backup` |
+| Rollback snapshot | Private `$HOME/.local/share/codebase-memory-mcp/maintenance/20261210-tools.CXaYz2ap` |
 | Qualification evidence | Private `$HOME/code/.local-evidence/codebase-memory-upgrade-2026-11-04` |
 
-The dated release's portable archive SHA-256 is
-`8c3d0341064301e78ecc84cf7348d4e2c6562a0f57448243ea560aaa34de36c1`.
-Its installed executable SHA-256 is
-`77745491f0a9c346d6da23eed4d92b5feaa31a27a883c9faa4fa9f47c8183705`.
-These identify this installation, not future approved releases.
-
-The private rollback directory contains the previous binary, complete cache,
-Codex configuration, hooks, instruction files, shell files, and Headroom CBM
-records. It is outside the indexed development workspace. The qualification
-directory holds release verification and test logs. These files can contain
-private source or credentials; do not copy them into a commit or share raw logs.
+The portable archive SHA-256 is
+`1d5faa15a19db9237fc5ccba5820f9c8c097b9e5001e28e99df7af98614c7681`.
+The installed executable SHA-256 is
+`5de0b8c9dcf511fe1960c5f42f1b06f3bb9426a3a1beb5e7b3c7bb12567b090e`.
+The private maintenance directory preserves the quiescent 0.12.1 cache, shell
+startup files, Codex configuration and personal skill for rollback. The previous
+executable remains in its release directory.
 
 ## Headroom ownership
 

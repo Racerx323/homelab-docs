@@ -1282,12 +1282,12 @@ complete test suite was executed.
 | `frame-and-sample` | Markdown documentation and templates | Baseline workflow and new-repository template; Harness Score CI and badge pilot added October 22 |
 | `homelab-dns` | Bash, service configuration, Nebula-Sync installer, Markdown | Shell validation; architecture-drift workflow |
 | `homelab-docs` | Markdown, GitHub YAML, LikeC4, and Mermaid | LikeC4, Mermaid, baseline, and governance workflows; manual Erode drift analysis; owns this inventory |
-| `homelab-monitoring-observability` | Apache and Munin configuration documentation | Shared checks plus the Munin scaffold hook |
+| `homelab-monitoring-observability` | Munin and Uptime Kuma configuration | Shared checks plus the Munin scaffold hook |
 | `homelab-network` | Network documentation and repository scaffolding | Shared checks for applicable files |
 | `homelab-notification` | Bash, Podman Compose YAML, JSON examples, service configuration | Compose schemas, lifecycle/update policy hooks, and manual or scheduled Trivy image scans |
 | `homelab-ntp` | NTPsec documentation and configuration scaffolding | Shared checks plus offline NTP baseline validation. December 9 local review confirmed Harness Score CI and badge safeguards |
 | `homelab-scripts` | PowerShell, registry files, Task Scheduler XML, Markdown | Pester 5 on Windows plus baseline validation |
-| `homelab-server-configs` | Server configuration, inventory, and Nautobot automation | Shared checks; shell/deployment policies, Nautobot and Backblaze schemas, offline contract regressions, and Ansible syntax checks |
+| `homelab-server-configs` | Apache vhosts, server configuration, inventory, and Nautobot automation | Shared checks; shell/deployment policies, Nautobot and Backblaze schemas, offline contract regressions, and Ansible syntax checks |
 | `homelab-terraform` | Terraform HCL and Markdown | Terraform, TFLint, terraform-docs, and Trivy CI |
 | `personal-codex-skills` | Standalone skill sources, evaluation fixtures, and maintenance helpers | Shared baseline workflow; manual skill metadata and browser lifecycle evaluations |
 

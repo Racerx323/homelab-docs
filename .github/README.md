@@ -81,7 +81,7 @@ future implementation; the repository ecosystem table identifies that scope.
   API deployed with Podman.
 - **[Mailrise](https://github.com/YoRyan/mailrise):** Optional SMTP-to-Apprise
   relay for services that only support email notifications.
-- **Monitoring and observability:** Apache and Munin configuration scaffolding,
+- **Monitoring and observability:** Munin configuration and Uptime Kuma,
   with room for additional metrics, dashboards, and alerting services.
 - **Windows and WSL utilities:** DNS client tuning, an elevated system-repair
   context menu, repository synchronization, and Apprise completion notices.
@@ -110,7 +110,7 @@ version-controlled architecture data.
 | [`homelab-notification`](https://github.com/Racerx323/homelab-notification) | Podman deployment of Apprise API and optional Mailrise | Deployable |
 | [`homelab-ntp`](https://github.com/Racerx323/homelab-ntp) | NTPsec server and client configuration | Scaffolded |
 | [`homelab-monitoring-observability`](https://github.com/Racerx323/homelab-monitoring-observability) | Monitoring service configuration | Scaffolded |
-| [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Keepalived, msmtp, Webmin, watchdog, and server configuration | Configuration and guides |
+| [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Apache2, Keepalived, msmtp, Webmin, watchdog, and server configuration | Configuration and guides |
 | [`homelab-terraform`](https://github.com/Racerx323/homelab-terraform) | Infrastructure-as-code environments and reusable modules | Scaffolded |
 | [`homelab-scripts`](https://github.com/Racerx323/homelab-scripts) | Windows and WSL administration and automation | Active |
 

@@ -134,10 +134,12 @@ monitoring repository owns the [Kuma operations guide](https://github.com/Racerx
 ## Editor and agent integration
 
 The Ubuntu Codex configuration registers vexp, LikeC4, GitKraken, Playwright,
-Context7, Codebase Memory, Serena, Proton Mail, Headroom, and Divi. All ten
-tool namespaces were supplied to the WSL session. For toolkit selection,
-inspect the command in `~/.codex/config.toml` and compare it with
-`type -a <command>` in the shell.
+Context7, Codebase Memory, Serena, Proton Mail, Headroom, and Divi. The WSL
+session exposed all ten tool namespaces. For locally launched servers, compare
+the command in `~/.codex/config.toml` with `type -a <command>` in the shell.
+
+Codex added Firecrawl as a global MCP server. Run `codex mcp get firecrawl` in Ubuntu to verify that the server is enabled and uses Streamable HTTP at
+`https://mcp.firecrawl.dev/v2/mcp-oauth`.
 
 ### Codebase Memory indexing and agent workflow
 

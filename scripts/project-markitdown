@@ -1,0 +1,33 @@
+#!/usr/bin/python3 -I
+"""Convert one local project document with the standalone MarkItDown tool."""
+
+from pathlib import Path
+import os
+import re
+import sys
+
+
+def refuse(reason):
+    print(f"project-markitdown: {reason}", file=sys.stderr)
+    sys.exit(2)
+
+
+if len(sys.argv) != 2:
+    refuse("expected one project file")
+arg = sys.argv[1]
+if not arg or arg.startswith("-") or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", arg):
+    refuse("options and URLs are not accepted")
+try:
+    path = Path(arg).resolve(strict=True)
+except (OSError, RuntimeError):
+    refuse("cannot resolve input")
+if any(c in arg + str(path) for c in "\r\n"):
+    refuse("invalid path")
+if not path.is_relative_to(Path.cwd()) or not path.is_file():
+    refuse("expected a regular file inside the working directory")
+if path.suffix.lower() not in {".pdf", ".docx", ".pptx", ".xlsx", ".xls"}:
+    refuse("unsupported format. Convert legacy DOC or PPT to DOCX or PPTX first")
+python = Path.home() / ".local/share/uv/tools/markitdown/bin/python"
+if not python.is_file():
+    refuse("standalone MarkItDown environment missing")
+os.execv(python, [str(python), "-I", "-m", "markitdown", str(path)])

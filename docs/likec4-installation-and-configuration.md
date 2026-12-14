@@ -123,6 +123,12 @@ copy it into each project or into Codex-managed system directories. Start a fres
 Codex conversation to refresh a stale catalog. Invoke `$likec4-dsl` explicitly
 or let its description select it for `.c4` and `.likec4` work.
 
+The December 14 personal bundle tracks the [1.61.1 skill source](https://github.com/likec4/likec4/tree/2339a2bdf00ab0054ad3c9ac22cc4d09236cd21b/skills/likec4-dsl).
+Check the [qualification procedure](https://github.com/Racerx323/personal-codex-skills/blob/main/evals/likec4-dsl/README.md)
+when changing the CLI or skill. Use the repository's selected CLI and
+check its help before using model diffs, safe deletion or application
+configuration. Run change previews before authorized edits.
+
 ## Configure the LikeC4 MCP server for Codex
 
 The MCP server lets Codex query actual LikeC4 models instead of relying only on
@@ -400,7 +406,7 @@ bundle. Do not run `npx skills update likec4-dsl --global` over this adaptation.
 After an upgrade:
 
 1. Update the LikeC4 version in `development-tool-stack.md`.
-2. Update pinned CI versions in repositories containing LikeC4 models.
+2. Review each CI pin separately. Change it only within an authorized upgrade.
 3. Restart Codex and VS Code so they reload the MCP server and extension.
 4. Run `pre-commit clean` and `pre-commit run --all-files` in each affected
    repository.

@@ -20,7 +20,7 @@ the GitHub release asset, and the installed executable matched the extracted fil
 | Cache and settings | `$HOME/.cache/codebase-memory-mcp`; directory mode `0700` |
 | Personal skill | `$HOME/.agents/skills/codebase-memory`; complete bundle deployed from `personal-codex-skills` |
 | Workspace instructions | `$HOME/code/AGENTS.md`; existing discovery order retained |
-| Shell selection | User-owned `user:standalone_cbm` blocks after Headroom's blocks in `.bashrc` and `.profile` |
+| Shell selection | [December 14 shell checks](development-tool-stack.md#codebase-memory-indexing-and-agent-workflow) selected the standalone copy after [add-on migration](standalone-addons.md). Use `$HOME/.local/bin/codebase-memory-mcp` for the standalone tool. |
 | Rollback snapshot | Private `$HOME/.local/share/codebase-memory-mcp/maintenance/20261210-tools.CXaYz2ap` |
 | Qualification evidence | Private `$HOME/code/.local-evidence/codebase-memory-upgrade-2026-11-04` |
 
@@ -34,25 +34,9 @@ executable remains in its release directory.
 
 ## Headroom ownership
 
-The owner attempted to disable CBM in Headroom, which remained at
-`unregistering Codebase-Memory MCP server`, and disabled the server in Codex.
-Inspection found no active CBM process. Headroom's CBM state still said enabled,
-and its Codex ownership ledger still contained the old registration.
-
-After backing up those files, migration completed the CBM-only reconciliation:
-
-- Set Headroom's `tools/codebase-memory.json` to `enabled: false`, preserving
-  its version field and retained binary/cache.
-- Removed only Codex's `codebase-memory` entry from
-  `$HOME/.headroom/mcp_installs.json`.
-- Replaced the disabled Codex entry with the standalone registration below.
-
-Headroom's proxy, MCP server, managed binaries, and unrelated ledger entries
-were preserved. The owner subsequently confirmed that Headroom's interface
-shows CBM disabled. No Headroom uninstall was performed; the retained managed
-copy is outside the standalone installation's maintenance scope. A future
-recurrence should be diagnosed from current records and processes before
-editing files again.
+The [December 14 migration](standalone-addons.md) removed the add-on
+and bundled binary. Use the absolute standalone path and
+its own cache. Keep the Codex entry outside Headroom's ownership ledger.
 
 The inspected Headroom Python graph watcher resolves CBM through PATH and can
 invoke fast-mode indexing. Its presence does not establish that it is active.
@@ -60,8 +44,8 @@ After Headroom updates or configuration regeneration, check for unexpected CBM
 callers and ownership drift. Do not run a Headroom watcher alongside the native
 CBM watcher without deliberately qualifying the shared configuration.
 
-Claude is unused and was not configured. This integration targets Ubuntu/WSL
-Codex; native Windows Codex configuration was not changed.
+This integration targets Codex in Ubuntu on WSL. The migration left native
+Windows Codex configuration unchanged.
 
 ## Codex and runtime configuration
 
@@ -94,18 +78,24 @@ indexing uses `persistence=false` so it does not export a graph into a repositor
 | Runtime setting | Value | Reason |
 | --- | --- | --- |
 | `auto_index` | `false` | Avoid automatically indexing the multi-repository parent and its evidence directories |
-| `auto_watch` | `true` | Watch the active MCP session's repository |
+| `auto_watch` | `true` | Allow session roots and successfully indexed targets to register |
 | `watcher_enabled` | `true` | Refresh registered projects after Git working-tree changes |
 | `watch_non_git` | `false` | Avoid repeated directory scans for non-Git roots |
 
 New repositories are indexed explicitly. Existing graphs remain queryable, but
 querying one does not itself register a watch. Check `index_status` when freshness
-matters. Stable 0.12.1 watches only the active MCP session's repository. An
-explicit index of a different root refreshes that graph but does not register
-its watch: status reports `not_session_project`. Open Codex in the target
-repository for auto-watch, or explicitly refresh targets when working from the
-parent workspace. Newer main-branch watch behavior must not be assumed to exist
-in the installed stable release.
+matters. With both switches enabled, an active MCP session can register a
+successful explicit `index_repository` target even from a parent workspace.
+Inspect `watch.watched` and the reported reason when false. For a Git target,
+check for `strategy: git` and a first `last_scan_at` after any pending state.
+Verify changes against source. A successful index alone proves no ongoing
+refresh. Recheck the [release settings](https://github.com/DeusData/codebase-memory-mcp/blob/297cc707df4ec53f54e3abfe4e73713f545602a4/docs/CONFIGURATION.md#L92-L125)
+on upgrade.
+
+On December 14, an isolated 0.13.0 session in a non-Git workspace below
+home tracked a child repository through a symbol rename and restoration.
+A separate run from the temporary home itself reported `not_session_project`.
+Check the actual session and target before relying on automatic refresh.
 
 For a CLI refresh, pass the same cache environment as above and an explicit root:
 
@@ -116,14 +106,9 @@ For a CLI refresh, pass the same cache environment as above and an explicit root
     --project "$HOME/code/homelab-docs" --format json
 ```
 
-A one-shot CLI refresh is not a long-lived watch owner. Do not use asynchronous
-indexing from the sole one-shot client of a temporary daemon; use the connected
-MCP session or explicitly manage a permanent daemon when that is actually needed.
-
-The native daemon is session-managed. No permanent daemon or UI startup was
-configured. Watches are not a promise of continuous freshness after all owning
-sessions close. Recheck generation, source coverage, and watch state in a fresh
-session before relying on the graph.
+A one-shot CLI refresh does not register a watch. Use the connected MCP
+session for explicit indexing. The [user services](#automatic-watch-registration)
+restore watches at user-manager startup without keeping Codex open.
 
 Manual maintenance must address the same cache as Codex:
 
@@ -139,6 +124,90 @@ Linux filesystem. If an override becomes necessary, configure it consistently
 for the CLI, MCP frontends, and any hooks: cache selection does not relocate
 the rendezvous. Native CBM coordination rejects incompatible active versions,
 builds, or canonical cache roots.
+
+## Automatic watch registration
+
+The [daemon unit](../systemd/user/cbm-daemon.service) runs when the WSL user
+manager reaches `default.target`. The [startup helper](../scripts/cbm-startup.py)
+starts permanent CBM and checks the mode. An existing session-managed daemon
+keeps its clients. The helper checks again every 60 seconds without holding an MCP
+connection or blocking the login target. Close the
+owning Codex sessions normally to allow the handoff. Never stop an active
+daemon merely to clear this message.
+
+The [registration unit](../systemd/user/cbm-register.service) runs once after
+permanent startup. It pages through registered projects in the standalone
+cache. Each root must be a canonical, non-hidden Git checkout directly under
+`$HOME/code`. It rejects symlinks, linked worktrees and mismatched identities.
+New repositories still need one authorized explicit index. The parent
+workspace and evidence storage stay outside the index.
+
+For an unwatched project the helper briefly opens a repository-rooted MCP
+session. CBM [retains the watch](https://github.com/DeusData/codebase-memory-mcp/blob/297cc707df4ec53f54e3abfe4e73713f545602a4/src/daemon/application.c#L582-L614)
+after disconnect. Registration waits for a Git scan and a ready graph and
+compares recorded SHA-256 values with the working tree. If indexed content
+still differs after 15 seconds, it requests one full refresh for that project
+with `persistence: false` and verifies again. The watcher handles newly
+added files. Hash checks cover recorded paths only. Continue checking
+coverage and current source. A failed project appears in the journal and
+fails registration without stopping the daemon.
+
+### Install and check
+
+Use the reviewed homelab-docs checkout. Compare existing destinations and
+back up any previous owned files before replacing them. Do not overwrite
+unrelated files. The helper requires system Python 3.11 or newer and Git.
+Keep the runtime and cache settings consistent with Codex.
+
+```bash
+cd "$HOME/code/homelab-docs"
+install -d "$HOME/.local/libexec" "$HOME/.config/systemd/user"
+install -m 0644 scripts/cbm-startup.py "$HOME/.local/libexec/"
+install -m 0644 systemd/user/cbm-{daemon,register}.service "$HOME/.config/systemd/user/"
+systemd-analyze --user verify cbm-daemon.service cbm-register.service
+systemctl --user daemon-reload
+systemctl --user enable --now --no-block cbm-daemon.service
+```
+
+Check the service, actual daemon mode and the latest registration summary.
+
+```bash
+systemctl --user is-enabled cbm-daemon.service
+systemctl --user status cbm-daemon.service --no-pager
+CBM_CACHE_DIR="$HOME/.cache/codebase-memory-mcp" CBM_ALLOWED_ROOT="$HOME/code" \
+    "$HOME/.local/bin/codebase-memory-mcp" daemon status
+journalctl --user -b -u cbm-daemon.service -u cbm-register.service -n 40 --no-pager
+```
+
+Expect permanent mode, a Git scan for each project, equal registered and
+verified counts and zero failures. The daemon unit stays active (exited).
+The registration unit normally becomes inactive. While waiting for clients,
+the unit reports active (running) and the journal records the wait once.
+For registration failures,
+inspect the failing project and the configured switches. Correct the cause
+and run `systemctl --user start cbm-register.service` against the permanent
+daemon. A manually restarted daemon loses its watches and needs this same
+step. If startup itself failed, inspect the
+daemon journal and run `systemctl --user start cbm-daemon.service` after
+correcting the problem. The startup units do not monitor crashes or keep WSL running after
+shutdown. Check native status even when systemd reports success.
+
+### Pause or remove startup
+
+Before maintenance, disable startup with
+`systemctl --user disable cbm-daemon.service`. If the journal shows a wait and native status still
+reports session-managed mode, stop the pending unit. Let registration finish and close CBM clients before
+stopping the active unit. With the cache environment above, run
+`"$HOME/.local/bin/codebase-memory-mcp" daemon stop` and
+`systemctl --user stop cbm-daemon.service`. Verify native status before
+touching the cache. For removal, retire only the three verified user files
+listed above and run `systemctl --user daemon-reload`. The next Codex session
+can use session-managed CBM with the existing cache.
+
+Review the helper on every CBM upgrade. It relies on 0.13.0 daemon status,
+MCP JSON fields, registration behavior and the read-only SQLite
+`projects` and `file_hashes` schema. Repeat the offline-edit and unchanged
+repository checks before re-enabling startup. Keep UI settings unchanged.
 
 ## Skill and agent instructions
 
@@ -178,8 +247,8 @@ All ten preserved repository graphs completed full-mode indexing and reported
 ready with November 4 generations. The disposable qualification graph was
 deleted afterward, leaving the original ten projects. A repository-rooted MCP
 session passed the watcher edit and restoration checks. The earlier test from a
-different root returned `not_session_project`; that observed stable-release
-limitation is reflected in the runtime guidance above.
+different root returned `not_session_project` on 0.12.1. These November
+observations apply to that release.
 
 | Repository | Partially parsed files | Unusable files |
 | --- | ---: | ---: |
@@ -227,7 +296,7 @@ installer, or integration bug. This is a manual maintenance cadence; no schedule
 task or automatic updater was enabled. Use tagged release notes and source, not
 main-branch feature descriptions, when deciding whether to upgrade.
 
-After a Headroom update, verify that its CBM state remains disabled, its ledger
+After a Headroom update, verify that CBM remains uninstalled in Desktop, its ledger
 does not reclaim the standalone Codex entry, and both fresh login and interactive
 shells select the standalone binary. Preserve the rest of Headroom's routing.
 
@@ -242,7 +311,8 @@ shells select the standalone binary. Preserve the rest of Headroom's routing.
 3. Review the tagged installer. Stage and inspect it without activating it.
    Compare the current personal skill with upstream changes; retain the workspace
    discovery order and personal skill destination.
-4. Close or disconnect actual CBM frontends and stop any permanent daemon or
+4. [Pause startup](#pause-or-remove-startup) before closing CBM frontends.
+   Stop any permanent daemon or
    extra watcher. Inspect processes to establish quiescence. The Headroom proxy
    and other MCP servers do not need to be stopped.
 5. Back up the selected executable, complete cache, Codex entry, skill, shell
@@ -296,10 +366,12 @@ alone do not establish improvement or regression. Recheck Codex after a fresh
 connection, verify skill discovery, and compare unrelated configuration and hooks
 with the backup.
 
-For rollback, close the new frontends and daemon, switch the executable and Codex
+After qualification, re-enable the reviewed [user services](#install-and-check)
+and verify permanent mode and all watches. For rollback, pause startup again,
+close the new frontends and daemon, switch the executable and Codex
 entry back, and restore the previous cache as a unit. Do not open upgraded indexes
-with an older binary. Restore Headroom's integration only as an explicit rollback
-choice; do not enable both installations concurrently. Verify an old-version
+with an older binary. Returning to Headroom would require explicitly
+reinstalling the add-on and retiring standalone routing first. Verify an old-version
 handshake and a source-backed query before declaring recovery complete.
 
 ### Retention and removal
@@ -311,7 +383,8 @@ Delete old caches and binaries deliberately, after confirming which executable
 the launcher selects; do not prune active SQLite files or private logs by name
 pattern alone.
 
-To remove standalone CBM, disable its Codex entry first and disconnect its
+To remove standalone CBM, [remove startup](#pause-or-remove-startup),
+disable its Codex entry and disconnect its
 frontends. Remove only the owned personal skill, standalone shell blocks, launcher
 symlink, and inactive release directories. Preserve graph caches by default.
 Re-enabling Headroom is a separate integration decision. Upstream's broad
@@ -319,8 +392,9 @@ uninstaller does not define ownership of this manually adapted configuration.
 
 ## Sources
 
+- [Standalone 0.13.0 release](https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0)
 - [Upstream v0.12.1 release and rebuild requirement](https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.12.1)
-- [Tagged installer](https://github.com/DeusData/codebase-memory-mcp/blob/v0.12.1/install.sh)
-- [Tagged runtime configuration](https://github.com/DeusData/codebase-memory-mcp/blob/v0.12.1/docs/CONFIGURATION.md)
-- [Tagged Codex integration and skill](https://github.com/DeusData/codebase-memory-mcp/blob/v0.12.1/src/cli/cli.c)
+- [Tagged installer](https://github.com/DeusData/codebase-memory-mcp/blob/297cc707df4ec53f54e3abfe4e73713f545602a4/install.sh)
+- [Tagged runtime configuration](https://github.com/DeusData/codebase-memory-mcp/blob/297cc707df4ec53f54e3abfe4e73713f545602a4/docs/CONFIGURATION.md)
+- [Tagged Codex integration and skill](https://github.com/DeusData/codebase-memory-mcp/blob/297cc707df4ec53f54e3abfe4e73713f545602a4/src/cli/cli.c)
 - [Official Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)

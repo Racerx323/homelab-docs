@@ -116,13 +116,22 @@ prefix. Check launcher selection with `type -P` in the consuming shell.
 | --- | --- | --- |
 | Mermaid CLI | User-local CLI 12.2.0 | The wrapper requires 12.2.0. CI reads the version file and installs that release under Node 26.4.0. [Version pin](../.mermaid-version) · [Renderer](../scripts/mermaid-tool.sh) |
 | LikeC4 | CLI 1.61.1 | CI installs 1.59.1 under Node 26.4.0. [LikeC4 workflow](../.github/workflows/likec4.yml) |
-| Playwright CLI | User-local CLI 0.1.25 | Its browser manifest requests Chromium revision 1255. The default WSL cache supplies that revision for Chromium and its headless shell. |
+| Playwright CLI | User-local CLI 0.1.26 | Its browser manifest requests Chromium revision 1259. The default WSL cache supplies that revision for Chromium and its headless shell. |
 | markdown-link-check | User-local CLI 3.15.0 | Check launcher availability before running local link validation. |
 
 Use the owner guides for [Mermaid](mermaid-installation-and-configuration.md),
 [LikeC4](likec4-installation-and-configuration.md), and
 [Erode](erode-installation-and-configuration.md). Browser lifecycle checks
 are maintained with the [Playwright skill](https://github.com/Racerx323/personal-codex-skills/tree/main/evals/playwright-cli).
+
+For a standalone CLI update, stage the reviewed npm release in a private
+prefix first. Keep the live npm prefix at `$HOME/.local` across NVM changes.
+Use the CLI package's own Playwright browser installer to select Chromium
+and its headless shell. Set `PLAYWRIGHT_SKIP_BROWSER_GC=1` during the
+transition to preserve older revisions. Verify the manifest, executable
+and running browser version. The December 14 deployment retained 1255
+for rollback. Follow the [lifecycle procedure](https://github.com/Racerx323/personal-codex-skills/blob/main/evals/playwright-cli/README.md)
+before changing the CLI, skill or cache. The MCP server is independent.
 
 ### Kuma CLI on WSL
 
@@ -147,14 +156,41 @@ The shared vexp workspace lives under `~/code/.vexp`. Codex launches vexp
 using the active workstation’s Node 27.0.0-alpha.0.3.0 installation. Use vexp for initial repository orientation,
 then Codebase Memory for unresolved questions about callers, dependencies, or
 architecture. Match the indexed repository’s absolute root and check freshness
-before relying on its graph. Use Serena for targeted symbol work.
+before relying on its graph. After explicit indexing from a parent session,
+check each target’s `index_status.watch` for registration and scan state.
+Use Serena for targeted symbol work.
+
+After vexp upgrades, check `~/.vexp/agent-consent.json`. Keep `Claude Code`
+in `never` and remove any workspace override for that agent. An explicit
+workspace approval takes precedence over the global setting. Preserve Codex
+and Cline approvals. Cline uses the legacy extension ID listed above.
+
+WSL user startup uses `cbm-daemon.service` to start permanent Codebase Memory
+and `cbm-register.service` to restore watches for registered repositories.
+An existing session-managed daemon delays activation until its clients close.
+The [startup and verification guide](codebase-memory-installation-and-lifecycle.md#automatic-watch-registration)
+covers `~/.local/libexec/cbm-startup.py`, journal checks, selective refresh,
+upgrade precautions and rollback. Check native status for the actual mode.
 
 Codex selects standalone Codebase Memory 0.13.0 at
 `~/.local/bin/codebase-memory-mcp`. The workspace selects standalone RTK 1.3.0
-at `~/.local/bin/rtk`. Fresh interactive and login shells select both standalone
-paths. Headroom retains its managed RTK 1.2.0 and Codebase Memory 0.11.0. Headroom Desktop 0.9.71 manages its own runtime, headroom-ai 0.45.0.
+at `~/.local/bin/rtk`. Fresh login and interactive Bash shells selected both
+standalone binaries after the December 14 migration. Check both with
+`type -a codebase-memory-mcp rtk` after Desktop updates.
+Headroom Desktop 0.9.71 manages its own runtime, headroom-ai 0.45.0.
 See the [Codebase Memory](codebase-memory-installation-and-lifecycle.md),
 [RTK](rtk-installation-and-lifecycle.md), and [Headroom](extraheadroom-wsl2.md) guides.
+
+### Standalone Ubuntu add-ons
+
+Headroom Desktop's Chisle, Serena, Codebase Memory, MarkItDown and RTK
+add-ons are uninstalled. The [ownership and upgrade guide](standalone-addons.md)
+covers the native Chisle plugin, uv tools and executable selection. The
+document reader is `~/.local/bin/project-markitdown` backed by MarkItDown
+0.1.9.
+Book-to-Skill uses the [same launcher](standalone-addons.md#local-document-conversion)
+for DOCX, PPTX, XLS, XLSX and explicitly selected MarkItDown PDFs. Run it
+from the owning project. Request DOCX or PPTX copies of DOC or PPT files.
 
 ### Serena installation and WSL IPv4 workaround
 
@@ -179,10 +215,23 @@ The WSL personal skill directory, `~/.agents/skills`, contains
 [skill repository](https://github.com/Racerx323/personal-codex-skills) owns
 their sources, evaluations, and installation procedure.
 
+For Clear Writing on WSL, compare the installed references as well as
+`SKILL.md` with the [installation manifest](https://github.com/Racerx323/personal-codex-skills/blob/main/docs/current-installation.json).
+The portability test lives in `references/patterns.md`. A client can list
+the skill even when that reference is out of date.
+
+The [LikeC4 DSL skill](likec4-installation-and-configuration.md#install-the-likec4-agent-skill-globally)
+uses the 1.61.1 release as its December 14 baseline. Local validation covered
+all 16 model files. The independent CI pin remains 1.59.1.
+
 For a harness audit, distinguish the local CLI from the pinned CI action.
 The [template workflow](https://github.com/Racerx323/frame-and-sample/blob/main/.github/workflows/harness-score.yml)
 pins v1.8.3 by commit. The [NTP workflow](https://github.com/Racerx323/homelab-ntp/blob/main/.github/workflows/harness-score.yml)
 pins v1.12.3 by commit.
+The December 14 personal skill uses v1.12.5 as its review baseline.
+Follow its configuration checks before scanning. Compare both snapshots
+with the same scanner and report reference findings separately. Keep the
+workflow pins independent of the skill version.
 
 Codex system skills live under `~/.codex/skills/.system`. Use the skill and
 tool catalog supplied to the current client when selecting a capability.

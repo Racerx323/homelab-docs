@@ -1,0 +1,14 @@
+[Unit]
+Description=Permanent Codebase Memory daemon for the WSL workspace
+
+[Service]
+Type=exec
+RemainAfterExit=yes
+WorkingDirectory=%h/code
+Environment=CBM_CACHE_DIR=%h/.cache/codebase-memory-mcp CBM_ALLOWED_ROOT=%h/code
+UnsetEnvironment=CBM_RUNTIME_DIR
+ExecStart=/bin/sh -ec '/usr/bin/python3 -I -u "%h/.local/libexec/cbm-startup.py" start && exec /usr/bin/systemctl --user --no-block start cbm-register.service'
+UMask=0077
+
+[Install]
+WantedBy=default.target

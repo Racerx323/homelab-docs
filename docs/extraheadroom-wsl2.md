@@ -4,6 +4,12 @@ This guide covers ExtraHeadroom Desktop and its managed Headroom CLI in the
 Windows 11 and Ubuntu WSL2 environment recorded in
 [Development Tool Stack](development-tool-stack.md).
 
+On December 14 the Ubuntu [add-on migration](standalone-addons.md)
+disabled five integrations in Desktop 0.9.71. A restart preserved that
+configuration. The user then uninstalled all five add-ons. We restored
+Chisle in Codex after uninstall removed it. The October observations below
+describe the earlier installation, including the separate Windows client.
+
 Verification date: October 4, 2026. The owner confirmed that Ubuntu Headroom
 should serve OpenAI Codex CLI, invoked as `codex`, and WSL VS Code/Codex, while
 Windows Headroom should serve the native Windows ChatGPT app in Codex mode

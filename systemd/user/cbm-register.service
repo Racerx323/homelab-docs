@@ -1,0 +1,12 @@
+[Unit]
+Description=Register and verify Codebase Memory repository watches
+After=cbm-daemon.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/code
+Environment=CBM_CACHE_DIR=%h/.cache/codebase-memory-mcp CBM_ALLOWED_ROOT=%h/code
+UnsetEnvironment=CBM_RUNTIME_DIR
+ExecStart=/usr/bin/python3 -I -u %h/.local/libexec/cbm-startup.py register
+TimeoutStartSec=10min
+UMask=0077

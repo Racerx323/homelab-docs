@@ -67,10 +67,10 @@ authorized the two adapted reminders documented below. The upstream
 
 ## Ownership and update choice
 
-Headroom manages a separate installation of `serena-agent` 2.1.0 on Python
-3.12.12 under `~/.local/share/Headroom/headroom/serena-venv`. Use uv to update
-the standalone copy that Codex launches. Manage the bundled copy through
-Headroom. After a Headroom update or repair, check the command in the existing
+The [Headroom add-on](standalone-addons.md) and its Python environment
+are gone. Use uv to update the standalone copy Codex launches.
+Keep user-owned hooks, project metadata and memories during upgrades.
+After a Headroom update or repair, check the command in the existing
 Codex `serena` registration and confirm the server version through a fresh
 MCP connection.
 
@@ -82,7 +82,7 @@ used the pinned uv command below and a targeted Codex configuration update.
 
 1. Close clients using Serena before changing shared configuration. Create a
    private dated backup outside Git of Codex `config.toml`, global
-   `serena_config.yml`, the Headroom receipt and MCP ownership ledger, and each
+   `serena_config.yml`, any Headroom receipts or ownership records, and each
    repository's `.serena/project.yml`, optional `project.local.yml`, and memories.
    Record the original command, arguments, environment, and managed package version.
    Treat backups as private: configuration can contain authentication material.
@@ -101,7 +101,7 @@ used the pinned uv command below and a targeted Codex configuration update.
 
    uv can provision Python 3.13 if needed. The commands below assume the tool
    executable directory is `$HOME/.local/bin`; substitute the actual output if
-   it differs. The managed Headroom path remains separate.
+   it differs.
 4. Review the configuration changes introduced by v2 before its first launch.
    Adopt its `REPL` interface together with the agent instructions described
    below. Use `--agent-interface tools` only for a temporary compatibility
@@ -398,11 +398,19 @@ structure, conventions, and build/test commands. Existing memories normally mark
 onboarding as complete; review stale memories instead of deleting them to force
 onboarding. Exclude secrets and transient incident evidence from memories.
 
-Check `git status --short --untracked-files=all` and
-`git check-ignore -v .serena/project.yml` before deciding whether to commit project
-configuration or memories. Headroom manages a global `.serena` ignore, which can
-hide files independently of repository `.gitignore`. Commit only deliberately
-reviewed project metadata under repository policy; keep caches and logs local.
+On this WSL account, the user-owned `.serena/` rule in
+`~/.config/git/ignore` keeps untracked project configuration, memories,
+caches and logs local across repositories. The rule is independent of
+Headroom. Existing tracked files stay tracked.
+
+After a Git configuration change or Headroom repair, run
+`git check-ignore -v .serena/project.yml .serena/memories/tech_stack.md`
+from the repository root. Confirm the user rule applies. If it does not,
+inspect `git config --show-origin --get core.excludesFile` and repository
+overrides. Restore the rule in the active user excludes file while
+preserving other entries. Verify with
+`git status --short --untracked-files=all -- .serena`. For current language
+coverage, check server readiness and query a representative source file.
 
 An optional CLI check is `serena project health-check .`. The 2.1.0 implementation
 exercises overview, symbol lookup, and references and writes logs under
@@ -428,9 +436,9 @@ To remove the standalone package, first remove its Codex MCP registration, then 
 ```
 
 Keep shared configuration, project metadata, and memories unless their deletion
-is separately intended. Manage Headroom's addon through Headroom; do not delete
-its environment by hand. Recheck registration and global ignore state after
-addon removal or repair. Leave the Headroom proxy/provider integration intact.
+is separately intended. After a Headroom repair, check registration and
+global ignore settings. Leave the add-on uninstalled and preserve the
+Headroom proxy and provider.
 
 For the previously observed WSL PyPI IPv6 stall, use the diagnostic and rollback
 procedure in the [tool inventory](development-tool-stack.md#serena-installation-and-wsl-ipv4-workaround).

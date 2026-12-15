@@ -1,11 +1,17 @@
 model {
+  netdataCloud = externalSystem "Netdata Cloud" {
+    #external
+    link https://www.netdata.cloud/homelab/ "Paid Homelab plan"
+  }
   extend homelab {
     observability = system "Monitoring and Observability" {
       #runtime
-      description "Containerized metrics, visualization, alert routing, and optional long-term Munin graphs."
+      description "Fleet monitoring, planned native Netdata streaming, visualization and alert routing."
       metadata { repository "homelab-monitoring-observability" }
       link https://github.com/Racerx323/homelab-monitoring-observability "Source repository"
 
+      netdataParent = service "Netdata Parent (planned)"
+      netdataChild = service "Netdata Children (planned)"
       prometheus = service "Prometheus"
       grafana = application "Grafana"
       alertmanager = service "Alertmanager"
@@ -23,6 +29,11 @@ model {
     }
   }
 
+  operator -[uses]-> homelab.dnsPlatform.proxyVirtualIp "Netdata HTTPS 443 (planned)"
+  homelab.dnsPlatform.node1.caddy -[routes]-> homelab.observability.netdataParent "verified HTTPS 19998 (planned)"
+  homelab.dnsPlatform.node2.caddy -[routes]-> homelab.observability.netdataParent "verified HTTPS 19998 (planned)"
+  homelab.observability.netdataChild -[uses]-> homelab.observability.netdataParent "TLS streaming 19999"
+  homelab.observability.netdataParent -[uses]-> netdataCloud "outbound 443"
   operator -[uses]-> homelab.observability.grafana "views dashboards"
   operator -[uses]-> homelab.observability.munin "views long-term graphs"
   homelab.observability.grafana -[queries]-> homelab.observability.prometheus "PromQL"

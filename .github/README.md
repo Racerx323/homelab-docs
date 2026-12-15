@@ -80,7 +80,7 @@ future implementation; the repository ecosystem table identifies that scope.
 - **[Mailrise](https://github.com/YoRyan/mailrise):** Optional SMTP-to-Apprise
   relay for services that only support email notifications.
 - **Monitoring and observability:** Munin configuration and Uptime Kuma,
-  with room for additional metrics, dashboards, and alerting services.
+  with [Netdata fleet monitoring](https://github.com/Racerx323/homelab-monitoring-observability/tree/main/netdata) planned for HTTPS through Caddy and Netdata Cloud access.
 - **Windows and WSL utilities:** DNS client tuning, an elevated system-repair
   context menu, repository synchronization, and Apprise completion notices.
 
@@ -107,7 +107,7 @@ version-controlled architecture data.
 | [`homelab-dns`](https://github.com/Racerx323/homelab-dns) | Pi-hole, Unbound, and DNS support tools | Configuration and guides |
 | [`homelab-notification`](https://github.com/Racerx323/homelab-notification) | Podman deployment of Apprise API and optional Mailrise | Deployable |
 | [`homelab-ntp`](https://github.com/Racerx323/homelab-ntp) | NTPsec server and client configuration | Scaffolded |
-| [`homelab-monitoring-observability`](https://github.com/Racerx323/homelab-monitoring-observability) | Monitoring service configuration | Scaffolded |
+| [`homelab-monitoring-observability`](https://github.com/Racerx323/homelab-monitoring-observability) | Munin, Uptime Kuma and planned Netdata fleet monitoring | Active |
 | [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Apache2, Keepalived, msmtp, Webmin, watchdog, and server configuration | Configuration and guides |
 | [`homelab-scripts`](https://github.com/Racerx323/homelab-scripts) | Windows and WSL administration and automation | Active |
 

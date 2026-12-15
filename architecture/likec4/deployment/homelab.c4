@@ -54,7 +54,11 @@ deployment {
     }
 
     servicesZone = zone "Application Services" {
+      netdataPilot = server "j2-svpi4mf (planned monitoring)" {
+        childAgent = instanceOf homelab.observability.netdataChild
+      }
       monitoringHost = server "Monitoring Host" {
+        svmfParent = instanceOf homelab.observability.netdataParent
         prometheus = instanceOf homelab.observability.prometheus
         grafana = instanceOf homelab.observability.grafana
         alertmanager = instanceOf homelab.observability.alertmanager

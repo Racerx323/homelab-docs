@@ -209,9 +209,12 @@ of intervening edits before restoring the prior configuration.
 ### Skills, hooks, and secrets
 
 The WSL personal skill directory, `~/.agents/skills`, contains
-`book-to-skill`, `change-control`, `clear-writing`, `codebase-memory`,
+`book-to-skill`, `change-control`, `clear-writing`, `code-registry-review`,
+`codebase-memory`,
 `harness-engineering`, `likec4-dsl`, `playwright-cli`, and
-`project-cleanup-audit`. All eight were supplied to this session. The
+`project-cleanup-audit`. The
+[Code Registry guide](../../personal-codex-skills/docs/code-registry-review.md)
+covers private exports and weekly reconciliation. The
 [skill repository](https://github.com/Racerx323/personal-codex-skills) owns
 their sources, evaluations, and installation procedure.
 

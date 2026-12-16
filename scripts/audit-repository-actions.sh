@@ -157,7 +157,7 @@ check_workflow_structure() {
             fi
         done < <(
             yq eval -r \
-                '.jobs[] | (.uses // ""), (.steps[]?.uses // "")' \
+                '.jobs[] | (.uses, .steps[]?.uses) | select(. != null)' \
                 "${workflow_file}"
         )
     done < <(git -C "${repository_path}" ls-files .github/workflows)

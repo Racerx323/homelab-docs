@@ -52,6 +52,18 @@ Caller workflows reference the reusable workflow by a full 40-character commit
 SHA. A central workflow update therefore has no effect on callers until its new
 SHA is reviewed and rolled out through the policy and caller repositories.
 
+## Maintain action pins
+
+Use full commit SHAs for external steps and reusable workflows, including
+GitHub-owned actions. Keep local calls relative. At dependency review and
+on security advisories, compare the upstream owner's release, commit and
+changes against the installed pin. Resolve annotated tags to their commit.
+Check runner compatibility, permissions and credential handling. Update
+the SHA and release comment together. Review shared workflow changes first,
+then update the policy and callers to the reviewed commit. Run actionlint
+and the local audit with `--enforce` before publication. Check hosted jobs
+after publication. Recover with a reviewed known-good commit.
+
 ## Run the audit locally
 
 With all managed repositories checked out as siblings under

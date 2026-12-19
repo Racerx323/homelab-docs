@@ -1,6 +1,6 @@
 # Homelab engineering portfolio
 
-[Start here](../README.md) for new requests, resuming work and choosing priorities.
+[Start here](../.github/README.md#start-here) for new requests, resuming work and choosing priorities.
 
 Start with the outcome. Read the owner’s next action, blockers and limits.
 Check returned evidence before accepting a handoff. Continue independent

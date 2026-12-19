@@ -1,169 +1,131 @@
-# 🚀 My Homelab Documentation
+# Homelab documentation
 
-![License](https://badgen.net/github/license/Racerx323/homelab-docs)
-![last commit](https://badgen.net/github/last-commit/Racerx323/homelab-docs)
-[![Open Issues](https://badgen.net/github/open-issues/Racerx323/homelab-docs)](https://github.com/Racerx323/homelab-docs/issues?q=is%3Aissue%20state%3Aopen)
+[Continue work](#continue-work) · [Start new work](#start-new-work) ·
+[Choose a priority](#choose-what-to-do-next) · [Find a service](#service-and-repository-map) ·
+[Development tools](#development-tools)
 
-A central index for the documentation, configuration, automation, and
-infrastructure repositories that make up my personal homelab. The lab provides
-a maintainable environment for learning, testing infrastructure changes, and
-self-hosting services without losing sight of recovery and security.
+This repository connects the [engineering portfolio](../portfolio/README.md),
+the [architecture model](../architecture/likec4/README.md) and the
+[workstation guides](../docs/development-tool-stack.md). Service owners
+maintain their own installation, recovery and acceptance records.
 
-## 📜 Table of Contents
+## Start here
 
-- [🚀 My Homelab Documentation](#-my-homelab-documentation)
-  - [📜 Table of Contents](#-table-of-contents)
-  - [🔬 Lab Overview](#-lab-overview)
-  - [📦 Software \& Services](#-software--services)
-    - [Core Infrastructure](#core-infrastructure)
-    - [Services and Workloads](#services-and-workloads)
-  - [🌐 Network Architecture](#-network-architecture)
-  - [🗃️ Repository Ecosystem](#️-repository-ecosystem)
-  - [📁 Repository Structure](#-repository-structure)
-  - [🛠️ Development Tooling](#️-development-tooling)
-  - [🗺️ Future Goals \& Roadmap](#️-future-goals--roadmap)
-  - [📄 License](#-license)
+Open Codex in the project checkout or the parent workspace. Describe the
+outcome you want. If you know the project or task, name it. Codex can
+find the owner and choose the appropriate records.
 
-## 🔬 Lab Overview
-
-This homelab is built with a focus on low power consumption, reliability,
-repeatable configuration, and ease of maintenance. Current platform choices
-and implementation status are:
-
-- **Hypervisor:** Not currently chosen
-- **Containers:** Podman, with rootful and rootless systemd deployment patterns
-- **Reverse proxy:** Caddy
-- **Storage:** No managed storage platform currently documented
-- **Networking:** UniFi Dream Machine SE with segmented VLANs
-- **DNS:** Highly available Pi-hole, Unbound, and Keepalived design
-- **Notifications:** Apprise API with optional Mailrise SMTP relay
-- **Time synchronization:** NTPsec server and client scaffolding
-- **Automation:** Bash, PowerShell 7, Windows registry files, and
-  Task Scheduler templates
-
-<!--- ## 💻 Hardware Inventory
-
-| Component         | Model/Spec                               | Role/Notes                                      |
-| ----------------- | ---------------------------------------- | ----------------------------------------------- |
-| **Compute Host**    | Dell OptiPlex 7070 Micro                 | Candidate host; final role not chosen            |
-| **NAS / Storage**   | Custom Build (JONSBO N1 Case)            | Intel i3-12100, 32GB RAM, 4x 8TB IronWolf (ZFS)  |
-| **Network Switch**  | UniFi Switch Lite 8 PoE                  | 8-port GbE Switch                               |
-| **Router/Firewall** | UniFi Dream Machine Pro (UDM-Pro)        | Gateway, Firewall, and UniFi Network Controller |
-| **UPS**             | CyberPower CP1500PFCLCD                  | Provides ~30 minutes of runtime for all gear    |
-
---- --->
-
-## 📦 Software & Services
-
-This is a non-exhaustive list of selected platforms and services. A repository
-may contain a production-ready deployment, documentation, or scaffolding for
-future implementation; the repository ecosystem table identifies that scope.
-
-### Core Infrastructure
-
-- **Hypervisor:** Not currently chosen or documented.
-- **[Podman](https://podman.io/):** Runs containers without requiring a central
-  daemon and supports rootful or rootless systemd-managed services.
-- **[Caddy](https://caddyserver.com/):** Provides reverse proxying and automatic
-  HTTPS for internal services.
-- **[Pi-hole](https://pi-hole.net/):** Provides network-wide filtering and local
-  DNS management.
-- **[Unbound](https://unbound.net/):** Supplies recursive, caching DNS resolution.
-- **[Keepalived](https://www.keepalived.org/):** Manages the highly available DNS
-  virtual IP.
-- **NTPsec:** Provides the planned server and client time-synchronization layer.
-
-### Services and Workloads
-
-- **[Apprise API](https://github.com/caronc/apprise-api):** Central notification
-  API deployed with Podman.
-- **[Mailrise](https://github.com/YoRyan/mailrise):** Optional SMTP-to-Apprise
-  relay for services that only support email notifications.
-- **Monitoring and observability:** Munin configuration and Uptime Kuma,
-  with [Netdata fleet monitoring](https://github.com/Racerx323/homelab-monitoring-observability/tree/main/netdata) planned for HTTPS through Caddy and Netdata Cloud access.
-- **Windows and WSL utilities:** DNS client tuning, an elevated system-repair
-  context menu, repository synchronization, and Apprise completion notices.
-
-## 🌐 Network Architecture
-
-The UniFi network is segmented into Management, Main, and IoT VLANs for
-security and traffic management. The UDM-SE provides gateway, firewall, DHCP,
-and controller functions, with additional UniFi switching and wireless access
-infrastructure documented in the network repository.
-
-A network diagram can be found here: [Network Diagram](https://github.com/Racerx323/homelab-network?tab=readme-ov-file#topology)
-
-The canonical cross-repository architecture model is maintained in
-[LikeC4](../architecture/likec4/README.md). It describes the homelab platforms,
-repository portfolio, deployment topology, and major relationships as
-version-controlled architecture data.
-
-## 🗃️ Repository Ecosystem
-
-| Repository | Scope | Current status |
-| --- | --- | --- |
-| [`homelab-docs`](https://github.com/Racerx323/homelab-docs) | Central documentation and development-tool inventory | Active |
-| [`homelab-network`](https://github.com/Racerx323/homelab-network) | UniFi topology, hardware, VLANs, and LoRaWAN notes | Documented |
-| [`homelab-dns`](https://github.com/Racerx323/homelab-dns) | Pi-hole, Unbound, and DNS support tools | Configuration and guides |
-| [`homelab-notification`](https://github.com/Racerx323/homelab-notification) | Podman deployment of Apprise API and optional Mailrise | Deployable |
-| [`homelab-ntp`](https://github.com/Racerx323/homelab-ntp) | NTPsec server and client configuration | Scaffolded |
-| [`homelab-monitoring-observability`](https://github.com/Racerx323/homelab-monitoring-observability) | Munin, Uptime Kuma and planned Netdata fleet monitoring | Active |
-| [`homelab-server-configs`](https://github.com/Racerx323/homelab-server-configs) | Apache2, Keepalived, msmtp, Webmin, watchdog, and server configuration | Configuration and guides |
-| [`homelab-scripts`](https://github.com/Racerx323/homelab-scripts) | Windows and WSL administration and automation | Active |
-
-## 📁 Repository Structure
-
-This repository is intentionally small and serves as the entry point to the
-specialized repositories above.
-
-```text
-homelab-docs/
-├── .github/
-│   ├── README.md                 # This repository overview
-│   ├── CONTRIBUTING.md          # Contribution guidance
-│   ├── SECURITY.md              # Vulnerability reporting policy
-│   └── ISSUE_TEMPLATE/          # Structured support and change requests
-├── architecture/
-│   └── likec4/
-│       ├── deployment/           # Deployment model fragments
-│       ├── model/                # Logical architecture model fragments
-│       ├── views/                # Architecture view definitions
-│       ├── likec4.config.json    # LikeC4 workspace configuration
-│       └── specification.c4      # Shared model specification
-├── docs/
-│   ├── development-tool-stack.md # Authoritative tooling inventory
-│   ├── doppler-secrets-management.md
-│   ├── erode-installation-and-configuration.md
-│   └── likec4-installation-and-configuration.md
-├── .pre-commit-config.yaml       # Local validation and manual checks
-├── AGENTS.md                     # Automation and review instructions
-└── LICENSE.md                    # GNU GPL v3 license
+```mermaid
+flowchart TD
+    A[What do you want to do?] --> B[Continue work]
+    A --> C[Start something new]
+    A --> D[Choose a priority]
+    D --> E[Review available work and decisions]
+    E --> B
+    B --> F[Check the owning record and evidence]
+    C --> G{Existing work covers it?}
+    G -->|Yes| F
+    G -->|No| H[Classify the request and choose an owner]
+    F --> I{Next step clear and authorized?}
+    H --> I
+    I -->|Yes| J[Proceed within scope and verify]
+    I -->|No| K[Hold that step and identify the missing decision]
 ```
 
-## 🛠️ Development Tooling
+## Continue work
 
-The primary workstation is Ubuntu 24.04 under WSL2, with PowerShell 7 available
-in both Ubuntu and Windows. NVM supplies the Node.js toolchain used by the
-documentation, architecture, and AI-assisted CLIs. User-level standalone
-executables are available through `~/.local/bin`.
+> Resume **[project and task ID]**. Check the latest evidence, open
+> obligations and approval limits. Tell me what changed since the last
+> handoff and proceed with the next authorized step.
 
-The shared development workflow includes:
+Include the project name because task IDs repeat. For example, use
+**Homelab Docs portfolio W-011** to resume the
+[documentation review](../portfolio/documentation-review.md). Check the
+[owning ledger](../changes/2026-12-19-engineering-portfolio/WORK.md#next-action)
+for the current step.
 
-- **Source and validation:** Git, GitHub CLI, and pre-commit.
-- **Shell and documentation:** ShellCheck, shfmt, Bats, markdownlint-cli2,
-  yamllint, check-jsonschema, jq, and Mike Farah yq.
-- **Security and containers:** Gitleaks, Trivy, Podman, and Skopeo.
-- **Infrastructure:** Terraform, TFLint, and terraform-docs.
-- **Architecture:** LikeC4 formatting and validation, with manual advisory
-  Erode drift analysis.
-- **AI-assisted development:** Codex, Copilot, CodeRabbit, and vexp.
-- **Secrets:** Doppler provides command-scoped provider credentials;
-  GitHub CLI remains the GitHub credential source.
-- **Windows testing:** PowerShell 7 and Pester, with Pester 5 authoritative in
-  GitHub Actions.
+Read **Current position**, **Next action** and any standing limits in the
+owner’s work ledger. Use the plan for acceptance criteria and the result
+for evidence. If records disagree, reconcile the affected step first.
+A previous approval may have expired or been consumed.
 
-Install the repository hook and run the deterministic validation suite from
-the repository root:
+## Start new work
+
+> I want to **[outcome]**. I’ll consider it complete when **[observable
+> result]**. Please check for related work first. **[Optional limits, such
+> as planning only or local changes only.]**
+
+| Request | Where it goes |
+| --- | --- |
+| Question or assessment | Get an answer or recommendations in chat |
+| Standalone routine fix | Make and verify the scoped change directly |
+| Work already underway | Reuse the owner’s ledger, even for a small fix |
+| Substantial personal project | Keep the plan, work and results in its own repository |
+| New fleet capability | [Register its owner](../portfolio/README.md#start-work-and-register-an-owner) and define acceptance |
+| Personal project using a shared service | Register only the shared deliverable and return evidence privately |
+
+If you only know the goal, start with that. You can ask for a plan before
+implementation. Codex should ask when a decision changes scope, risk,
+acceptance or authority.
+
+## Choose what to do next
+
+> Review my homelab portfolio without contacting hosts. Show actionable
+> work, blockers, overdue reviews and decisions I own. Include independent
+> work that can proceed. Recommend one next step and link its owner.
+
+For a terminal review, run these from the Homelab Docs checkout.
+
+```bash
+scripts/homelab-portfolio next
+scripts/homelab-portfolio decisions
+scripts/homelab-portfolio overdue
+scripts/homelab-portfolio blocked
+```
+
+Use the [daily review guide](../portfolio/README.md#daily-review) for setup,
+status and audit commands. Check legacy ledgers and native roadmaps
+separately. An empty report cannot establish that all work is complete.
+
+## Leave a reliable handoff
+
+> Reconcile the work before we pause. Record what passed, what remains
+> uncertain, who owns each open item and the next step or review trigger.
+> Update affected guides and keep raw evidence private.
+
+For cancellation or retirement, identify remaining cleanup and recovery
+duties. Keep holds in place until their conditions are satisfied. Request
+live operations, notification delivery, destructive cleanup or publication
+explicitly when you intend them.
+
+## Service and repository map
+
+Use the [network topology](https://github.com/Racerx323/homelab-network#topology)
+for physical connections and VLANs. Use the [LikeC4 model](../architecture/likec4/README.md)
+for relationships across services. For current rollout decisions, check
+the [owner’s ledger](../portfolio/README.md#where-to-resume).
+
+| Where to look | What it covers |
+| --- | --- |
+| [Homelab Docs](../portfolio/README.md) | Project discovery, dependencies, [documentation reviews](../portfolio/documentation-review.md) and [change records](../changes/) |
+| [Network](https://github.com/Racerx323/homelab-network) | UniFi gateway, switching, wireless, network segmentation, address management and LoRaWAN |
+| [DNS](https://github.com/Racerx323/homelab-dns) | Pi-hole filtering, Unbound resolution, synchronization and diagnostics |
+| [Server configurations](https://github.com/Racerx323/homelab-server-configs) | Foundation provisioning, Caddy and Keepalived, Nautobot, Apache, Webmin, host storage and recovery |
+| [Time services](https://github.com/Racerx323/homelab-ntp) | NTPsec and GPSD installation, receiver trials, client configuration and upgrade verification |
+| [Notifications](https://github.com/Racerx323/homelab-notification) | Apprise API, Mailrise SMTP relay, Podman services and [sender onboarding](https://github.com/Racerx323/homelab-notification/blob/main/apprise-api/docs/FLEET_SENDERS.md) |
+| [Monitoring](https://github.com/Racerx323/homelab-monitoring-observability) | Munin, Uptime Kuma, Netdata and independent operation supervision |
+| [Administration scripts](https://github.com/Racerx323/homelab-scripts) | Windows, Linux and WSL utilities and automation |
+
+## Development tools
+
+Start with the [development tool stack](../docs/development-tool-stack.md)
+for supported versions and installation channels. Follow the setup guides
+for [Mermaid](../docs/mermaid-installation-and-configuration.md),
+[LikeC4](../docs/likec4-installation-and-configuration.md) and
+[Doppler](../docs/doppler-secrets-management.md).
+
+Install the Git hook once per checkout. Run the local checks from the
+repository root before submitting changes.
 
 ```bash
 pre-commit install
@@ -171,38 +133,11 @@ pre-commit run --all-files
 likec4 validate --json --no-layout architecture/likec4
 ```
 
-Run Erode explicitly when architecture-relevant staged changes need advisory
-analysis:
-
-```bash
-pre-commit run erode-architecture-drift --hook-stage manual
-```
-
 > [!WARNING]
-> The Erode hook sends selected code changes and LikeC4 model context to the
-> configured AI provider and can consume API quota.
+> The optional [Erode review](../docs/erode-installation-and-configuration.md)
+> sends staged changes and architecture context to the configured AI
+> provider and may consume quota. Run the manual hook only with approval
+> for that disclosure.
 
-Erode remains advisory until the relevant LikeC4 components have complete
-repository mappings. Do not invoke every manual-stage hook as a group unless
-all networked and AI-backed checks are intentionally in scope.
-
-The [Development Tool Stack](../docs/development-tool-stack.md) is the source
-of truth for installed versions, package channels, and cross-repository
-validation coverage. Detailed setup is documented in:
-
-- [LikeC4 Installation and Configuration](../docs/likec4-installation-and-configuration.md)
-- [Erode Installation and Configuration](../docs/erode-installation-and-configuration.md)
-- [Doppler Secrets Management](../docs/doppler-secrets-management.md)
-
-## 🗺️ Future Goals & Roadmap
-
-- [ ] Select and document the hypervisor platform.
-- [ ] Add version-controlled Caddy configuration and deployment guidance.
-- [ ] Expand Podman deployment patterns to additional suitable services.
-- [ ] Populate the NTPsec, monitoring, and server-configuration scaffolds.
-- [ ] Keep recovery, validation, and rollback guidance alongside every deployed
-  service.
-
-## 📄 License
-
-The contents of this repository are licensed under the GNU General Public License v3.0. See the LICENSE.md file for details.
+See [contribution guidance](CONTRIBUTING.md), [issue templates](ISSUE_TEMPLATE/),
+[security reporting](SECURITY.md) and the [GPL v3 license](../LICENSE.md).

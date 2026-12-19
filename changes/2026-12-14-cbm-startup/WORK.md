@@ -5,7 +5,13 @@
 Installed and enabled. Live handoff awaits normal client exit. The user requested implementation and updated
 documentation after the isolated permanent-daemon evaluation.
 
+## Next action
+
+W-004. Workstation owner to verify permanent status and registration after normal disconnect. Do not interrupt clients.
+
 ## Tasks and findings
+
+Initial assignments follow. Use the latest dated or numbered disposition for each item. W-004 remains in progress.
 
 - W-001 In progress (AC-1). Check whether native daemon start promotes an
   existing temporary daemon without interrupting its client. Use a disposable
@@ -75,3 +81,26 @@ existing watches and indexed file hashes passed live checks. The original
 daemon still has clients. The installed worker owns the next action after
 natural disconnect. Confirm native permanent status and the ten-project
 registration receipt at the next session using the [guide](../../docs/codebase-memory-installation-and-lifecycle.md#install-and-check).
+
+## Standing limits
+
+Preserve the plan’s acceptance and recovery requirements. No operational
+authority carries forward from a dated record.
+
+## Portfolio
+
+```json
+{
+  "schema": 1,
+  "project": "cbm-startup",
+  "owner": "homelab-docs",
+  "status": "blocked",
+  "last_reconciled": "2026-12-19",
+  "next_action": "W-004",
+  "blocked_by": [
+    "W-004 waits for natural client disconnect"
+  ],
+  "decisions": [],
+  "reviews": []
+}
+```

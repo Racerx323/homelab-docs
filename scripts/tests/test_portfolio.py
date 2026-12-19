@@ -1,0 +1,58 @@
+"""Local portfolio reader contract checks."""
+from datetime import date
+import json
+from pathlib import Path
+import runpy
+from tempfile import TemporaryDirectory
+import unittest
+
+reader = runpy.run_path(str(Path(__file__).resolve().parents[1] / "homelab-portfolio"))
+today = date(2026, 12, 19)
+
+
+class Portfolio(unittest.TestCase):
+    def setUp(self):
+        self.data = dict(schema=1, owner="homelab-docs", project="sample",
+                         status="in-progress", next_action="W-001",
+                         last_reconciled="2026-12-18", blocked_by=["hold"],
+                         decisions=["pending"], reviews=[dict(task="W-001", due="2026-12-18")])
+
+    def ledger(self, **changes):
+        return ("## Current position\n\nReview\n\n## Next action\n\nW-001 assess\n\n"
+                "## Portfolio\n\n```json\n" + json.dumps(self.data | changes) + "\n```\n")
+
+    def test_reject_bad_state(self):
+        for case in [dict(schema=True), dict(schema=2), dict(status="resolved"),
+                     dict(owner="other"), dict(next_action="W-002"),
+                     dict(last_reconciled="2026-02-31"), dict(reviews=[1]),
+                     dict(decisions="yes"), dict(extra=True)]:
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                reader["read"](self.ledger(**case), "homelab-docs", today)
+
+    def test_legacy_and_duplicates(self):
+        self.assertIsNone(reader["read"]("# Old", "owner", today))
+        with self.assertRaises(ValueError):
+            reader["read"](self.ledger().replace('{"schema"', '{"schema":1,"schema"'),
+                           "homelab-docs", today)
+
+    def test_views_and_index(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            index = root / "homelab-docs/portfolio/README.md"
+            path = root / "homelab-docs/changes/sample/WORK.md"
+            for file in (path, index):
+                file.parent.mkdir(parents=True)
+            path.write_text(self.ledger())
+            index.write_text("[Sample](../changes/sample/WORK.md)")
+            for view in ("status", "next", "blocked", "overdue", "decisions", "audit"):
+                result = reader["report"](root, view, today)
+                self.assertFalse(result["errors"])
+                self.assertEqual(len(result["records"]), int(view != "audit"))
+            self.assertEqual(path.read_text(), self.ledger())
+            self.assertFalse(reader["report"](root, "overdue", date(2026, 12, 18))["records"])
+            index.write_text("")
+            self.assertTrue(reader["report"](root, "audit", today)["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -160,6 +160,13 @@ before relying on its graph. After explicit indexing from a parent session,
 check each target’s `index_status.watch` for registration and scan state.
 Use Serena for targeted symbol work.
 
+For cross-checkout verification, collect reviewed paths from each owner
+including new files. Pass them to vexp `verify_done` through its `files`
+array relative to the workspace. Compare returned paths before claiming
+coverage. The parent has no Git index. Keep it that way. Check deletions
+and unsupported files in the owning repository. If a client cannot pass
+paths, consolidate owner checks and state the coverage limit.
+
 After vexp upgrades, check `~/.vexp/agent-consent.json`. Keep `Claude Code`
 in `never` and remove any workspace override for that agent. An explicit
 workspace approval takes precedence over the global setting. Preserve Codex

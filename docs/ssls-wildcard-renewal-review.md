@@ -78,8 +78,14 @@ including approval, rollout, reload, failure handling and expiry checks.
   of the client-facing certificate. W-024 owns the commissioning update.
 
 Record the review date, eligibility, cost, validation method, remaining
-manual work, recommendation and next review trigger in the
+manual work, recommendation and next review trigger below. Link the decision from the
 [engineering change result](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/RESULT.md#w-025-provider-review).
 Close W-025 after recording a decision and its basis. If the provider
 cannot confirm support, retain manual renewal and state when to revisit.
 Any implementation requires separate review and authority.
+
+## W-025 disposition
+
+Open. Aaron records the decision and evidence here and links it back to
+[AC-013](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#service-handoffs). Keep manual renewal
+until a replacement is accepted. This research is independent of W-015.

@@ -1,0 +1,54 @@
+# Documentation review queue
+
+[W-011](../changes/2026-12-19-engineering-portfolio/WORK.md) tracks this
+activity. Work in risk order within each service. Continue independent
+changes. Do not require a fleet audit before unrelated deployments.
+
+| Priority | Docs and responsible owner | Evidence that closes the review |
+| --- | --- | --- |
+| 1 | Service owners, deployment, recovery and security | Trace current approval, failure branch and stop condition to maintained executable behavior. Start with Caddy, Notification and NTP. |
+| 2 | Installer owners, replacement and provisioning | Trace prerequisites and accepted corrections through inventory, installation and recovery without historical bundles. |
+| 3 | Project owners, active work and acceptance | Compare deadlines, handoffs and status with actual receipts. Keep missing proof open. |
+| 4 | Architecture owners, inventory and dependencies | Compare diagrams and trust boundaries with maintained manifests and service owners. |
+| 5 | Maintainers, troubleshooting and examples | Check commands, expected results and links against maintained interfaces without contacting targets. |
+| 6 | Record owners, archived documents | Confirm navigation identifies superseding guidance. Preserve original evidence and approvals. |
+
+## Review loop
+
+```mermaid
+flowchart TD
+    A[Select service and highest risk] --> B[Compare guide with authoritative source]
+    B --> C{Enough evidence?}
+    C -->|No| D[Record gap and owner]
+    C -->|Yes| E{Guidance current?}
+    E -->|Yes| F[Link proof in service record]
+    E -->|No| G[Correct guide or point to successor]
+    G --> H[Verify text and diagram against source]
+    H --> F
+```
+
+Start with the service’s current entrypoint. Audit the operator decision,
+its underlying source and the smallest confirming check. If evidence is
+missing, stop that conclusion and assign the gap. Record scope, revision,
+decision and links in the owning ledger. Return evidence to W-011. Close
+only after all six areas have dispositions or explicit scoped deferrals.
+
+## Review inherited requirements
+
+For W-011, use the [decision flow](../../personal-codex-skills/docs/engineering-methodology.md#decide-whether-a-concern-should-stop-work)
+when tracing instructions to implementation. Compare the phase and consequence
+with the original rule. Return findings to the owner and distinguish actual
+blockers from later checks. The [W-035 review](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/RESULT.md#ac-016-decision-review)
+covers the reported incidents. Continue the wider review independently.
+
+## First review
+
+December 19. The shared sender guide now delegates status to its ledger.
+Netdata enrollment and the Nautobot pilot have separate evidence reviews.
+The NTP retry remains held. These samples do not establish fleet coverage.
+The first review compared the [Caddy onboarding procedure](../../homelab-server-configs/Caddy/docs/APPLICATION_ONBOARDING.md)
+and the [deployment lifecycle](../../homelab-server-configs/Caddy/docs/DEPLOYMENT_LIFECYCLE.md)
+with the [operation specification](../../homelab-server-configs/Caddy/manifests/serving-health-operation.yaml)
+at server revision b2d35ff. Primary checks before replication and restoration
+before exposure agree. Partial replication requires reconciliation and
+continued DNS hold. Review Notification and NTP next. No deployment test.

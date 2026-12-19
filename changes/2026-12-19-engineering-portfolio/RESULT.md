@@ -81,3 +81,53 @@ had versioned summaries and fifteen were left for review on resume.
 Native roadmaps remain outside automated reports. Private snapshots
 matched and all 19 discovery contexts passed. The [focused cases](../../../personal-codex-skills/evals/engineering-methodology/qualification.md#ledger-and-visual-guidance)
 matched across nine fresh sessions. No live work or production acceptance.
+
+## Intake and lifecycle
+
+December 19, 2026. The focused review covered request classification,
+registration, handoffs, retention and terminal decisions. W-011 continues
+the wider semantic review. Existing service holds remain in force.
+
+**W-013 and W-014.** The global rule routed maintenance but left personal
+project intake implicit. The [intake flow](../../../personal-codex-skills/docs/change-control.md#start-new-work)
+now distinguishes advisory, routine, tracked, new and mixed requests.
+Compared the installed rule with the workspace, skills, templates and
+service exceptions. Local authority, mandatory recovery and publication
+rules still govern. No parallel tracker or new approval step.
+
+**W-015.** Replaced prefix matching with the [owner index](../../portfolio/README.md#start-work-and-register-an-owner).
+Dedicated owners expose missing registrations. Mixed owners expose only
+selected links. Existing shared tooling history stays discoverable.
+New repositories and omitted mixed projects need explicit intake review.
+Independent work stays outside the fleet report.
+
+**W-016.** Followed [Caddy W-015](../../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/WORK.md)
+through [Notification W-015 and W-022](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md)
+and [Monitoring W-021](../../../homelab-monitoring-observability/changes/2026-12-19-independent-operation-supervision/WORK.md)
+to [NTP W-023](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-023-pilot-acceptance).
+Edge publication is held. Weekly acceptance precedes incident qualification.
+Monitoring returns detection and escalation evidence. NTP independently
+verifies safe recovery and attended acceptance. The retry stays blocked.
+Inventory W-029 and Caddy alert design W-030 can proceed independently.
+Reboot verification and authorized cleanup stay with their service owners.
+
+**W-017.** Checked local NTP receipt locations and the retained owner
+records for Netdata and Nautobot. Four December 9 NTP receipts were absent
+at the cited paths. Cause unknown. [NTP W-020](../../../homelab-ntp/changes/2026-12-09-source-upgrades/WORK.md#w-020-receipt-retrieval)
+owns archive reconciliation. This finding is separate from December 14
+recurrence. Netdata enrollment and Nautobot pilot samples remain available
+but do not establish the missing day or seven consecutive days. See the
+[owner dispositions](#ledger-and-documentation-review). No claim about
+other archives or live retention. No records moved or deleted.
+
+**W-018.** The [lifecycle and custody procedure](../../../personal-codex-skills/docs/engineering-ledger.md#lifecycle-decisions)
+keeps suspension, cancellation and retirement distinct from acceptance
+without changing schema 1. Residual obligations require explicit ownership.
+
+**W-019.** Backups and installed snapshots verified. All 19 discovery
+contexts passed. [Five intake conversations](../../../personal-codex-skills/evals/engineering-methodology/qualification.md#work-intake)
+were reviewed, including the corrected expectation for mixed routine and
+tracked work. Portfolio tests cover all six views, selected registration,
+unregistered repositories, missing and duplicate links, deferred reviews
+and administrative closure. The workspace retains 13 standard ledgers
+and 15 legacy ledgers. Native roadmaps require manual review.

@@ -86,11 +86,45 @@ def read(text, owner, today):
 
 def report(root, view, today):
     index = root / "homelab-docs/portfolio/README.md"
-    indexed = {(index.parent / path).resolve() for path in re.findall(
-        r"\]\(([^)#\n]+/changes/[^/)]+/WORK\.md)\)", index.read_text())}
-    paths = {p for p in root.glob("*/changes/*/WORK.md")
-             if p.parts[-4].startswith(("homelab-", "personal-codex-"))}
     errors, legacy, seen, rows = [], [], set(), []
+    paths, indexed, owners = set(), set(), set()
+    try:
+        members = section(index.read_text(), "Change records by owner")
+    except (ValueError, OSError) as exc:
+        members = ""
+        errors.append(str(exc))
+    for group in re.split(r"(?m)^### ", members):
+        if not group.strip():
+            continue
+        heading, _, links = group.partition("\n")
+        owner = heading.removesuffix(" (selected)")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", owner) or owner in owners:
+            errors.append("invalid or repeated owner heading")
+            continue
+        owners.add(owner)
+        repo = root / owner
+        base = repo / "changes"
+        if repo.is_symlink() or base.is_symlink() or not repo.is_dir():
+            errors.append(f"{owner}: missing or redirected checkout")
+            continue
+        if owner == heading:
+            paths.update(base.glob("*/WORK.md"))
+        for line in links.splitlines():
+            if not line.strip():
+                continue
+            match = re.fullmatch(r"- \[[^\]]+\]\(([^)]+)\)", line)
+            prefix = "../" if owner == "homelab-docs" else f"../../{owner}/"
+            if not match or not re.fullmatch(
+                re.escape(prefix) + r"changes/[a-z0-9][a-z0-9._-]*/WORK\.md", match[1]
+            ):
+                errors.append(f"{owner}: invalid ledger link")
+                continue
+            path = base / Path(match[1]).parent.name / "WORK.md"
+            if path in indexed:
+                errors.append(f"{owner}: repeated ledger")
+            indexed.add(path)
+            if owner != heading and path.is_file():
+                paths.add(path)
     if not paths:
         errors.append("no change ledgers discovered")
     for p in sorted(paths ^ indexed):

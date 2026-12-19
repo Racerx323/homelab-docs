@@ -1,5 +1,7 @@
 # Homelab engineering portfolio
 
+[Start here](../README.md) for new requests, resuming work and choosing priorities.
+
 Start with the outcome. Read the owner’s next action, blockers and limits.
 Check returned evidence before accepting a handoff. Continue independent
 authorized work. Links assume sibling checkouts. No entry grants permission.
@@ -27,6 +29,30 @@ flowchart TD
     F[Other fleet migration] -->|HTTP clients| E
     F -->|SMTP clients| R[Mailrise]
 ```
+
+## Start work and register an owner
+
+Use the [intake guide](../../personal-codex-skills/docs/change-control.md#start-new-work)
+to classify the outcome. Check the existing owner first. Keep personal
+projects local. A shared feature can have its own public-safe handoff.
+
+1. Confirm the actual checkout root, owner, visibility, instructions,
+   validation and normal recovery procedure. Check for an existing ledger
+   or native roadmap. Keep private host details and receipts out of this index.
+2. Under **Change records by owner**, add a level-three heading with the
+   lowercase checkout slug for a dedicated fleet repository. This registers
+   all its standard ledgers, including future ones. For a mixed repository
+   append a space and `(selected)` to the heading. Only linked projects participate.
+3. Copy a neighboring list entry for each participating ledger. Use a
+   single relative Markdown link per line to `changes/<slug>/WORK.md`.
+   Keep native roadmaps under **Other service entry points** for manual review.
+4. Run `homelab-portfolio audit` and check status and the owner’s next
+   action. The reader cannot discover omitted selected projects or new
+   repositories without headings. Check membership at intake and transfer.
+5. At retirement retain the historical link. Before moving or removing a
+   registration, verify the successor, outstanding obligations and evidence.
+   Move archival references outside the parsed section when the old checkout
+   leaves the workspace. Never infer permission to delete local records.
 
 ## Keeping the index current
 
@@ -79,7 +105,7 @@ Follow the [handoff procedure](../../personal-codex-skills/docs/change-control.m
 - [2026-12-18-jetson](../../homelab-server-configs/changes/2026-12-18-jetson/WORK.md)
 - [2026-12-19-caddy-notification-integration](../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/WORK.md)
 
-### personal-codex-skills
+### personal-codex-skills (selected)
 
 - [2026-11-17-book-to-skill](../../personal-codex-skills/changes/2026-11-17-book-to-skill/WORK.md)
 - [2026-11-27-project-cleanup-audit](../../personal-codex-skills/changes/2026-11-27-project-cleanup-audit/WORK.md)

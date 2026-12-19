@@ -32,3 +32,14 @@ and retain verified backups. This work does not gate unrelated projects.
   overdue checks and validation. Flag legacy records without guessing.
 - AC-008. Establish a separate risk-ordered documentation review and
   qualify reporting, skill routing and behavior. No deployment gate.
+
+## Intake and lifecycle integration
+
+- AC-009. Trace a request from discovery to disposition. Reuse records,
+  distinguish personal work and verify explicit membership and handoffs.
+- AC-010. Check private evidence references against available records.
+  Assign gaps without changing accepted history. Define pause, cancellation,
+  retirement and safe resumption with no implied operational authority.
+- AC-011. Check the installed chain, lifecycle and membership reporting.
+  Evaluate five independent intake decisions. Return remaining work to
+  its owner and resume W-011 without gating independent work.

@@ -2,8 +2,8 @@
 
 ## Current position
 
-2026-12-19 CST. W-005 coordination closed. Both services retain
-unverified acceptance. W-011 owns documentation review. No live work.
+2026-12-19 CST. W-013 through W-019 reviewed. NTP W-020 tracks unavailable receipts.
+W-011 continues. Monitoring and Nautobot acceptance remain open. No live work.
 
 ## Next action
 
@@ -27,6 +27,13 @@ Keep historical records intact.
 | W-010 | AC-007 | Resolved | Docs to verify six read-only portfolio views and invalid input handling. [Evidence](RESULT.md#ledger-and-documentation-review). |
 | W-011 | AC-008 | In progress | Docs to establish the risk-ordered review with ownership and evidence. [Evidence](RESULT.md#ledger-and-documentation-review). |
 | W-012 | AC-008 | Resolved | Docs and Skills to confirm status accuracy, discovery and behavior. [Evidence](RESULT.md#ledger-and-documentation-review). |
+| W-013 | AC-009 | Resolved | Integrated workflow review. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-014 | AC-009 | Resolved | Universal intake. Skills owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-015 | AC-009 | Resolved | Membership and onboarding. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-016 | AC-009 | Resolved | Acceptance handoffs. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-017 | AC-010 | Resolved | Evidence retention. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-018 | AC-010 | Resolved | Suspension and retirement. Skills owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-019 | AC-011 | Resolved | Workflow qualification. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 
 ## Standing limits
 

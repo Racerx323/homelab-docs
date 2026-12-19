@@ -35,6 +35,33 @@ class Portfolio(unittest.TestCase):
             reader["read"](self.ledger().replace('{"schema"', '{"schema":1,"schema"'),
                            "homelab-docs", today)
 
+    def test_membership_and_lifecycle(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            index = root / "homelab-docs/portfolio/README.md"
+            index.parent.mkdir(parents=True)
+            for owner in ("studio", "homelab-unregistered"):
+                for slug in ("shared", "private"):
+                    path = root / owner / "changes" / slug / "WORK.md"
+                    path.parent.mkdir(parents=True)
+                    path.write_text(self.ledger(owner=owner, project=slug, status="deferred"))
+            header = "## Change records by owner\n### studio (selected)\n"
+            link = "- [Shared](../../studio/changes/shared/WORK.md)\n"
+            index.write_text(header + link)
+            def view(name):
+                return reader["report"](root, name, today)
+            self.assertFalse(view("audit")["errors"])
+            self.assertEqual(view("status")["checked"], 1)
+            self.assertFalse(view("next")["records"])
+            self.assertEqual(len(view("overdue")["records"]), 1)
+            for invalid in (header + link * 2, header + link.replace("studio/", "other/"),
+                            header.replace(" (selected)", "") + link):
+                index.write_text(invalid)
+                self.assertTrue(view("audit")["errors"])
+            closed = self.ledger(status="resolved", next_action=None, reviews=[],
+                                 decisions=[], blocked_by=[]).replace("W-001 assess", "None")
+            self.assertIsNone(reader["read"](closed, "homelab-docs", today)["next_action"])
+
     def test_views_and_index(self):
         with TemporaryDirectory() as d:
             root = Path(d)
@@ -43,7 +70,7 @@ class Portfolio(unittest.TestCase):
             for file in (path, index):
                 file.parent.mkdir(parents=True)
             path.write_text(self.ledger())
-            index.write_text("[Sample](../changes/sample/WORK.md)")
+            index.write_text("## Change records by owner\n### homelab-docs\n- [Sample](../changes/sample/WORK.md)")
             for view in ("status", "next", "blocked", "overdue", "decisions", "audit"):
                 result = reader["report"](root, view, today)
                 self.assertFalse(result["errors"])

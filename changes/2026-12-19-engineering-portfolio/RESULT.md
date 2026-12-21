@@ -131,3 +131,68 @@ tracked work. Portfolio tests cover all six views, selected registration,
 unregistered repositories, missing and duplicate links, deferred reviews
 and administrative closure. The workspace retains 13 standard ledgers
 and 15 legacy ledgers. Native roadmaps require manual review.
+
+## Timed reviews
+
+W-020, December 19 CST. Reconciled 13 structured and 15 legacy records
+with native service reviews. The reader checks structured dates and two
+native sources. Legacy prose still needs human review. Notification
+W-028 owns three verified schedules covering four actions. W-051 and
+overdue W-052 share a morning review. Keep the original W-052 due date.
+NTP OBS-05 follows scheduled maintenance. Nautobot planning precedes
+credential expiry. Unknown retention remains visible for investigation.
+
+No pending check required overnight attendance. Keep NTP W-023 held for
+attendance and recovery coverage. Attach W-024 and W-026 to ordinary
+reboots. Wait for natural client exit, a WSL maintenance window, Jetson
+vendor evidence and the next completed Monday Registry scan where
+applicable. Leave receipt gaps and service acceptance with their owners.
+Completed Kuma and weekly checks need no reminder. Continue W-011
+independently. No operational window or approval changed.
+
+Workspace verification listed 32 of 35 requested paths. It omitted
+the extensionless reader and two Skills JSON files. Direct reader
+tests and the Skills JSON checks cover those files. Private instruction
+snapshots use their own verifier.
+
+## MCP discovery
+
+December 20, 2026. W-021 reconciled the [inventory](../../docs/development-tool-stack.md#mcp-discovery)
+with 13 enabled workstation registrations. [Skills W-038](../../../personal-codex-skills/changes/2026-12-15-engineering-methodology/RESULT.md#ac-019-mcp-discovery)
+owns the installed discovery rule. [Monitoring](../../../homelab-monitoring-observability/netdata/docs/CODEX_MCP.md)
+owns Doppler access and fallback.
+
+The original conversation lacked Netdata tools. A fresh local Codex
+client exposed the 14 allowed tools, excluded report triggering and
+returned an authenticated profile and both expected nodes. The first
+comparison used the lowercase inventory alias. Checking the documented
+hostnames confirmed both nodes. The workstation configuration stayed
+byte-identical. Other servers were inventoried only. W-053 still owns
+chart acceptance. No production change or notification occurred.
+
+## Webmin fleet handoff
+
+December 20, 2026. W-011 remains in progress. The daily review missed
+the fleet scope because the index pointed to a historical disk observation
+and the active tasks sit under Pi-hole Foundation. [Where to resume](../../portfolio/README.md#where-to-resume)
+now links the [owner ledger](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#tasks-and-findings)
+and [qualification results](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#fleet-webmin-qualification).
+Both anchors, six reader tests and the portfolio audit passed. The overdue view
+showed no overdue scheduled reviews. Legacy and secondary tasks still
+require manual review.
+
+- Aaron owns the [provider decision](../../docs/ssls-wildcard-renewal-review.md)
+  and the manual W-010 review on January 4 at 09:00 CST or at reissue
+  if earlier. Keep the manual renewal path available before January 19.
+- Webmin owns W-015. Offline serial staging and recovery passed. At
+  reissue, bind the issued certificate, operator and recovery steps
+  before requesting approval. Webmin and Foundation still need W-012
+  and W-014 evidence for startup safeguards, LAN restrictions, dual-stack
+  access and recovery on each host. No live acceptance follows from this review.
+- Notification owns the independent [W-040 review](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md#next-action)
+  on December 21 at 08:15 CST. Aaron should resume promptly if missed.
+  Retention is uncertain. Check existing delivery records without replay.
+  Foundation W-011 still requires standby acceptance and an HA plan.
+
+Docs will continue W-011 with Notification and NTP in the
+[review queue](../../portfolio/documentation-review.md).

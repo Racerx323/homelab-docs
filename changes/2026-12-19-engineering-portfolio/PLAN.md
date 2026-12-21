@@ -43,3 +43,6 @@ and retain verified backups. This work does not gate unrelated projects.
 - AC-011. Check the installed chain, lifecycle and membership reporting.
   Evaluate five independent intake decisions. Return remaining work to
   its owner and resume W-011 without gating independent work.
+
+- AC-012. Surface timed reviews, console needs, evidence deadlines and
+  reminder gaps without host access. Keep date-only records compatible.

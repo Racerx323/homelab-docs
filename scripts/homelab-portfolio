@@ -2,7 +2,8 @@
 """Report local change ledgers. Never execute their contents."""
 
 import argparse
-from datetime import date
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 import json
 from pathlib import Path
 import re
@@ -29,6 +30,79 @@ def section(text, title):
     if len(result) != 1 or not result[0].strip():
         raise ValueError("missing or repeated " + title)
     return result[0].strip()
+
+
+LOCAL = ZoneInfo("America/Chicago")
+VIEWS = ("upcoming", "attendance", "reminders", "retention")
+TIMED = {"task", "due", "kind", "resume", "reminder", "owner", "step", "evidence", "deadline"}
+
+
+def instant(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}[+-]\d{2}:\d{2}", value):
+        raise ValueError("expected Chicago minute with offset")
+    dt = datetime.fromisoformat(value)
+    if dt.astimezone(LOCAL).isoformat(timespec="minutes") != value:
+        raise ValueError("invalid Chicago offset or local time")
+    return dt
+
+
+def reviews(items, body, native=False):
+    if not isinstance(items, list):
+        raise ValueError("invalid reviews")
+    seen = set()
+    for item in items:
+        if not isinstance(item, dict) or set(item) not in ({"task", "due"}, TIMED):
+            raise ValueError("invalid review")
+        task = item["task"]
+        pattern = r"[A-Za-z][A-Za-z0-9-]{0,31}" if native else r"W-\d{3,}"
+        if not isinstance(task, str) or not re.fullmatch(pattern, task) or not re.search(r"\b" + task + r"\b", body):
+            raise ValueError("unknown review task")
+        day(item["due"])
+        key = (task, item.get("resume", item["due"]))
+        if not isinstance(key[1], str) or key in seen:
+            raise ValueError("duplicate or invalid review")
+        seen.add(key)
+        if set(item) != TIMED:
+            continue
+        if any(not isinstance(item[k], str) or not item[k].strip() or not item[k].isprintable()
+               for k in TIMED - {"deadline"}):
+            raise ValueError("invalid review text")
+        when = instant(item["resume"])
+        if item["kind"] not in ("review", "intervention", "observation"):
+            raise ValueError("invalid review date or kind")
+        if item["reminder"] not in ("verified", "missing", "manual", "failed"):
+            raise ValueError("invalid reminder state")
+        if item["kind"] == "review" and when.hour < 7:
+            raise ValueError("routine check during sleep")
+        if item["deadline"] is not None and instant(item["deadline"]) < when:
+            raise ValueError("review after deadline")
+        if item["kind"] != "review" and item["deadline"] is None:
+            raise ValueError("attendance needs a deadline")
+    return items
+
+
+def review_rows(items, view, today):
+    for item in items:
+        due = day(item["due"])
+        timed = "resume" in item
+        if view == "overdue" and due < today:
+            yield item["due"] + " " + item["task"]
+        if view not in VIEWS:
+            continue
+        if view == "upcoming" and (instant(item["resume"]).date() if timed else due) < today:
+            continue
+        if view == "attendance" and item.get("kind") == "review":
+            continue
+        if view == "reminders" and item.get("reminder") == "verified":
+            continue
+        deadline = item.get("deadline")
+        if view == "retention" and deadline and instant(deadline).date() > today + timedelta(days=7):
+            continue
+        if not timed:
+            yield item["due"] + " " + item["task"] + " unclassified, verify handoff"
+        else:
+            yield (f"{item['resume']} {item['task']} {item['kind']} {item['owner']} "
+                   f"{item['step']} | {item['reminder']} | {item['evidence']} | deadline {deadline or 'unknown'}")
 
 
 def read(text, owner, today):
@@ -74,13 +148,7 @@ def read(text, owner, today):
             raise ValueError("resolved with remaining work")
     elif not isinstance(action, str) or not re.fullmatch(r"W-\d{3,}", action) or not re.search(r"\b" + action + r"\b", step):
         raise ValueError("next action mismatch")
-    for review in data["reviews"]:
-        if not isinstance(review, dict) or set(review) != {"task", "due"}:
-            raise ValueError("invalid review")
-        task = review["task"]
-        if not isinstance(task, str) or not re.fullmatch(r"W-\d{3,}", task) or not re.search(r"\b" + task + r"\b", body):
-            raise ValueError("unknown review task")
-        day(review["due"])
+    reviews(data["reviews"], body)
     return dict(data, step=step)
 
 
@@ -148,23 +216,47 @@ def report(root, view, today):
                 "next": [record["step"]] if status in ("open", "in-progress") else [],
                 "blocked": record["blocked_by"],
                 "decisions": record["decisions"],
-                "overdue": [r["due"] + " " + r["task"] for r in record["reviews"]
-                            if day(r["due"]) < today],
                 "audit": [],
-            }[view]
+            }.get(view, [])
+            if view in VIEWS or view == "overdue":
+                values = list(review_rows(record["reviews"], view, today))
             rows.extend(dict(project=name, path=label, value=v) for v in values)
         except (ValueError, OSError) as exc:
             errors.append(f"{label}: {exc}")
+    # Native service owners retain their own roadmaps and acceptance criteria.
+    for owner, name, suffix in (
+        ("homelab-ntp", "ntp-readiness", "ntpsec/docs/PRODUCTION-READINESS.md"),
+        ("homelab-server-configs", "nautobot", "Nautobot/docs/ROADMAP.md"),
+    ):
+        if owner not in owners:
+            continue
+        path = root / owner / suffix
+        label = str(path.relative_to(root))
+        try:
+            if path.resolve() != path:
+                raise ValueError("redirected native record")
+            text = path.read_text()
+            block = section(text, "Portfolio reviews")
+            match = re.fullmatch(r"```json\n(.*?)\n```", block, re.S)
+            if not match:
+                raise ValueError("invalid native reviews")
+            items = reviews(json.loads(match[1], object_pairs_hook=unique), text.replace(block, ""), True)
+            rows.extend(dict(project=owner + "/" + name, path=label, value=v)
+                        for v in review_rows(items, view, today))
+        except (ValueError, OSError) as exc:
+            errors.append(f"{label}: {exc}")
+    if view in VIEWS or view == "overdue":
+        rows.sort(key=lambda row: row["value"])
     return dict(schema=1, view=view, as_of=today.isoformat(), records=rows, errors=errors,
                 checked=len(seen), legacy=legacy)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("view", choices="status next blocked overdue decisions audit".split())
+    parser.add_argument("view", choices="status next blocked overdue decisions audit".split() + list(VIEWS))
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    result = report(ROOT, args.view, date.today())
+    result = report(ROOT, args.view, datetime.now(LOCAL).date())
     if args.json:
         print(json.dumps(result, indent=2))
     else:
@@ -176,7 +268,7 @@ def main():
         for error in result["errors"]:
             print(error, file=sys.stderr)
         print(f"{result['checked']} checked, {len(result['legacy'])} legacy, "
-              f"{len(result['errors'])} errors. Native service roadmaps reviewed separately.")
+              f"{len(result['errors'])} errors. Native review dates included. Check service acceptance separately.")
     return int(bool(result["errors"]))
 
 

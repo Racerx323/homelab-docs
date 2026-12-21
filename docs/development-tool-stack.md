@@ -142,10 +142,26 @@ monitoring repository owns the [Kuma operations guide](https://github.com/Racerx
 
 ## Editor and agent integration
 
-The Ubuntu Codex configuration registers vexp, LikeC4, GitKraken, Playwright,
-Context7, Codebase Memory, Serena, Proton Mail, Headroom, and Divi. The WSL
-session exposed all ten tool namespaces. For locally launched servers, compare
-the command in `~/.codex/config.toml` with `type -a <command>` in the shell.
+### MCP discovery
+
+The December 20 Ubuntu configuration includes these registrations.
+Use the active client’s tool list to check availability for the task.
+Plugin-managed tools can also appear in a session.
+
+| Task | Registered servers |
+| --- | --- |
+| Code navigation and context | `vexp`, `codebase-memory`, `serena`, `headroom` |
+| Architecture and version control | `likec4`, `GitKraken` |
+| Documentation and browser work | `context7`, `firecrawl`, `playwright` |
+| Sites, notes and mail | `divi`, `evernote`, `proton_mail` |
+| Read-only monitoring | `netdata` — [Cloud MCP, Doppler helper and dashboard fallback](../../homelab-monitoring-observability/netdata/docs/CODEX_MCP.md) |
+| Notification evidence | `discord` — [single-channel history, Doppler setup and recovery](../../homelab-notification/discord/README.md). W-043 verified recent and historical reads. Start with five items. |
+
+Follow the [discovery rule](../../personal-codex-skills/templates/engineering-methodology.md#mcp-discovery-and-credentials)
+and workspace order. Check the intended account and target with a bounded
+read only when authorized. Use the service guide for authentication.
+Keep raw configuration and credential values private. For local launchers,
+compare the configured executable with `type -a <command>` in the shell.
 
 Codex added Firecrawl as a global MCP server. Run `codex mcp get firecrawl` in Ubuntu to verify that the server is enabled and uses Streamable HTTP at
 `https://mcp.firecrawl.dev/v2/mcp-oauth`.

@@ -29,6 +29,48 @@ class Portfolio(unittest.TestCase):
             with self.subTest(case=case), self.assertRaises(ValueError):
                 reader["read"](self.ledger(**case), "homelab-docs", today)
 
+    def test_timed_handoff(self):
+        review = dict(task="W-001", due="2026-12-17", resume="2026-12-20T07:15-06:00",
+                      kind="review", reminder="verified", owner="Aaron", step="Read charts",
+                      evidence="Retained history", deadline="2026-12-21T03:19-06:00")
+
+        def view(name, **changes):
+            rows = reader["read"](self.ledger(reviews=[review | changes]), "homelab-docs", today)
+            return list(reader["review_rows"](rows["reviews"], name, today))
+
+        for name in ("upcoming", "retention", "overdue"):
+            self.assertTrue(view(name))
+        self.assertFalse(view("attendance"))
+        self.assertFalse(view("reminders"))
+        self.assertTrue(view("reminders", reminder="manual"))
+        self.assertTrue(view("attendance", kind="observation", resume="2026-12-20T03:05-06:00"))
+        for bad in (dict(resume="2026-12-20T03:05-06:00"), dict(resume="2026-12-20T07:15-05:00"),
+                    dict(resume="2027-03-14T02:15-06:00"), dict(deadline="2026-12-20T07:00-06:00"),
+                    dict(kind="intervention", deadline=None), dict(reminder="sent"), dict(extra=True)):
+            with self.assertRaises(ValueError):
+                view("upcoming", **bad)
+        with self.assertRaises(ValueError):
+            reader["read"](self.ledger(reviews=[review, review]), "homelab-docs", today)
+
+    def test_native_review(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            index = root / "homelab-docs/portfolio/README.md"
+            index.parent.mkdir(parents=True)
+            index.write_text("## Change records by owner\n### homelab-ntp\n- [Sample](../../homelab-ntp/changes/sample/WORK.md)\n")
+            ledger = root / "homelab-ntp/changes/sample/WORK.md"
+            ledger.parent.mkdir(parents=True)
+            ledger.write_text(self.ledger(owner="homelab-ntp", reviews=[]))
+            path = root / "homelab-ntp/ntpsec/docs/PRODUCTION-READINESS.md"
+            path.parent.mkdir(parents=True)
+            data = json.dumps([dict(task="OBS-05", due="2026-12-18")])
+            path.write_text("OBS-05\n## Portfolio reviews\n\n```json\n" + data + "\n```\n")
+            result = reader["report"](root, "overdue", today)
+            self.assertFalse(result["errors"])
+            self.assertEqual(len(result["records"]), 1)
+            path.write_text("OBS-05")
+            self.assertTrue(reader["report"](root, "audit", today)["errors"])
+
     def test_legacy_and_duplicates(self):
         self.assertIsNone(reader["read"]("# Old", "owner", today))
         with self.assertRaises(ValueError):

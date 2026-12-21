@@ -2,8 +2,8 @@
 
 ## Current position
 
-2026-12-19 CST. W-013 through W-019 reviewed. NTP W-020 tracks unavailable receipts.
-W-011 continues. Monitoring and Nautobot acceptance remain open. No live work.
+2026-12-20 CST. W-020 reconciled timed reviews. NTP W-020 tracks unavailable receipts.
+W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#webmin-fleet-handoff) under W-011. W-011 continues. Monitoring and Nautobot acceptance remain open. Notification W-028 owns live reminders.
 
 ## Next action
 
@@ -33,7 +33,9 @@ Keep historical records intact.
 | W-016 | AC-009 | Resolved | Acceptance handoffs. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 | W-017 | AC-010 | Resolved | Evidence retention. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 | W-018 | AC-010 | Resolved | Suspension and retirement. Skills owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-020 | AC-012 | Resolved | [Timed reviews](RESULT.md#timed-reviews) checked across owner records and native guides. |
 | W-019 | AC-011 | Resolved | Workflow qualification. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
+| W-021 | AC-008 | Resolved | Docs added [MCP discovery](../../docs/development-tool-stack.md#mcp-discovery). [Verification](RESULT.md#mcp-discovery) covers the Skills W-038 return and the Netdata runbook. |
 
 ## Standing limits
 
@@ -48,7 +50,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-19",
+  "last_reconciled": "2026-12-20",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

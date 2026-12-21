@@ -13,9 +13,15 @@ authorized work. Links assume sibling checkouts. No entry grants permission.
 | Can the receiver trial resume? | [NTP W-023](../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-023-pilot-acceptance) | Independent recovery, W-021 and W-022 proof. Separate trial approval and attended acceptance. |
 | Who detects observer loss? | [Monitoring W-021](../../homelab-monitoring-observability/changes/2026-12-19-independent-operation-supervision/WORK.md) | Detection and escalation evidence to NTP. |
 | Who owns incident alerts and fleet migration? | [Notification W-022 and W-029](../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md) | Authenticated receipt to Monitoring and NTP. General migration is independent. |
+| Can a failed notification safely be retried? | [Notification W-044](../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md#contact-evidence) | Return per-destination evidence and recovery decisions to W-036 through W-039. |
+| Can Munin detect contact loss and recover after a rebuild? | [Monitoring W-045 and W-046](../../homelab-monitoring-observability/changes/2026-12-20-munin-contact-assurance/WORK.md) | Return independent detection and staged recovery proof to W-039. |
+| Where do I resume Webmin HTTPS and certificate renewal across the fleet? | [Pi-hole Foundation W-010, W-012, W-014 and W-015](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#tasks-and-findings) | Review the [fleet qualification results](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#fleet-webmin-qualification). At reissue, obtain approval and verify HTTPS over IPv4 and IPv6, startup safeguards and recovery on each of the six hosts in turn. |
+| Did an alert reach Discord? | [Notification W-043](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-043-discord-evidence) | W-043 verified [channel history](../../homelab-notification/discord/README.md) and returned four Kuma matches to W-036. Human receipt remains separate. |
+| Can Codex review retained Netdata charts without repeated sign-in? | [Netdata W-054](../../homelab-monitoring-observability/changes/2026-12-14-netdata/WORK.md#w-054-codex-access-to-the-netdata-parent) | [W-055 qualified](../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#w-055-netdata-cloud-mcp-pilot). Use Cloud MCP first and retain browser fallback. W-053 remains independent. See [MCP discovery](../docs/development-tool-stack.md#mcp-discovery) for session checks. |
 | Where are HA deployments tracked? | [Caddy integration](../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/WORK.md) | Edge proof to Notification. [Registry](../../homelab-server-configs/Caddy/manifests/deployment-streams.tsv) owns operation state and [history](../../homelab-server-configs/Caddy/HISTORY.md) owns terminal results. |
 | Who migrates clients? | [NTP W-018](../../homelab-ntp/changes/2026-12-09-source-upgrades/WORK.md) and [Nautobot W-031](../../homelab-server-configs/Nautobot/docs/ROADMAP.md#operational-follow-ups) | Return delivery or exception to Notification. |
 | What needs review? | [Certificate research](../docs/ssls-wildcard-renewal-review.md) and [portfolio reconciliation](../changes/2026-12-19-engineering-portfolio/WORK.md) | Return decision, evidence and next trigger. |
+| How do findings reach the portfolio? | [Methodology W-047](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/RESULT.md#w-047-finding-reconciliation-gap) | Check [findings against owner records](#follow-findings-to-their-owners) before handoff. |
 | What governs practice? | [Methodology](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md) and [change control](../../personal-codex-skills/docs/change-control.md) | Origin reviews returned evidence. |
 
 ## Dependency map
@@ -54,6 +60,22 @@ projects local. A shared feature can have its own public-safe handoff.
    Move archival references outside the parsed section when the old checkout
    leaves the workspace. Never infer permission to delete local records.
 
+## Follow findings to their owners
+
+Before handing off a tracked assessment, compare its findings, failed
+checks and corrections with the [owning tasks](../../personal-codex-skills/skills/change-control/SKILL.md#reconcile-findings-before-handoff).
+Check priority, owner, impact, next check and closure evidence. Link
+shared findings to one decision and retain each service’s obligations.
+For example, W-044 covers delivery uncertainty while W-045 and W-046
+require independent proof of contact detection and rebuild safety.
+
+Run `homelab-portfolio audit`, then check `status` and the relevant
+`next`, `blocked`, `decisions` or review view. Follow the index link to
+each owner and locate the actual ID and return path. A valid summary
+can still omit a finding. Keep secondary tasks in the owning ledger.
+Fix omissions within scope or report them explicitly. Registration
+does not authorize execution.
+
 ## Keeping the index current
 
 Add a link when a project opens. Update it on transfer or retirement.
@@ -86,6 +108,7 @@ Follow the [handoff procedure](../../personal-codex-skills/docs/change-control.m
 - [2026-12-10-j2-svpi3bmf-munin](../../homelab-monitoring-observability/changes/2026-12-10-j2-svpi3bmf-munin/WORK.md)
 - [2026-12-14-netdata](../../homelab-monitoring-observability/changes/2026-12-14-netdata/WORK.md)
 - [2026-12-19-independent-operation-supervision](../../homelab-monitoring-observability/changes/2026-12-19-independent-operation-supervision/WORK.md)
+- [2026-12-20-munin-contact-assurance](../../homelab-monitoring-observability/changes/2026-12-20-munin-contact-assurance/WORK.md)
 
 ### homelab-notification
 
@@ -104,6 +127,8 @@ Follow the [handoff procedure](../../personal-codex-skills/docs/change-control.m
 - [2026-12-10-component-move](../../homelab-server-configs/changes/2026-12-10-component-move/WORK.md)
 - [2026-12-18-jetson](../../homelab-server-configs/changes/2026-12-18-jetson/WORK.md)
 - [2026-12-19-caddy-notification-integration](../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/WORK.md)
+- [2026-12-19-caddy-workflow-modernization](../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/WORK.md)
+- [2026-12-20-pihole-foundation](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md)
 
 ### personal-codex-skills (selected)
 
@@ -136,7 +161,11 @@ replacement workstation, link this script into an unused
 | `homelab-portfolio status` | Project status and reconciliation date |
 | `homelab-portfolio next` | Owner steps on open and in-progress projects |
 | `homelab-portfolio blocked` | Blockers including partial holds |
-| `homelab-portfolio overdue` | Pending dates before today in the workstation time zone |
+| `homelab-portfolio overdue` | Pending dates before today in America/Chicago |
+| `homelab-portfolio upcoming` | Resume dates from today onward, including later reviews of overdue work |
+| `homelab-portfolio attendance` | Intervention and expiring observation windows |
+| `homelab-portfolio reminders` | Missing, manual or failed reminders |
+| `homelab-portfolio retention` | Deadlines within seven days, past deadlines and unknown limits |
 | `homelab-portfolio decisions` | Decisions awaiting an owner |
 | `homelab-portfolio audit` | Index drift, duplicate IDs, invalid summaries and legacy paths |
 
@@ -145,6 +174,11 @@ exit status and errors before using partial results. Invalid entries or
 index drift return 1. Legacy records are visible but excluded from the
 automated views. Review native service records separately, especially
 [Nautobot](../../homelab-server-configs/Nautobot/docs/ROADMAP.md).
+The four follow-up views include the native review blocks in NTP readiness
+and the Nautobot roadmap. Date-only records appear as unclassified until
+the owner reconciles them. Verified means the owner checked the saved
+occurrence. Reports do not query Apprise, establish receipt or wake Codex.
+Use the [check-in policy](../../personal-codex-skills/templates/engineering-methodology.md#scheduled-check-ins-and-reminder-lifecycle).
 No report grants permission, schedules a check or contacts a host.
 
 Use the [conversion guide](../../personal-codex-skills/docs/engineering-ledger.md)

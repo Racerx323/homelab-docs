@@ -133,6 +133,27 @@ and running browser version. The December 14 deployment retained 1255
 for rollback. Follow the [lifecycle procedure](https://github.com/Racerx323/personal-codex-skills/blob/main/evals/playwright-cli/README.md)
 before changing the CLI, skill or cache. The MCP server is independent.
 
+### Playwright MCP on WSL
+
+Select Chromium explicitly in the existing `[mcp_servers.playwright]`
+section of `~/.codex/config.toml`. The default Chrome launch failed on
+this workstation because Google Chrome was absent.
+
+```toml
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--browser", "chromium"]
+```
+
+Check the effective arguments with `codex mcp get playwright`. Start a
+fresh Codex session and ask Playwright MCP to list tabs in a new isolated
+browser context. An empty browser showing `about:blank` confirms startup.
+Close the test context. A running connector may retain its old arguments.
+
+If startup fails after an update, check the browser revision requested
+by the MCP package against the WSL browser cache. Avoid hardcoding a
+revision path or changing the standalone CLI to repair the connector.
+
 ### Kuma CLI on WSL
 
 The user-local `kuma` executable reports 2.0.0. This client cannot decode

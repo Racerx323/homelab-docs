@@ -84,6 +84,15 @@ Close W-025 after recording a decision and its basis. If the provider
 cannot confirm support, retain manual renewal and state when to revisit.
 Any implementation requires separate review and authority.
 
+## Caddy reissue handoff
+
+[W-016 stopped before activation](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-016-release-attempt)
+on December 21 under the previous 30-day check. Aaron selected a
+[one-day release minimum](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-016-certificate-lifetime).
+Renewal remains independent while the leaf passes. Preserve the existing
+warning schedule. Confirm reissue and revocation overlap before renewal.
+Keep the January 4 review unless reissue occurs sooner.
+
 ## W-025 disposition
 
 Open. Aaron records the decision and evidence here and links it back to

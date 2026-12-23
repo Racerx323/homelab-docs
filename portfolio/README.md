@@ -11,7 +11,7 @@ authorized work. Links assume sibling checkouts. No entry grants permission.
 | Question | Owner | Return condition |
 | --- | --- | --- |
 | Can the receiver trial resume? | [NTP W-023](../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-023-pilot-acceptance) | Independent recovery, W-021 and W-022 proof. Separate trial approval and attended acceptance. |
-| Who detects observer loss? | [Monitoring W-021](../../homelab-monitoring-observability/changes/2026-12-19-independent-operation-supervision/WORK.md) | Detection and escalation evidence to NTP. |
+| Could a missed failure during unattended work matter? | [Monitoring W-021 reuse review](../../homelab-monitoring-observability/supervision/README.md#reuse-decision) | During planning, record whether existing safeguards suffice, W-021 fills a specific gap or work must stay attended or deferred. Verify coverage before exposure. |
 | Who owns incident alerts and fleet migration? | [Notification W-022 and W-029](../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md) | Authenticated receipt to Monitoring and NTP. General migration is independent. |
 | Can a failed notification safely be retried? | [Notification W-044](../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md#contact-evidence) | Return per-destination evidence and recovery decisions to W-036 through W-039. |
 | Can Munin detect contact loss and recover after a rebuild? | [Monitoring W-045 and W-046](../../homelab-monitoring-observability/changes/2026-12-20-munin-contact-assurance/WORK.md) | Return independent detection and staged recovery proof to W-039. |

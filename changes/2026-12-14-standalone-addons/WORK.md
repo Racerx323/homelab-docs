@@ -2,15 +2,15 @@
 
 ## Current position
 
-Chisle restored and inactive downloads removed. Ubuntu restart verification remains pending.
+December 22. W-003 passed after the natural WSL restart.
 
 ## Next action
 
-W-003. Aaron to review the Windows handoff before any separately authorized WSL restart.
+None. Recheck after changes to startup or tool ownership.
 
 ## Tasks and findings
 
-The initial entries below precede the later dispositions in the execution record. W-003 remains blocked for the WSL transition.
+The initial entries below precede the later dispositions in the execution record. See the final restart disposition.
 
 - W-001 In progress (AC-1). Capture original wrapper before Headroom removes it.
   Verify an isolated converter with synthetic documents and rejected inputs.
@@ -118,6 +118,8 @@ checks and personal skill repository checks passed. Parent vexp verification
 was unavailable outside Git. Preserved Cline, upstream provenance, shared
 usage data and historical recovery evidence.
 
+W-003 Resolved December 22. [Startup evidence](RESULT.md#december-22-startup).
+
 ## Standing limits
 
 Preserve the plan’s acceptance and recovery requirements. No operational
@@ -130,15 +132,11 @@ authority carries forward from a dated record.
   "schema": 1,
   "project": "standalone-addons",
   "owner": "homelab-docs",
-  "status": "blocked",
-  "last_reconciled": "2026-12-19",
-  "next_action": "W-003",
-  "blocked_by": [
-    "W-003 requires a Windows-side handoff"
-  ],
-  "decisions": [
-    "W-003 Aaron to choose an attended WSL restart window"
-  ],
+  "status": "resolved",
+  "last_reconciled": "2026-12-22",
+  "next_action": null,
+  "blocked_by": [],
+  "decisions": [],
   "reviews": []
 }
 ```

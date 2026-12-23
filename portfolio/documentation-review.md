@@ -51,4 +51,8 @@ and the [deployment lifecycle](../../homelab-server-configs/Caddy/docs/DEPLOYMEN
 with the [operation specification](../../homelab-server-configs/Caddy/manifests/serving-health-operation.yaml)
 at server revision b2d35ff. Primary checks before replication and restoration
 before exposure agree. Partial replication requires reconciliation and
-continued DNS hold. Review Notification and NTP next. No deployment test.
+continued DNS hold. No Caddy deployment test.
+
+December 22. Notification's [sidecar installation](../../homelab-notification/apprise-api/docs/CONFIGURATION.md) now retains the locally built image by tag while the service selects the immutable ID. Verify permissions and policy before changing the locked drop-in. Restore the recorded predecessor on failed activation. W-026 verified automatic startup on the second reboot. W-034 retains both listener decisions.
+
+For NTP compare the [source upgrade record](../../homelab-ntp/changes/2026-12-09-source-upgrades/WORK.md) with [native recovery](../../homelab-ntp/ntpsec/operations/source-upgrade/native.py). Preserve candidate identity and recovery receipts. The [weekly checker](../../homelab-ntp/ntpsec/operations/source-upgrade/release_check.py) still submits HTTP and checks 200. Keep W-018 open for authenticated transport and W-020 for missing evidence. No NTP deployment or replay. Next trace replacement installation from declared inputs.

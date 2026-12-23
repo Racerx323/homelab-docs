@@ -1,7 +1,6 @@
 # CBM startup result
 
-Partial. The startup service is installed and enabled. The existing live
-session still owns the daemon. No clients were disconnected.
+Accepted December 22. Earlier partial results follow for context.
 
 ## Acceptance
 
@@ -11,9 +10,9 @@ session still owns the daemon. No clients were disconnected.
 - AC-2 passed. Eleven tests, user unit verification, pre-commit and relative
   links passed. The [toolstack](../../docs/development-tool-stack.md#codebase-memory-indexing-and-agent-workflow)
   records shell selection separately from the absolute service path.
-- AC-3 partial. The installed files matched source and the ten existing
+- AC-3 before restart. The installed files matched source and the ten existing
   Git watches and hashes passed. Live permanent mode and its registration
-  receipt await client exit. No WSL reboot was attempted.
+  receipt awaited client exit. No WSL reboot was attempted.
 
 ## Installed files
 
@@ -32,3 +31,7 @@ The first retry policy logged a failure each minute. It was replaced during
 the wait. No daemon rollback was needed. The [ledger](WORK.md) tracks final
 verification. The [lifecycle guide](../../docs/codebase-memory-installation-and-lifecycle.md#pause-or-remove-startup)
 covers removal and return to session-managed operation.
+
+## December 22 startup
+
+AC-3 passed. WSL began a new boot at 09:44 CST. The enabled user service started a permanent daemon. The boot journal recorded ten Git scans and ten verified registrations with zero failures by 09:45:15. Native status later showed permanent mode with zero committed clients. No forced disconnect or restart.

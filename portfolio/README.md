@@ -8,6 +8,8 @@ authorized work. Links assume sibling checkouts. No entry grants permission.
 
 ## Where to resume
 
+[Weekly sender DNS passed](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#weekly-dns-acceptance). [Caddy W-062 archived and replacement verified](../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/RESULT.md#w-062-archive-and-replacement). [W-030 deployed on both proxies and svmf](../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/RESULT.md#revision-3-live-results). Four tests confirmed. [W-030 archive verified](../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/RESULT.md#w-030-terminal-publication). Aaron accepted the Caddy outage-test exception. [Weekly delivery and backend startup passed](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-22-weekly-acceptance). [Pi-hole cold return passed](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-22-cold-return). Preserve listener holds. Check [legacy dependencies](../changes/2026-12-19-engineering-portfolio/RESULT.md#legacy-impact-review) before changing alert routes.
+
 | Question | Owner | Return condition |
 | --- | --- | --- |
 | Can the receiver trial resume? | [NTP W-023](../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-023-pilot-acceptance) | Independent recovery, W-021 and W-022 proof. Separate trial approval and attended acceptance. |
@@ -15,7 +17,7 @@ authorized work. Links assume sibling checkouts. No entry grants permission.
 | Who owns incident alerts and fleet migration? | [Notification W-022 and W-029](../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md) | Authenticated receipt to Monitoring and NTP. General migration is independent. |
 | Can a failed notification safely be retried? | [Notification W-044](../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md#contact-evidence) | Return per-destination evidence and recovery decisions to W-036 through W-039. |
 | Can Munin detect contact loss and recover after a rebuild? | [Monitoring W-045 and W-046](../../homelab-monitoring-observability/changes/2026-12-20-munin-contact-assurance/WORK.md) | Return independent detection and staged recovery proof to W-039. |
-| What remains after Pi-hole mail enrollment? | [Notification W-040](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-040-preferred-deployment) | Both hosts passed controlled routing. Aaron to resume [preferred scheduled review](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-22-preferred-review) December 22 at 08:15 CST. [Foundation W-005](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#mail-frontend-convergence) owns package-managed sendmail on both hosts. [W-016](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-016-attended-release) deployed the five-second check on both nodes. [W-011 failover accepted](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-011-failover-acceptance). Caddy to check login readiness at the next approved preferred reboot. Track natural reports separately. |
+| What remains after Pi-hole mail enrollment? | [Notification W-040](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-040-preferred-deployment) | Both hosts passed controlled routing. [Scheduled launches verified](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-22-scheduled-review). Correlate the next natural report. [Foundation W-005](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#mail-frontend-convergence) owns package-managed sendmail on both hosts. [W-016](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-016-attended-release) deployed the five-second check on both nodes. [W-011 failover accepted](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-011-failover-acceptance). Caddy to check login readiness at the next approved preferred reboot. Track natural reports separately. |
 | Why did the Pi 4 SMART pilot still notify? | [Notification W-041](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-041-pilot-mail-retirement) | Retired the affected drive’s SelfTest mail on December 21. Monitoring and other warning routes remain enabled. Recheck at hook upgrade or drive replacement. |
 | What caused the recurring 05:30 rejection? | [Notification W-034](../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-034-pi-4-attribution) | Confirm sender attribution and [Pi 4 consumer routes](../../homelab-server-configs/msmtp/docs/PI4.md) before changing shared aliases. |
 | Where do I resume Webmin HTTPS and certificate renewal across the fleet? | [Pi-hole Foundation W-010, W-012, W-014 and W-015](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#tasks-and-findings) | Review the [fleet qualification results](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#fleet-webmin-qualification). At reissue, obtain approval and verify HTTPS over IPv4 and IPv6, startup safeguards and recovery on each of the six hosts in turn. |
@@ -166,8 +168,8 @@ replacement workstation, link this script into an unused
 | `homelab-portfolio status` | Project status and reconciliation date |
 | `homelab-portfolio next` | Owner steps on open and in-progress projects |
 | `homelab-portfolio blocked` | Blockers including partial holds |
-| `homelab-portfolio overdue` | Pending dates before today in America/Chicago |
-| `homelab-portfolio upcoming` | Resume dates from today onward, including later reviews of overdue work |
+| `homelab-portfolio overdue` | Prior due dates and timed reviews at or past their Chicago resume minute |
+| `homelab-portfolio upcoming` | Future resume times and date-only entries from today onward, including later reviews of overdue work |
 | `homelab-portfolio attendance` | Intervention and expiring observation windows |
 | `homelab-portfolio reminders` | Missing, manual or failed reminders |
 | `homelab-portfolio retention` | Deadlines within seven days, past deadlines and unknown limits |
@@ -179,7 +181,7 @@ exit status and errors before using partial results. Invalid entries or
 index drift return 1. Legacy records are visible but excluded from the
 automated views. Review native service records separately, especially
 [Nautobot](../../homelab-server-configs/Nautobot/docs/ROADMAP.md).
-The four follow-up views include the native review blocks in NTP readiness
+The time-based views include the native review blocks in NTP readiness
 and the Nautobot roadmap. Date-only records appear as unclassified until
 the owner reconciles them. Verified means the owner checked the saved
 occurrence. Reports do not query Apprise, establish receipt or wake Codex.

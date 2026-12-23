@@ -316,3 +316,5 @@ This repository also maintains the reusable baseline, the LikeC4 and Mermaid
 jobs, and the repository governance workflow. For the checks used on a change,
 consult the owning workflow and its tool pins. [Workflows](../.github/workflows)
 · [GitHub Actions governance](github-actions-governance.md)
+
+See [Code Registry MCP](code-registry-mcp.md) for the standalone Doppler helper, read-only tool list and recovery.

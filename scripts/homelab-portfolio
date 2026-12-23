@@ -81,15 +81,22 @@ def reviews(items, body, native=False):
     return items
 
 
-def review_rows(items, view, today):
+def review_rows(items, view, today, now=None):
     for item in items:
         due = day(item["due"])
         timed = "resume" in item
-        if view == "overdue" and due < today:
-            yield item["due"] + " " + item["task"]
+        resume = instant(item["resume"]) if timed else None
+        elapsed = due < today
+        if resume is not None:
+            elapsed = resume <= now if now is not None else resume.date() < today
+        if view == "overdue":
+            if due < today or elapsed:
+                label = item["resume"] if timed and elapsed else item["due"]
+                yield label + " " + item["task"]
+            continue
         if view not in VIEWS:
             continue
-        if view == "upcoming" and (instant(item["resume"]).date() if timed else due) < today:
+        if view == "upcoming" and elapsed:
             continue
         if view == "attendance" and item.get("kind") == "review":
             continue
@@ -152,7 +159,7 @@ def read(text, owner, today):
     return dict(data, step=step)
 
 
-def report(root, view, today):
+def report(root, view, today, now=None):
     index = root / "homelab-docs/portfolio/README.md"
     errors, legacy, seen, rows = [], [], set(), []
     paths, indexed, owners = set(), set(), set()
@@ -219,7 +226,7 @@ def report(root, view, today):
                 "audit": [],
             }.get(view, [])
             if view in VIEWS or view == "overdue":
-                values = list(review_rows(record["reviews"], view, today))
+                values = list(review_rows(record["reviews"], view, today, now))
             rows.extend(dict(project=name, path=label, value=v) for v in values)
         except (ValueError, OSError) as exc:
             errors.append(f"{label}: {exc}")
@@ -242,7 +249,7 @@ def report(root, view, today):
                 raise ValueError("invalid native reviews")
             items = reviews(json.loads(match[1], object_pairs_hook=unique), text.replace(block, ""), True)
             rows.extend(dict(project=owner + "/" + name, path=label, value=v)
-                        for v in review_rows(items, view, today))
+                        for v in review_rows(items, view, today, now))
         except (ValueError, OSError) as exc:
             errors.append(f"{label}: {exc}")
     if view in VIEWS or view == "overdue":
@@ -256,7 +263,8 @@ def main():
     parser.add_argument("view", choices="status next blocked overdue decisions audit".split() + list(VIEWS))
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    result = report(ROOT, args.view, datetime.now(LOCAL).date())
+    now = datetime.now(LOCAL)
+    result = report(ROOT, args.view, now.date(), now)
     if args.json:
         print(json.dumps(result, indent=2))
     else:

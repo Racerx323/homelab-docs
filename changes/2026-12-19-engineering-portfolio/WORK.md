@@ -2,13 +2,14 @@
 
 ## Current position
 
+December 22. [Legacy review](RESULT.md#legacy-impact-review) returned service dependencies. W-020 now separates elapsed timed reviews from later appointments.
+
 2026-12-20 CST. W-020 reconciled timed reviews. NTP W-020 tracks unavailable receipts.
 W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#webmin-fleet-handoff) under W-011. W-011 continues. Monitoring and Nautobot acceptance remain open. Notification W-028 owns live reminders.
 
 ## Next action
 
-W-011. Notification and NTP owners to review current deployment, recovery and security
-instructions against the maintained entrypoints in the [review queue](../../portfolio/documentation-review.md).
+W-011. Installer owners to trace replacement prerequisites after the Notification and NTP review in the [review queue](../../portfolio/documentation-review.md).
 Keep historical records intact.
 
 ## Tasks and findings
@@ -33,7 +34,7 @@ Keep historical records intact.
 | W-016 | AC-009 | Resolved | Acceptance handoffs. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 | W-017 | AC-010 | Resolved | Evidence retention. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 | W-018 | AC-010 | Resolved | Suspension and retirement. Skills owns [review and disposition](RESULT.md#intake-and-lifecycle). |
-| W-020 | AC-012 | Resolved | [Timed reviews](RESULT.md#timed-reviews) checked across owner records and native guides. |
+| W-020 | AC-012 | Resolved | [Elapsed reviews and legacy impact](RESULT.md#december-22-portfolio-review) reconciled across owner records and native guides. |
 | W-019 | AC-011 | Resolved | Workflow qualification. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 | W-021 | AC-008 | Resolved | Docs added [MCP discovery](../../docs/development-tool-stack.md#mcp-discovery). [Verification](RESULT.md#mcp-discovery) covers the Skills W-038 return and the Netdata runbook. |
 
@@ -50,7 +51,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-20",
+  "last_reconciled": "2026-12-22",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

@@ -52,6 +52,20 @@ class Portfolio(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader["read"](self.ledger(reviews=[review, review]), "homelab-docs", today)
 
+    def test_elapsed_chicago_review(self):
+        rows = reader["review_rows"]
+        slot = dict(task="W-040", due="2026-12-22", resume="2026-12-22T08:15-06:00",
+                    kind="review", reminder="verified", owner="Aaron", step="Review",
+                    evidence="Journal", deadline=None)
+        for minute in ("14", "15", "16"):
+            now = reader["instant"]("2026-12-22T08:" + minute + "-06:00")
+            self.assertEqual(bool(list(rows([slot], "overdue", now.date(), now))), minute != "14")
+            self.assertEqual(bool(list(rows([slot], "upcoming", now.date(), now))), minute == "14")
+        self.assertFalse(list(rows([dict(task="W-001", due=slot["due"])], "overdue", now.date(), now)))
+        moved = slot | dict(due="2026-12-21", resume="2026-12-22T09:00-06:00")
+        self.assertTrue(list(rows([moved], "overdue", now.date(), now)))
+        self.assertTrue(list(rows([moved], "upcoming", now.date(), now)))
+
     def test_native_review(self):
         with TemporaryDirectory() as d:
             root = Path(d)

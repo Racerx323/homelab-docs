@@ -196,3 +196,31 @@ require manual review.
 
 Docs will continue W-011 with Notification and NTP in the
 [review queue](../../portfolio/documentation-review.md).
+
+## December 22 portfolio review
+
+W-020 missed the elapsed 08:15 W-040 handoff because both views truncated the clock. Compare the Chicago instant in both readers and retain older due dates even when rescheduled. Test the minute before, at and after the handoff and preserve date-only behavior.
+
+All seven portfolio tests passed. The real 08:15 handoff appeared under overdue before retirement. Its owner removed the completed slot after review. W-024 was also reviewed. Use the renewal event for its next check. The Code Registry review remains overdue until the owner confirms scan completion.
+
+## Legacy impact review
+
+December 22. Reviewed all fifteen [legacy sources](../../portfolio/README.md). Retain history and carry these triggers into active work.
+
+| Owner and records | Effect on current work |
+| --- | --- |
+| Monitoring, Kuma installation and active monitoring | Installation accepted. Active monitoring W-005 requires a controlled DOWN/UP delivery check after an alert-route change. Apply to affected routes under W-035. No recurring test. |
+| Monitoring, Kuma APT and Pi Munin | Scheduled acceptance stands. Four camera packages await separate compatibility review. No package change or Munin restart needed for the sender. |
+| Notification upgrade | Preserve Mailrise and Apprise pins. Verify first automated pin closeout on the next real upgrade. No reason to upgrade for delivery qualification. |
+| Server Configs, Caddy cleanup | Do not revive the old Keepalived promotion layout. W-061 owns dormant callers. Preserve ARM64 restore and paired acceptance gaps with Caddy modernization. |
+| Server Configs, Apache and component moves | Closed. Use current component paths and the pinned DNS dependency for validation. |
+| Docs workstation tools and Skills Codebase Memory | Earlier installations stand. December 22 startup verified the separate persistent service. |
+| Skills Book-to-Skill, cleanup audit, harness engineering, LikeC4 and Playwright | Accepted or complete. Recheck affected adapters, fixtures or runtime on their documented upgrade triggers. No active fleet gate. |
+
+W-011 remains the owner of the deployment guide review. The legacy records remain outside machine counts. Avoid creating duplicate work for accepted outcomes.
+
+### Validation coverage
+
+The workspace verifier covered 25 of 29 paths and reported no parse errors. Its two identified tests passed. It omitted the extensionless portfolio reader, DNS additions, private admin patch and service drop-in. Direct checks covered these with the portfolio suite and all ten views, network-disabled Unbound queries, patch applicability and systemd unit verification. The portfolio remains read-only. Private portfolio-dec22 receipts are retained by Docs and the linked service owners through acceptance and authorized disposal.
+
+December 22. W-011 reviewed [Notification and NTP](../../portfolio/documentation-review.md). Trace replacement coverage next. Preserve service-specific holds.

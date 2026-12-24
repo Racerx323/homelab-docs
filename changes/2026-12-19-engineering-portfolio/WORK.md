@@ -2,6 +2,13 @@
 
 ## Current position
 
+December 24. [Portfolio review](RESULT.md#december-24-afternoon-review)
+confirmed nine scheduled checks. [NTP W-020 closed](RESULT.md#december-24-receipt-disposition)
+with four unavailable originals. Reopen only on verifiable new evidence.
+Netdata W-059 can proceed independently of W-058.
+
+## Prior position
+
 December 22. [Legacy review](RESULT.md#legacy-impact-review) returned service dependencies. W-020 now separates elapsed timed reviews from later appointments.
 
 2026-12-20 CST. W-020 reconciled timed reviews. NTP W-020 tracks unavailable receipts.
@@ -51,7 +58,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-22",
+  "last_reconciled": "2026-12-24",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

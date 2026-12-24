@@ -224,3 +224,32 @@ W-011 remains the owner of the deployment guide review. The legacy records remai
 The workspace verifier covered 25 of 29 paths and reported no parse errors. Its two identified tests passed. It omitted the extensionless portfolio reader, DNS additions, private admin patch and service drop-in. Direct checks covered these with the portfolio suite and all ten views, network-disabled Unbound queries, patch applicability and systemd unit verification. The portfolio remains read-only. Private portfolio-dec22 receipts are retained by Docs and the linked service owners through acceptance and authorized disposal.
 
 December 22. W-011 reviewed [Notification and NTP](../../portfolio/documentation-review.md). Trace replacement coverage next. Preserve service-specific holds.
+
+## December 24 receipt disposition
+
+[NTP W-020](../../../homelab-ntp/changes/2026-12-09-source-upgrades/RESULT.md#w-020-december-24-disposition)
+returned four unavailable controller receipts to W-017. Both recovery
+journals remain available. Retain the original evidence limits.
+
+## December 24 portfolio repair
+
+Corrected the Kuma weekly status from the sender and edge records.
+Verified one-time check-ins for Nautobot on December 25 and Code Registry
+on December 28, both at 07:15 America/Chicago. Their owners retain the
+receipts and retirement steps. Returned Munin rebuild evidence to
+Notification and linked Netdata workload qualification. W-025 records
+the operator confirmation of ACME. See the [portfolio](../../portfolio/README.md).
+The portfolio reader remains read-only. The reviewer repairs verified
+drift within scope and reports unresolved findings. All ten views and
+seven reader tests passed. The initial audit caught the resolved Munin
+next-action format. Corrected the owner entry and repeated the audit.
+
+## December 24 afternoon review
+
+Reconciled the W-053 pilot disposition and linked W-059 from the
+[portfolio](../../portfolio/README.md). Updated the current position for
+the W-020 receipt disposition without reopening the historical search.
+The scheduler reported no degradation. Each of nine upcoming review
+times matched one enabled occurrence. The comparison checked timing
+only. No reminder changes were needed. No timed reviews were overdue.
+The 15 legacy records remain outside automated status reporting.

@@ -6,6 +6,12 @@ The qualification questions below apply only if the provider launches it.
 
 ## Fleet renewal inventory
 
+December 25. Apache key permissions on svmf were corrected from 0644
+to 0600. Prior local access cannot be ruled out. Generate a fresh key
+for the replacement. Verify a different public key from the old leaf
+before distribution. Reconcile every consumer before revoking the prior
+certificate. Do not use the old key as the source for a new issuance.
+
 December 25. Review this inventory at reissue or January 4, whichever
 comes first. The current leaf expires January 19, 2027 at 17:59:59 CST.
 Confirm old-leaf overlap before ordering. A shortened overlap requires

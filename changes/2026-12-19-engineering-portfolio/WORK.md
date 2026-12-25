@@ -2,6 +2,15 @@
 
 ## Current position
 
+December 25. [Execution review](RESULT.md#december-25-execution).
+No extension or upgrade is available. Keep the current plan and all
+vaults active. The extended .51 offset trial is approved with recovery
+and startup prerequisites. Reissue the wildcard with a fresh key.
+
+December 25. [Afternoon review](RESULT.md#december-25-afternoon-reconciliation).
+Prioritize Code Registry capacity before December 29. NTP startup parity
+and Android HTTPS qualification can proceed independently.
+
 December 25. [Fleet follow-up](RESULT.md#december-25-fleet-follow-up).
 Verify savings with every vault active before the December 29 cutoff. Review
 all wildcard owners together at reissue or January 4.

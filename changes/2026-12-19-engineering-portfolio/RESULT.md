@@ -364,3 +364,33 @@ Both proposed NTP scopes passed isolated paired credential tests. Use
 the staged Caddy publisher on A before replication to B. Installed
 credentials, routing and time services remain unchanged. No account
 savings are confirmed until the next completed scan.
+
+## December 25 afternoon reconciliation
+
+No overdue reviews. The live scheduler on svmf matched all seven future
+checks by task and time. All were enabled and unrun with distinct IDs.
+No reminder changed. Retention limits remain unknown for five checks.
+Review at the recorded times. W-028 retains any ownership question if
+the absent legacy test returns.
+
+[W-025](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-025-startup-parity)
+owns cold-start parity. The attended .51 offset check ended at zero.
+W-008 owns the longer observation decision. W-023 remains paused.
+[Notification](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md)
+closed W-037 receipts. W-045 blocks HTTP retirement independently of SMTP.
+[Server Configs](../../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/RESULT.md#server-configs-consolidation)
+has local reductions only. Keep every vault active and verify charged usage
+before relying on savings. W-011 continues with replacement prerequisites.
+
+## December 25 execution
+
+Apache on svmf now restricts the wildcard key to root. Verify fresh
+key issuance and approved overlap across the entire fleet. Netdata
+returned all nine workload state sets including explicit zeros.
+The Android source matches the proposed rule. DNS and device acceptance
+remain open. Recurring Nautobot TLS and NTP credential pairing passed
+local checks only. Keep both notification listeners until the owners
+verify migration and continuity. W-025 addresses .51 startup parity.
+W-008 has approval for two settled days after independent recovery and
+parity. Keep zero until admission. No account extension is available.
+Compare actual usage after publication and sync.

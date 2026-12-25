@@ -2,12 +2,20 @@
 
 ## Current position
 
+December 25. [Fleet follow-up](RESULT.md#december-25-fleet-follow-up).
+Verify savings with every vault active before the December 29 cutoff. Review
+all wildcard owners together at reissue or January 4.
+
+December 25. [Reviews completed](RESULT.md#december-25-follow-up).
+[W-060 passed](RESULT.md#december-25-maintenance). [Both .50 alerts reached all three destinations](RESULT.md#december-25-delivery-review). Notification W-039 still owns SMTP isolation with W-034. The next OBS-05 review is January 22.
+W-011 can continue independently. [December 25 owner updates](RESULT.md#december-25-owner-updates) include the December 29 account deadline.
+
+## Prior position
+
 December 24. [Portfolio review](RESULT.md#december-24-afternoon-review)
 confirmed nine scheduled checks. [NTP W-020 closed](RESULT.md#december-24-receipt-disposition)
 with four unavailable originals. Reopen only on verifiable new evidence.
 Netdata W-059 can proceed independently of W-058.
-
-## Prior position
 
 December 22. [Legacy review](RESULT.md#legacy-impact-review) returned service dependencies. W-020 now separates elapsed timed reviews from later appointments.
 
@@ -58,7 +66,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-24",
+  "last_reconciled": "2026-12-25",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

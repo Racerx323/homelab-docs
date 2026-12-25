@@ -1,9 +1,47 @@
-# Check SSLs.com wildcard automation before renewal
+# Renew the SSLs.com wildcard manually
 
-Aaron owns W-025. Review the existing plan before the next certificate
-reactivation or paid renewal, whichever comes first. Keep the manual
-handoff until an alternative is approved and verified. This review does
-not block Apprise onboarding.
+Use the manual order and reissue process for this renewal. Review by
+January 4 or at reissue if earlier. Keep ACME on the [watch list](#w-025-disposition).
+The qualification questions below apply only if the provider launches it.
+
+## Fleet renewal inventory
+
+December 25. Review this inventory at reissue or January 4, whichever
+comes first. The current leaf expires January 19, 2027 at 17:59:59 CST.
+Confirm old-leaf overlap before ordering. A shortened overlap requires
+a new rollout and recovery decision. Obtain the replacement leaf identity
+from the reviewed issuance record. Verify key match, SANs, chain and
+validity separately for each service. Never copy a running service key
+as the renewal source.
+
+| Consumer and owner | Installed location and scope | Evidence required after manual replacement |
+| --- | --- | --- |
+| [Apache on J1-SVMF](../../homelab-server-configs/Apache2/README.md#manual-wildcard-renewal) | /etc/ssl/local.theama.co/STAR_local_theama_co.crt, both Munin and ntpviz on 443 | [W-017 automation](../../homelab-server-configs/Apache2/README.md#automated-wildcard-replacement) keeps Apache direct. Validate both enabled sites, ACLs, HTML, graphs and both address families after graceful reload. |
+| [Apprise sidecar](../../homelab-notification/apprise-api/docs/CONFIGURATION.md#replace-the-apprise-sidecar-certificate) on J1-SVMF | /etc/apprise-sidecar/certs/current/fullchain.pem, apprise-backend on 8443 | Verify backend SNI and health from both proxies. Preserve the authenticated edge. |
+| [Netdata Parent](../../homelab-monitoring-observability/netdata/docs/OPERATIONS.md#verify-the-wildcard-handoff) on J1-SVMF | /etc/netdata/ssl/parent.pem, svmf on 19998 and 19999 | Verify dashboard upstream from both proxies and stream TLS and reconnection on all four Children. Review Child CA trust if issuer changes. |
+| [Caddy HA](../../homelab-server-configs/Caddy/docs/OPERATIONS.md#certificates) on j1-svpihole00 and j1-svpihole0 | /etc/caddy/current/tls/fullchain.pem in each immutable release | Check node names, proxy VIP, Pi-hole admin, Nautobot, uptime, Netdata and Apprise. Check local health separately. Require both W-024 timer results. |
+| [Webmin W-010 and W-015](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#next-action) on the same three hosts | /etc/webmin/miniserv.cert on each, port 10000 | Replace independently. Verify trusted LAN access, startup restrictions, disabled discovery and both families on each host. |
+| Additional Webmin onboarding | j2-svpi4mf currently self-signed, j2-svntp and j2-svntp1 currently HTTP | Qualify the first wildcard installation separately. Never delay existing consumer renewal for these three additions. |
+
+The fleet review covered eight Linux hosts. Three already have eight
+independent wildcard installations. Apache has two vhosts sharing one
+installation. The Pi 3 and Jetson have no identified wildcard endpoint.
+The SVMF Orb listener uses another leaf. Reconcile /etc/ssl/local.theama.co
+copies on both proxies with release preparation before changing them.
+Check new consumers and aliases against current inventory before reissue.
+
+1. Capture the served leaf and recovery source per consumer. Verify that
+   both HA peers are healthy. Coordinate shared dependency windows.
+2. Use the owner's guarded procedure for each backend separately. Keep
+   monitoring and alerting available while another consumer changes.
+   Check the edge after each backend. Update Caddy serially, standby
+   first, then the other proxy after acceptance. Change Webmin serially.
+3. Stop progression on identity, chain, access, continuity or health
+   failure. Recover the affected service with its previous trusted pair
+   under that operation's authority. Do not restore a revoked leaf.
+4. Reconcile served identities, browser evidence, timers and outstanding
+   old copies before retiring any recovery input. A compromised shared key
+   requires coordinated replacement and revocation across all consumers.
 
 ## Start with the current order
 
@@ -95,8 +133,8 @@ Keep the January 4 review unless reissue occurs sooner.
 
 ## December 24 assessment
 
-Aaron confirmed ACME on the active wildcard order. This resolves the
-availability question. The [plan guide](https://www.ssls.com/knowledgebase/how-ssl-plans-work/)
+The initial interpretation of the announcement was incorrect. See the
+[December 25 correction](#w-025-disposition). The [plan guide](https://www.ssls.com/knowledgebase/how-ssl-plans-work/)
 alone cannot establish order terms. Prefer a single renewal client with
 controlled distribution if these checks pass by January 4.
 
@@ -150,6 +188,12 @@ issuance or installation occurred.
 
 ## W-025 disposition
 
-Qualification approved. Automation remains unaccepted. Return the live decision to
-[AC-013](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#service-handoffs). Keep manual renewal
-until a replacement is accepted. This research is independent of W-015.
+December 25. Aaron selected manual renewal. W-025 is decided. SSLs.com
+advertised December 2026 availability, but we have no confirmation of
+public rollout or eligibility for this order. Stop active ACME work.
+
+Docs owns the watch. At each manual renewal review or on a provider
+release notice, check for public instructions and an account-specific
+directory and binding procedure. Reopen qualification only with evidence
+of wildcard support for this plan. DNS access and any live trial remain
+separate decisions. Return changes to [AC-013](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#service-handoffs).

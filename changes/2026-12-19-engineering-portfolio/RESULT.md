@@ -253,3 +253,114 @@ The scheduler reported no degradation. Each of nine upcoming review
 times matched one enabled occurrence. The comparison checked timing
 only. No reminder changes were needed. No timed reviews were overdue.
 The 15 legacy records remain outside automated status reporting.
+
+## December 25 portfolio review
+
+At 09:35 CST the [portfolio](../../portfolio/README.md) still showed three
+overdue reviews. Aaron should check Nautobot W-033 protection first,
+then Notification W-034 and W-037 with Windows available, then the
+NTP W-018 comparison. Use retained evidence only. No job replay.
+
+Discord showed check-ins at 07:15, 07:20 and 09:00 CST. Only the first
+and last included project markers. SSH could not verify the scheduler
+host key. Notification W-028 must verify the trusted connection, match
+definitions, run history and receipts, and preserve uncertain records.
+No reminder changed. Check Netdata W-059 manually on December 28 at
+09:15 CST or the next waking catch-up. Check for an existing occurrence
+before scheduling anything.
+
+Removed the obsolete [proxy hold](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-24-proxy-acceptance)
+and distinguished the paused receiver trial from passive assessment.
+Corrected the [Nautobot pre-change hold](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#weekly-sender-readiness)
+and [W-020 disposition](../../portfolio/documentation-review.md).
+Separated retired Pi-hole staging from the next action. These record
+corrections change no installation or service acceptance.
+
+All ten views and seven reader tests passed. The audit covered 16
+structured records and listed 15 legacy records separately. Seven future
+reviews include one manual check. Eight retained reviews have no recorded
+deadline. No intervention or expiring observation window was listed.
+
+## December 25 follow-up
+
+The [portfolio](../../portfolio/README.md) links the three completed
+reviews, remaining evidence limits and W-068 correction. Notification
+matched and retired three check-ins and verified the W-059 occurrence.
+Monitoring W-060 owns the two resolver gaps and fleet review. Previous
+09:35 findings remain historical.
+
+All ten views passed with no overdue reviews or missing reminders.
+Seven portfolio tests, six Nautobot documentation tests and nine Discord
+tests passed. The workspace verifier covered 24 of 25 changed paths.
+Direct JSON comparison limited the omitted workload ledger changes to
+W-033. Local links, Markdown, Git whitespace and redacted secret checks
+passed. The mapped-owner audit found no Git metadata or coverage errors.
+
+## December 25 maintenance
+
+[Netdata W-060](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#w-060-rollout)
+covered five hosts. Both NTP reboots passed and the OBS-05 review moved
+to January 22. [Notification W-039](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-25-replacement-alert-gap)
+owns the excluded replacement alerts independently of W-036. The Kuma
+subjects passed. No changes to Munin routing.
+
+## December 25 delivery review
+
+[Monitoring W-047](../../../homelab-monitoring-observability/changes/2026-12-20-munin-contact-assurance/RESULT.md#w-047-delivery-acceptance)
+closed after Aaron confirmed both .50 tests on Pushover, Discord and email.
+[Notification W-039](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-039-confirmed-delivery)
+still needs SMTP isolation evidence or an explicit exception before
+W-034 can retire that listener. Do not repeat the tests.
+
+Corrected the [NTP readiness summary](../../../homelab-ntp/ntpsec/docs/PRODUCTION-READINESS.md#decision-and-next-action)
+against [W-024](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-024-execution).
+The January 22 review covers recurrence. Both postboot runs passed.
+The owner verified the replacement reminder and retired the December 31
+leap reminder. The December 31 Netdata memory review remains scheduled.
+No installation, recovery procedure or reminder changed in this review.
+
+## December 25 owner updates
+
+[W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-25-volume-and-weekly-scope)
+takes priority at the December 28 review. [Manual renewal](../../docs/ssls-wildcard-renewal-review.md#w-025-disposition)
+settles W-025. [W-033](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#current-next-action)
+matched the snapshot and eight historical trees. Later coverage remains open.
+[W-037](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-25-listener-and-receipt-review)
+closed. Keep both listeners pending separate decisions.
+[W-056](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#w-056-parent-access)
+keeps Cloud and dashboard access. [Static timing](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#static-correction-reassessment)
+is separate from reboots and [release notification qualification](../../../homelab-ntp/changes/2026-12-09-source-upgrades/RESULT.md#w-018-offline-qualification).
+The NTP offline suite required a local socket and passed outside the
+sandbox. No service changes or new schedules.
+
+## December 25 fleet follow-up
+
+The [renewal inventory](../../docs/ssls-wildcard-renewal-review.md#fleet-renewal-inventory)
+now includes all identified consumers. Apache remains direct.
+[W-033](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#current-next-action)
+separates current protection from December 2 recovery evidence.
+[W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#w-013-capacity-decision-and-manual-sync)
+prioritizes the existing subscription cap. The December 28 check carries
+the capacity review. No live credit or account action is assumed.
+[Notification](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-25-caller-reconciliation-and-separate-restrictions)
+keeps both ports pending independent acceptance. The [sender](../../../homelab-ntp/changes/2026-12-09-source-upgrades/PLAN.md#w-018-activation-proposal)
+and [static correction](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/PLAN.md#w-008-controlled-nmea-proposal)
+are independent proposals. No live mutation or account action.
+
+## December 25 implementation follow-up
+
+Keep every vault active. [W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-25-removal-assessment)
+owns measured billing after publication. Apache W-017 joins automated
+replacement after manual issuance. Nautobot W-033 classifies December 2
+as a disposal candidate. Caddy W-069 and NTP W-008 passed limited offline
+checks. Neither service changed.
+
+## December 25 publication review
+
+NTP a3b73a9 preserves the OBS-09 reader and a retrievable commissioning
+history. The .51 supervisor uses direct startup. The staged trial patch
+round-tripped offline. The trial requires an attended service interruption.
+Both proposed NTP scopes passed isolated paired credential tests. Use
+the staged Caddy publisher on A before replication to B. Installed
+credentials, routing and time services remain unchanged. No account
+savings are confirmed until the next completed scan.

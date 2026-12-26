@@ -13,6 +13,15 @@ changes. Do not require a fleet audit before unrelated deployments.
 | 5 | Maintainers, troubleshooting and examples | Check commands, expected results and links against maintained interfaces without contacting targets. |
 | 6 | Record owners, archived documents | Confirm navigation identifies superseding guidance. Preserve original evidence and approvals. |
 
+## Next review
+
+Docs and Webmin should trace a fresh managed HTTPS installation, startup
+guard, later renewal and recovery against the
+[retired credentials](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#wildcard-retirement-complete).
+Verify that the managed path works without legacy MiniServ files or
+the previous NEXT values. Record reproducible evidence or return each
+gap to the installer owner. Preserve the .51 read-only restriction.
+
 ## Review loop
 
 ```mermaid

@@ -2,6 +2,14 @@
 
 ## Current position
 
+December 26 CST. [Pause handoff](RESULT.md#december-26-pause-handoff).
+All seven repositories reached verified main revisions. The previous
+wildcard is retired. The December 28 trial attendance and January 4
+certificate reminder are cancelled. Six independent reviews remain.
+Keep .51 Webmin read-only and both alert listeners available.
+
+## Previous position
+
 December 25, 22:28 CST. [Late portfolio review](RESULT.md#december-25-late-portfolio-review).
 W-008B failed and recovery verified. The December 28 console action is
 retired. Prioritize .51 theme token disposition, the three remaining
@@ -58,7 +66,10 @@ W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#we
 
 ## Next action
 
-W-011. Trace fresh-key recovery for the Apprise sidecar and both Caddy releases, then verify the managed Webmin rebuild and renewal handoffs in the [review queue](../../portfolio/documentation-review.md).
+W-011. Docs and Webmin should trace a replacement host from the managed
+profile through startup, renewal and recovery using the [review queue](../../portfolio/documentation-review.md).
+Verify that no path depends on retired MiniServ files. Aaron should
+check Registry eligibility December 26 at 13:55 CST before any retry.
 Keep historical records intact.
 
 ## Tasks and findings
@@ -100,7 +111,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-25",
+  "last_reconciled": "2026-12-26",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

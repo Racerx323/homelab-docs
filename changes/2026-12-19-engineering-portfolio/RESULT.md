@@ -512,3 +512,75 @@ The Netdata memory review must separate the December 25 Parent restart.
 No overdue review or attendance requirement surfaced across 16 tracked
 records and the native dates. Fifteen legacy ledgers remain outside the
 structured views. No timetable change, publication or deployment.
+
+## December 26 pause handoff
+
+**Resume with the Registry account check at 13:55 CST on December 26.**
+Aaron should compare each vault’s last code update and analyzed commit
+before requesting a sync. Skip current vaults. No console attendance
+is needed. If missed, check eligibility at the next opportunity before
+December 29. Publication alone establishes no billing credit.
+
+### Completed and verified
+
+- Seven main branches matched the reviewed commits and all 12 final
+  hosted workflows passed. DNS 8e04716, Docs 2298e50, Monitoring e601f93,
+  Notification 571ab89, NTP ac3ecb9, Server Configs f635e59 and Skills
+  a48db73. Server Configs corrected the documentation link and tested
+  the different renewal and release validity thresholds. These revisions
+  precede this local handoff.
+- [Foundation W-010 and W-017](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#wildcard-retirement-complete)
+  verified 11 installations, 48 frontend checks, both proxy backend paths
+  and canonical custody. Aaron confirmed revocation and workstation deletion.
+  Removed three staging entries, 31 legacy files and TLS material from
+  70 retired trees. Non-TLS configuration remains protected. No claim
+  about provider history, external snapshots or physical erasure.
+- [Caddy W-024 and W-072](../../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/RESULT.md#w-072-switch-maintenance-and-recovery)
+  returned both expiry checks and confirmed recovery after switch maintenance.
+  Four old alerts were discarded on instruction. Original receipt remains
+  unknown. Four fresh tests passed, including provider sends and Discord
+  matches. No replay. No continuing outage was observed.
+- [Netdata W-015](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-25-parent-rotation)
+  recorded two peers at 120 seconds and four at 172 seconds. Preserve
+  the failed timing check. All four streams were present at retirement.
+
+### Open work and resume conditions
+
+| Priority and owner | Uncertainty or constraint | Next check and evidence needed |
+| --- | --- | --- |
+| P0 Aaron and [Registry W-013, W-005](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-26-publication) | Charged usage and scan coverage are unverified. | Check the two current revisions at the time above. Keep all vaults active. Verify completed versions, all categories and actual charged usage before December 29. |
+| P0 Webmin W-015 | Logout did not prove .51 theme token invalidation. | Read-only inspection must show the affected mapping and listener removed or replaced. No token replay. Verify external IPv4 denial and SVMF address translation before accepting access controls. |
+| P1 [NTP W-008B](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#jetson-timing-review) | Zero recovery passed after a Jetson timeout. No corrected day qualified. Session duration alone cannot identify the cause. | Compare manager startup and probe completion. Review the single-timeout rule before a new attended decision. Keep W-023 paused pending W-021 independent recovery. |
+| P1 NTP W-018 and Caddy W-069 | Both inactive host deposits passed. Proxy staging and delivery remain unproved. | Validate the proposal against the refreshed parent, verify HA, rejection and delivery, then return evidence before sender cutover. |
+| P1 [Notification W-045](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md#next-action) and Caddy W-070 | Only isolated mobile checks passed. | Verify wired and Wi-Fi VLAN 1 on IPv4 and IPv6, routed-source denials and both backend accounts before DNS and phone acceptance. No extra phone login. |
+| P1 Notification W-029, W-034 and W-039 | Rare HTTP callers, Kuma replacement and SMTP continuity remain open. | Correlate natural events and qualify each restriction independently. Keep both listeners until their callers pass. |
+| P1 [Security W-015](../../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#next-action) | The certificate dependency is satisfied. Workflow and transport findings remain. | Service owners return dispositions. Security reviewer obtains separate rescan authority and verifies coverage. |
+| P1 Monitoring W-006, W-053 and W-059 | Parent headroom, rebuild evidence and patch acceptance remain limited. | Follow the dated checks below. At the next patch verify the attended command. Review four-peer recovery timing before another rotation. |
+| P2 Caddy W-005, W-013, W-014 and W-057 | Historical selectors, paired recovery and native validation remain open. | Prove replacement and independent alerting before retirement. Resume native tests when a disposable ARM64 pair and compatible Debian runtime are available. Exclude production proxies. |
+| P2 [Nautobot W-004](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#current-next-action) and W-031 | Historical trigger evidence and recurring HTTPS migration remain incomplete. | Check December 8–14 snapshots or start a fresh observed interval. Keep lookup and backup measurements separate. Require recurring sender receipt before cutover. |
+| P2 Pi-hole W-005 and Notification W-040 | Mail frontend convergence and attribution remain open. | Correlate the next natural report on each host. Review login readiness at the next approved preferred reboot. |
+| P2 Docs W-011 and Webmin | Live migration does not establish replacement-host recovery. | Trace managed installation and renewal against maintained inputs without retired credentials. |
+
+### Reviews and custody
+
+No overdue review or outstanding console intervention appeared in the
+December 26 portfolio audit. All times below are America/Chicago.
+Aaron owns the reviews except the Registry reviewer’s scan check.
+The December 26 account check is a manual handoff. The six retained
+one-offs were unchanged at reminder retirement.
+
+| Date and time | Review and missed-check handling |
+| --- | --- |
+| December 28, 07:15 | Registry reviewer checks completed replacement coverage. Revisit on completion if delayed. |
+| December 28, 09:15 | Check WSL release journal, five Agents and pending state at the next waking catch-up. |
+| December 28, 10:15 | Check Kuma and W-038 sender journals, receipts and timers promptly. Follow any active run to completion. |
+| December 31, 18:15 | Review seven days of Parent memory, continuity, retention, ML and Pi 3 swap pressure. Check retained samples promptly if missed. |
+| January 6, 09:00 | Review Nautobot credentials. Complete rotation before January 13 at 15:17 CST. |
+| January 22, 13:00 | Inspect the .50 leap receipt and next timer. Do not rerun the job. |
+
+The December 28 .51 intervention and January 4 certificate definition
+were retired. Reminders do not resume Codex. Service owners retain
+restricted receipts through their recorded review triggers. Docs retains
+private fleet-advance-sEIFpdCv publication checks through the next
+portfolio review. No live operation, resend or publication follows
+from this handoff.

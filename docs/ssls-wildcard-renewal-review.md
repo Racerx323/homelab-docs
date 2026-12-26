@@ -36,8 +36,8 @@ as the renewal source.
 The fleet review covered eight Linux hosts. Six hosts now have eleven
 independent wildcard installations. Apache has two vhosts sharing one
 installation. The Pi 3 and Jetson have no identified wildcard endpoint.
-The SVMF Orb listener uses another leaf. Reconcile /etc/ssl/local.theama.co
-copies on both proxies with release preparation before changing them.
+The SVMF Orb listener uses another leaf. The legacy Lighttpd copies on both proxies were retired.
+Use the active release and canonical credentials for the next review.
 Check new consumers and aliases against current inventory before reissue.
 
 1. Capture the served leaf and recovery source per consumer. Verify that

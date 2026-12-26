@@ -2,6 +2,31 @@
 
 ## Current position
 
+December 25, 22:28 CST. [Late portfolio review](RESULT.md#december-25-late-portfolio-review).
+W-008B failed and recovery verified. The December 28 console action is
+retired. Prioritize .51 theme token disposition, the three remaining
+certificate installations and December 26 Registry eligibility.
+
+## Earlier December 25 positions
+
+December 25, 20:17 CST. [W-011 review](RESULT.md#december-25-trial-and-capacity-review)
+reconciled Netdata and Webmin scope. Preserve .51 capture and incident
+delivery. Aaron checks Registry eligibility December 26 at 13:55 CST
+and returns to the console December 28 at 17:30 CST.
+
+December 25, 19:31 CST. [Portfolio review](RESULT.md#december-25-evening-portfolio-review).
+Both priority revisions passed CI. Registry still showed earlier commits.
+Aaron should check eligibility on December 26 at 13:55 CST. The December
+28 review remains scheduled. No overdue reviews surfaced.
+
+December 25 evening. [Window and renewal review](RESULT.md#december-25-window-and-renewal-review).
+Check W-013 eligibility December 26. [W-008 failed acquisition and recovered](RESULT.md#december-25-operational-follow-up).
+The new wildcard is staged. Service owners still need to qualify cutover.
+
+## Earlier December 25 reviews
+
+December 25. [Portfolio check](RESULT.md#december-25-portfolio-check). Use the W-013 retry window and continue W-011 independently.
+
 December 25. [Execution review](RESULT.md#december-25-execution).
 No extension or upgrade is available. Keep the current plan and all
 vaults active. The extended .51 offset trial is approved with recovery
@@ -33,7 +58,7 @@ W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#we
 
 ## Next action
 
-W-011. Installer owners to trace replacement prerequisites after the Notification and NTP review in the [review queue](../../portfolio/documentation-review.md).
+W-011. Trace fresh-key recovery for the Apprise sidecar and both Caddy releases, then verify the managed Webmin rebuild and renewal handoffs in the [review queue](../../portfolio/documentation-review.md).
 Keep historical records intact.
 
 ## Tasks and findings

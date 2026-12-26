@@ -394,3 +394,121 @@ verify migration and continuity. W-025 addresses .51 startup parity.
 W-008 has approval for two settled days after independent recovery and
 parity. Keep zero until admission. No account extension is available.
 Compare actual usage after publication and sync.
+
+## December 25 portfolio check
+
+The [sync schedule](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#manual-sync-schedule)
+records the provider blocks and Aaron’s December 26 retry window. Check
+the analyzed revisions and charged usage before counting savings.
+The switch interruption explains the ntpviz gap. Startup parity remains
+a separate NTP action. The Caddy repair run added a container capability,
+so it cannot close W-057. Keep the original isolation requirements.
+No overdue portfolio review surfaced. The December 28 checks remain due.
+
+## December 25 window and renewal review
+
+[NTP startup parity](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-025-production-parity)
+passed. The [W-008 candidate](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-integrated-recovery-qualification)
+has an admission cutoff outside the scheduled review list. Aaron must
+confirm incident authority and attend admission and recovery if proceeding.
+W-023 stays paused.
+
+[Issuance and staging](../../docs/ssls-wildcard-renewal-review.md#staged-renewal)
+and the [W-010 baseline](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#renewal-baseline)
+supersede the reissue instruction. W-011 can trace replacement inputs
+and recovery now. Keep the January 4 review and both W-024 checks open.
+The December 26 [manual sync](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#manual-sync-schedule)
+depends on provider eligibility and CI. No account savings verified here.
+
+## December 25 operational follow-up
+
+[W-008](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-december-25-activation)
+consumed the candidate. The acquisition deadline ended the trial.
+The automatic guard restored zero. The December 28 check-in was retired.
+[Recovery and retirement passed](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-recovery-and-retirement). No corrected days qualified.
+
+[Apache and Webmin](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-25-native-callback-checks)
+passed isolated checks. Production qualification remains open. Keep
+the existing certificate active pending a complete reviewed operation.
+[Netdata](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-25-evening-inventory)
+found no eligible patch delta. [Notification](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#evening-caller-and-handoff-checks)
+retains the two listener decisions and Android verifier handoff.
+
+## Evening validation
+
+Docs retains private fleet-evening-puhqbwma through owner review.
+Records 1, 3–6 and 8–9 cover local activation, sender, monitoring and
+restore tests, including the first container entrypoint error. Records
+11–16 cover native reads, package review and isolated callback checks.
+Records 51–56 cover sender regression, bridge attribution, staging
+inventory, Child trust and Webmin hostname tests. No deployed certificate,
+new sender secret, listener restriction or package installation followed.
+The [Webmin correction](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#webmin-admission-correction)
+is local. Workstation qualification does not grant production acceptance.
+
+## December 25 evening portfolio review
+
+At 19:31 CST all ten Home Lab vaults reported ready. GitHub main and
+successful validation matched Server Configs 5edf312 and Personal Codex
+Skills ee917f1. Server Configs also passed CodeQL. Registry histories
+still led with e259f0a and 06452d7 respectively. Neither target appeared
+in the returned histories. No charged usage or savings verified.
+
+Aaron owns the [conditional manual sync](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#manual-sync-schedule).
+December 26 at 13:55 CST is an eligibility opportunity. Check analyzed
+commits and provider availability first. Skip current vaults. A delay
+reduces the time for a second update before December 29. Keep the
+December 28 check-in. No separate reminder was scheduled for eligibility.
+
+W-011 reconciled the [mobile decision](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-045-default-lan),
+[trial correction](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-network-reach)
+and [recovery scope](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-25-production-recovery)
+in the index. The new Webmin installations do not block renewal.
+The audit covered 16 structured ledgers and native review dates.
+A separate check of the 15 legacy records found no additional overdue
+review. Seven scheduled reviews show verified reminders in owner records.
+Five have unknown evidence deadlines. Check promptly if missed.
+No scheduler readback or service change during this review.
+
+## December 25 trial and capacity review
+
+W-011. Corrected [Foundation W-007 and W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md)
+against the [Netdata decision](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/WORK.md#current-position)
+and [renewal inventory](../../docs/ssls-wildcard-renewal-review.md#fleet-renewal-inventory).
+Both proxies are enrolled. Further hosts need individual review. Keep
+the three new Webmin enrollments separate from existing service renewal.
+
+At 20:16 CST the sealed W-008B observer returned 111 reports, PPS reach
+377 and no hold or alarm. NTP retains the private fleet-advance-sEIFpdCv
+readback through trial retirement. Preserve alert delivery. Registry
+returned ten ready vaults with unchanged versions and update times.
+Charged usage remains unverified. Use the existing conditional retry
+and December 28 review. Eight upcoming entries include one intervention.
+No overdue or missing reminder entry surfaced. Reminder status comes
+from owner records. No scheduler change or service mutation.
+
+## December 25 late portfolio review
+
+W-011. [Trial recovery](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008b-early-recovery)
+supersedes the console instruction. The failed measurement remains.
+All seven scheduled Apprise check-in times matched the portfolio, with
+seven of 100 slots used and no W-008B definition. Private scheduler
+readback stays with Docs in fleet-advance-sEIFpdCv through review.
+Five reviews have unknown evidence deadlines. Check promptly if missed.
+
+[Foundation](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#next-action)
+reports six Webmin deployments, Apache and Netdata on the fresh leaf.
+Preserve the .51 read-only restriction and confirm theme token invalidation.
+The Apprise sidecar and Caddy pair still require independent qualification
+and serial activation. W-024 returns both timer results after renewal.
+Separate [security acceptance](../../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#next-action)
+also needs disposition and authorized rescan.
+
+The two priority Registry histories still led with e259f0a and 06452d7.
+[Published reductions](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-25-published-delta)
+are not charged usage. Check eligibility December 26 at 13:55 CST and
+actual usage before December 29. No manual sync or provider change.
+The Netdata memory review must separate the December 25 Parent restart.
+No overdue review or attendance requirement surfaced across 16 tracked
+records and the native dates. Fifteen legacy ledgers remain outside the
+structured views. No timetable change, publication or deployment.

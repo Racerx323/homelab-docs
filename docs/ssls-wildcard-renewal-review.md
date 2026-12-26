@@ -1,7 +1,7 @@
 # Renew the SSLs.com wildcard manually
 
-Use the manual order and reissue process for this renewal. Review by
-January 4 or at reissue if earlier. Keep ACME on the [watch list](#w-025-disposition).
+Aaron completed manual renewal on December 25. [Staging passed](#staged-renewal).
+Retirement is complete. Keep ACME on the [watch list](#w-025-disposition).
 The qualification questions below apply only if the provider launches it.
 
 ## Fleet renewal inventory
@@ -9,11 +9,15 @@ The qualification questions below apply only if the provider launches it.
 December 25. Apache key permissions on svmf were corrected from 0644
 to 0600. Prior local access cannot be ruled out. Generate a fresh key
 for the replacement. Verify a different public key from the old leaf
-before distribution. Reconcile every consumer before revoking the prior
+before distribution. The exposed generation is ineligible for recovery
+on every consumer. Keep serving installations under coordinated migration.
+Apache, six Webmin installations and the [Netdata Parent](../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-25-parent-rotation)
+along with Apprise and both Caddy nodes now serve the fresh generation.
+[Canonical promotion passed](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#canonical-promotion-verified). Aaron confirmed revocation of the prior
 certificate. Do not use the old key as the source for a new issuance.
 
-December 25. Review this inventory at reissue or January 4, whichever
-comes first. The current leaf expires January 19, 2027 at 17:59:59 CST.
+December 25. Review this inventory before the next renewal. The current leaf expires July 5, 2027 at 18:59:59 CDT.
+The previous leaf expires January 19, 2027 at 17:59:59 CST.
 Confirm old-leaf overlap before ordering. A shortened overlap requires
 a new rollout and recovery decision. Obtain the replacement leaf identity
 from the reviewed issuance record. Verify key match, SANs, chain and
@@ -26,10 +30,10 @@ as the renewal source.
 | [Apprise sidecar](../../homelab-notification/apprise-api/docs/CONFIGURATION.md#replace-the-apprise-sidecar-certificate) on J1-SVMF | /etc/apprise-sidecar/certs/current/fullchain.pem, apprise-backend on 8443 | Verify backend SNI and health from both proxies. Preserve the authenticated edge. |
 | [Netdata Parent](../../homelab-monitoring-observability/netdata/docs/OPERATIONS.md#verify-the-wildcard-handoff) on J1-SVMF | /etc/netdata/ssl/parent.pem, svmf on 19998 and 19999 | Verify dashboard upstream from both proxies and stream TLS and reconnection on all four Children. Review Child CA trust if issuer changes. |
 | [Caddy HA](../../homelab-server-configs/Caddy/docs/OPERATIONS.md#certificates) on j1-svpihole00 and j1-svpihole0 | /etc/caddy/current/tls/fullchain.pem in each immutable release | Check node names, proxy VIP, Pi-hole admin, Nautobot, uptime, Netdata and Apprise. Check local health separately. Require both W-024 timer results. |
-| [Webmin W-010 and W-015](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#next-action) on the same three hosts | /etc/webmin/miniserv.cert on each, port 10000 | Replace independently. Verify trusted LAN access, startup restrictions, disabled discovery and both families on each host. |
-| Additional Webmin onboarding | j2-svpi4mf currently self-signed, j2-svntp and j2-svntp1 currently HTTP | Qualify the first wildcard installation separately. Never delay existing consumer renewal for these three additions. |
+| [Webmin W-010 and W-015](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#next-action) on the same three hosts | /etc/webmin/fleet-tls/`<identity>`/leaf.pem on each, port 10000 | Replace independently. Verify trusted LAN access, startup restrictions, disabled discovery and both families on each host. |
+| [Additional Webmin installations](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-25-first-webmin-wildcard-installations) | j2-svntp, j2-svntp1 and j2-svpi4mf use managed HTTPS on 10000 | Include all three in every renewal. Preserve NTP permits and monitoring. |
 
-The fleet review covered eight Linux hosts. Three already have eight
+The fleet review covered eight Linux hosts. Six hosts now have eleven
 independent wildcard installations. Apache has two vhosts sharing one
 installation. The Pi 3 and Jetson have no identified wildcard endpoint.
 The SVMF Orb listener uses another leaf. Reconcile /etc/ssl/local.theama.co
@@ -43,8 +47,8 @@ Check new consumers and aliases against current inventory before reissue.
    Check the edge after each backend. Update Caddy serially, standby
    first, then the other proxy after acceptance. Change Webmin serially.
 3. Stop progression on identity, chain, access, continuity or health
-   failure. Recover the affected service with its previous trusted pair
-   under that operation's authority. Do not restore a revoked leaf.
+   failure. Use only the affected service's authorized recovery procedure.
+   Never restore an exposed key or a revoked leaf.
 4. Reconcile served identities, browser evidence, timers and outstanding
    old copies before retiring any recovery input. A compromised shared key
    requires coordinated replacement and revocation across all consumers.
@@ -135,7 +139,7 @@ on December 21 under the previous 30-day check. Aaron selected a
 [one-day release minimum](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#w-016-certificate-lifetime).
 Renewal remains independent while the leaf passes. Preserve the existing
 warning schedule. Confirm reissue and revocation overlap before renewal.
-Keep the January 4 review unless reissue occurs sooner.
+The December 25 reissue superseded the January 4 review.
 
 ## December 24 assessment
 
@@ -203,3 +207,59 @@ release notice, check for public instructions and an account-specific
 directory and binding procedure. Reopen qualification only with evidence
 of wildcard support for this plan. DNS access and any live trial remain
 separate decisions. Return changes to [AC-013](../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#service-handoffs).
+
+## Earlier December 25 issuance handoff
+
+Aaron confirmed the order is still pending renewal. The public leaf
+in protected storage matched the one served by Munin. Aaron owns manual
+renewal with a fresh key. Confirm the old leaf's validity through rollback
+before submitting an order that could revoke it. Keep the key and chain
+in separate candidate storage until every consumer can validate them.
+If overlap is uncertain, hold activation and resolve revocation timing.
+Do not overwrite the active secret to stage the candidate.
+
+## Staged renewal
+
+Aaron confirmed manual issuance with a fresh key and reported the old
+certificate remains valid until expiry or replacement. Its key was
+exposed and is excluded from restoration even while the leaf is valid.
+
+December 25. The two downloads contain the same leaf, expiring July 5,
+2027 at 23:59:59 UTC. Both bundles produced the same serving chain.
+The key matched the new leaf and differed from the active public key.
+With Aaron's approval the controller staged only CADDY_TLS_NEXT_CERT_PEM,
+CADDY_TLS_NEXT_CA_BUNDLE_PEM and CADDY_TLS_NEXT_PRIVATE_KEY_PEM in
+homelab-dev/prd_caddy. The first byte check stopped on private key line
+endings. Readback matched all PEM lines and passed the key, wildcard,
+trust and hostname checks for 13 names. No retry or active replacement.
+Docs retains sanitized wildcard-next-KKWZF6eU receipts until fleet closeout.
+
+December 25 closeout. All eleven installations passed and the three
+canonical values now supply the replacement. Aaron confirmed SSLs.com revocation of the January 19 leaf.
+[Retirement completed](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#wildcard-retirement-complete).
+Aaron confirmed deletion of the workstation downloads. Historical TLS
+files and the three NEXT entries were removed. Use fresh staging for
+each future renewal. Never restore the revoked generation.
+
+## Cutover and retirement
+
+December 25. [Fleet checks](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#renewal-baseline)
+cover the current installations. Preserve the three canonical names
+in the [Caddy manifest](../../homelab-server-configs/Caddy/manifests/deployment.yaml).
+Both Caddy and Webmin depend on them.
+
+1. Keep the active values available through staged deployment.
+   Verify recovery with the fresh key. Preserve previous copies only
+   as protected evidence. Stop if recovery cannot exclude the exposed key.
+2. Verify all eleven installations, both proxy checks after activation,
+   backend clients and application access. Promote the three validated
+   values together under the canonical names with controlled recovery.
+   Compare raw canonical JSON values with the exact submitted bytes.
+   Plain CLI output adds a newline. Verify key match, chain, serving
+   identity and existing consumers.
+3. At rollback closeout, reconcile old host copies, including the
+   legacy Lighttpd files, and confirm whether the old leaf needs
+   revocation. Get deletion authority before removing temporary NEXT
+   entries or recovery copies. Never delete the canonical names.
+   Replacing current values does not establish removal from history.
+   Verify retention separately. Obtain fresh authority for each retirement.

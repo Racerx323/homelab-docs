@@ -255,7 +255,7 @@ of intervening edits before restoring the prior configuration.
 The WSL personal skill directory, `~/.agents/skills`, contains
 `book-to-skill`, `change-control`, `clear-writing`, `code-registry-review`,
 `codebase-memory`,
-`harness-engineering`, `likec4-dsl`, `playwright-cli`, and
+`harness-engineering`, `likec4-dsl`, `performance-review`, `playwright-cli`, and
 `project-cleanup-audit`. The
 [Code Registry guide](../../personal-codex-skills/docs/code-registry-review.md)
 covers private exports and weekly reconciliation. The

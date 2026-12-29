@@ -246,272 +246,77 @@ next-action format. Corrected the owner entry and repeated the audit.
 
 ## December 24 afternoon review
 
-Reconciled the W-053 pilot disposition and linked W-059 from the
-[portfolio](../../portfolio/README.md). Updated the current position for
-the W-020 receipt disposition without reopening the historical search.
-The scheduler reported no degradation. Each of nine upcoming review
-times matched one enabled occurrence. The comparison checked timing
-only. No reminder changes were needed. No timed reviews were overdue.
-The 15 legacy records remain outside automated status reporting.
+These reviews record the December 24–25 decisions, failed observations and recovery. Resume from the [December 28 follow-up](#december-28-follow-up). The dated proposals below grant no authority.
+
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L247-L256)
 
 ## December 25 portfolio review
 
-At 09:35 CST the [portfolio](../../portfolio/README.md) still showed three
-overdue reviews. Aaron should check Nautobot W-033 protection first,
-then Notification W-034 and W-037 with Windows available, then the
-NTP W-018 comparison. Use retained evidence only. No job replay.
-
-Discord showed check-ins at 07:15, 07:20 and 09:00 CST. Only the first
-and last included project markers. SSH could not verify the scheduler
-host key. Notification W-028 must verify the trusted connection, match
-definitions, run history and receipts, and preserve uncertain records.
-No reminder changed. Check Netdata W-059 manually on December 28 at
-09:15 CST or the next waking catch-up. Check for an existing occurrence
-before scheduling anything.
-
-Removed the obsolete [proxy hold](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-24-proxy-acceptance)
-and distinguished the paused receiver trial from passive assessment.
-Corrected the [Nautobot pre-change hold](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#weekly-sender-readiness)
-and [W-020 disposition](../../portfolio/documentation-review.md).
-Separated retired Pi-hole staging from the next action. These record
-corrections change no installation or service acceptance.
-
-All ten views and seven reader tests passed. The audit covered 16
-structured records and listed 15 legacy records separately. Seven future
-reviews include one manual check. Eight retained reviews have no recorded
-deadline. No intervention or expiring observation window was listed.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L257-L283)
 
 ## December 25 follow-up
 
-The [portfolio](../../portfolio/README.md) links the three completed
-reviews, remaining evidence limits and W-068 correction. Notification
-matched and retired three check-ins and verified the W-059 occurrence.
-Monitoring W-060 owns the two resolver gaps and fleet review. Previous
-09:35 findings remain historical.
-
-All ten views passed with no overdue reviews or missing reminders.
-Seven portfolio tests, six Nautobot documentation tests and nine Discord
-tests passed. The workspace verifier covered 24 of 25 changed paths.
-Direct JSON comparison limited the omitted workload ledger changes to
-W-033. Local links, Markdown, Git whitespace and redacted secret checks
-passed. The mapped-owner audit found no Git metadata or coverage errors.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L284-L298)
 
 ## December 25 maintenance
 
-[Netdata W-060](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#w-060-rollout)
-covered five hosts. Both NTP reboots passed and the OBS-05 review moved
-to January 22. [Notification W-039](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-25-replacement-alert-gap)
-owns the excluded replacement alerts independently of W-036. The Kuma
-subjects passed. No changes to Munin routing.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L299-L306)
 
 ## December 25 delivery review
 
-[Monitoring W-047](../../../homelab-monitoring-observability/changes/2026-12-20-munin-contact-assurance/RESULT.md#w-047-delivery-acceptance)
-closed after Aaron confirmed both .50 tests on Pushover, Discord and email.
-[Notification W-039](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-039-confirmed-delivery)
-still needs SMTP isolation evidence or an explicit exception before
-W-034 can retire that listener. Do not repeat the tests.
-
-Corrected the [NTP readiness summary](../../../homelab-ntp/ntpsec/docs/PRODUCTION-READINESS.md#decision-and-next-action)
-against [W-024](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-024-execution).
-The January 22 review covers recurrence. Both postboot runs passed.
-The owner verified the replacement reminder and retired the December 31
-leap reminder. The December 31 Netdata memory review remains scheduled.
-No installation, recovery procedure or reminder changed in this review.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L307-L321)
 
 ## December 25 owner updates
 
-[W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-25-volume-and-weekly-scope)
-takes priority at the December 28 review. [Manual renewal](../../docs/ssls-wildcard-renewal-review.md#w-025-disposition)
-settles W-025. [W-033](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#current-next-action)
-matched the snapshot and eight historical trees. Later coverage remains open.
-[W-037](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-25-listener-and-receipt-review)
-closed. Keep both listeners pending separate decisions.
-[W-056](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#w-056-parent-access)
-keeps Cloud and dashboard access. [Static timing](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#static-correction-reassessment)
-is separate from reboots and [release notification qualification](../../../homelab-ntp/changes/2026-12-09-source-upgrades/RESULT.md#w-018-offline-qualification).
-The NTP offline suite required a local socket and passed outside the
-sandbox. No service changes or new schedules.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L322-L335)
 
 ## December 25 fleet follow-up
 
-The [renewal inventory](../../docs/ssls-wildcard-renewal-review.md#fleet-renewal-inventory)
-now includes all identified consumers. Apache remains direct.
-[W-033](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#current-next-action)
-separates current protection from December 2 recovery evidence.
-[W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#w-013-capacity-decision-and-manual-sync)
-prioritizes the existing subscription cap. The December 28 check carries
-the capacity review. No live credit or account action is assumed.
-[Notification](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-25-caller-reconciliation-and-separate-restrictions)
-keeps both ports pending independent acceptance. The [sender](../../../homelab-ntp/changes/2026-12-09-source-upgrades/PLAN.md#w-018-activation-proposal)
-and [static correction](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/PLAN.md#w-008-controlled-nmea-proposal)
-are independent proposals. No live mutation or account action.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L336-L349)
 
 ## December 25 implementation follow-up
 
-Keep every vault active. [W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-25-removal-assessment)
-owns measured billing after publication. Apache W-017 joins automated
-replacement after manual issuance. Nautobot W-033 classifies December 2
-as a disposal candidate. Caddy W-069 and NTP W-008 passed limited offline
-checks. Neither service changed.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L350-L357)
 
 ## December 25 publication review
 
-NTP a3b73a9 preserves the OBS-09 reader and a retrievable commissioning
-history. The .51 supervisor uses direct startup. The staged trial patch
-round-tripped offline. The trial requires an attended service interruption.
-Both proposed NTP scopes passed isolated paired credential tests. Use
-the staged Caddy publisher on A before replication to B. Installed
-credentials, routing and time services remain unchanged. No account
-savings are confirmed until the next completed scan.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L358-L367)
 
 ## December 25 afternoon reconciliation
 
-No overdue reviews. The live scheduler on svmf matched all seven future
-checks by task and time. All were enabled and unrun with distinct IDs.
-No reminder changed. Retention limits remain unknown for five checks.
-Review at the recorded times. W-028 retains any ownership question if
-the absent legacy test returns.
-
-[W-025](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-025-startup-parity)
-owns cold-start parity. The attended .51 offset check ended at zero.
-W-008 owns the longer observation decision. W-023 remains paused.
-[Notification](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md)
-closed W-037 receipts. W-045 blocks HTTP retirement independently of SMTP.
-[Server Configs](../../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/RESULT.md#server-configs-consolidation)
-has local reductions only. Keep every vault active and verify charged usage
-before relying on savings. W-011 continues with replacement prerequisites.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L368-L384)
 
 ## December 25 execution
 
-Apache on svmf now restricts the wildcard key to root. Verify fresh
-key issuance and approved overlap across the entire fleet. Netdata
-returned all nine workload state sets including explicit zeros.
-The Android source matches the proposed rule. DNS and device acceptance
-remain open. Recurring Nautobot TLS and NTP credential pairing passed
-local checks only. Keep both notification listeners until the owners
-verify migration and continuity. W-025 addresses .51 startup parity.
-W-008 has approval for two settled days after independent recovery and
-parity. Keep zero until admission. No account extension is available.
-Compare actual usage after publication and sync.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L385-L397)
 
 ## December 25 portfolio check
 
-The [sync schedule](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#manual-sync-schedule)
-records the provider blocks and Aaron’s December 26 retry window. Check
-the analyzed revisions and charged usage before counting savings.
-The switch interruption explains the ntpviz gap. Startup parity remains
-a separate NTP action. The Caddy repair run added a container capability,
-so it cannot close W-057. Keep the original isolation requirements.
-No overdue portfolio review surfaced. The December 28 checks remain due.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L398-L407)
 
 ## December 25 window and renewal review
 
-[NTP startup parity](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-025-production-parity)
-passed. The [W-008 candidate](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-integrated-recovery-qualification)
-has an admission cutoff outside the scheduled review list. Aaron must
-confirm incident authority and attend admission and recovery if proceeding.
-W-023 stays paused.
-
-[Issuance and staging](../../docs/ssls-wildcard-renewal-review.md#staged-renewal)
-and the [W-010 baseline](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#renewal-baseline)
-supersede the reissue instruction. W-011 can trace replacement inputs
-and recovery now. Keep the January 4 review and both W-024 checks open.
-The December 26 [manual sync](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#manual-sync-schedule)
-depends on provider eligibility and CI. No account savings verified here.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L408-L422)
 
 ## December 25 operational follow-up
 
-[W-008](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-december-25-activation)
-consumed the candidate. The acquisition deadline ended the trial.
-The automatic guard restored zero. The December 28 check-in was retired.
-[Recovery and retirement passed](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-recovery-and-retirement). No corrected days qualified.
-
-[Apache and Webmin](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-25-native-callback-checks)
-passed isolated checks. Production qualification remains open. Keep
-the existing certificate active pending a complete reviewed operation.
-[Netdata](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-25-evening-inventory)
-found no eligible patch delta. [Notification](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#evening-caller-and-handoff-checks)
-retains the two listener decisions and Android verifier handoff.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L423-L436)
 
 ## Evening validation
 
-Docs retains private fleet-evening-puhqbwma through owner review.
-Records 1, 3–6 and 8–9 cover local activation, sender, monitoring and
-restore tests, including the first container entrypoint error. Records
-11–16 cover native reads, package review and isolated callback checks.
-Records 51–56 cover sender regression, bridge attribution, staging
-inventory, Child trust and Webmin hostname tests. No deployed certificate,
-new sender secret, listener restriction or package installation followed.
-The [Webmin correction](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#webmin-admission-correction)
-is local. Workstation qualification does not grant production acceptance.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L437-L448)
 
 ## December 25 evening portfolio review
 
-At 19:31 CST all ten Home Lab vaults reported ready. GitHub main and
-successful validation matched Server Configs 5edf312 and Personal Codex
-Skills ee917f1. Server Configs also passed CodeQL. Registry histories
-still led with e259f0a and 06452d7 respectively. Neither target appeared
-in the returned histories. No charged usage or savings verified.
-
-Aaron owns the [conditional manual sync](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#manual-sync-schedule).
-December 26 at 13:55 CST is an eligibility opportunity. Check analyzed
-commits and provider availability first. Skip current vaults. A delay
-reduces the time for a second update before December 29. Keep the
-December 28 check-in. No separate reminder was scheduled for eligibility.
-
-W-011 reconciled the [mobile decision](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#w-045-default-lan),
-[trial correction](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008-network-reach)
-and [recovery scope](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-25-production-recovery)
-in the index. The new Webmin installations do not block renewal.
-The audit covered 16 structured ledgers and native review dates.
-A separate check of the 15 legacy records found no additional overdue
-review. Seven scheduled reviews show verified reminders in owner records.
-Five have unknown evidence deadlines. Check promptly if missed.
-No scheduler readback or service change during this review.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L449-L472)
 
 ## December 25 trial and capacity review
 
-W-011. Corrected [Foundation W-007 and W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md)
-against the [Netdata decision](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/WORK.md#current-position)
-and [renewal inventory](../../docs/ssls-wildcard-renewal-review.md#fleet-renewal-inventory).
-Both proxies are enrolled. Further hosts need individual review. Keep
-the three new Webmin enrollments separate from existing service renewal.
-
-At 20:16 CST the sealed W-008B observer returned 111 reports, PPS reach
-377 and no hold or alarm. NTP retains the private fleet-advance-sEIFpdCv
-readback through trial retirement. Preserve alert delivery. Registry
-returned ten ready vaults with unchanged versions and update times.
-Charged usage remains unverified. Use the existing conditional retry
-and December 28 review. Eight upcoming entries include one intervention.
-No overdue or missing reminder entry surfaced. Reminder status comes
-from owner records. No scheduler change or service mutation.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L473-L489)
 
 ## December 25 late portfolio review
 
-W-011. [Trial recovery](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#w-008b-early-recovery)
-supersedes the console instruction. The failed measurement remains.
-All seven scheduled Apprise check-in times matched the portfolio, with
-seven of 100 slots used and no W-008B definition. Private scheduler
-readback stays with Docs in fleet-advance-sEIFpdCv through review.
-Five reviews have unknown evidence deadlines. Check promptly if missed.
-
-[Foundation](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/WORK.md#next-action)
-reports six Webmin deployments, Apache and Netdata on the fresh leaf.
-Preserve the .51 read-only restriction and confirm theme token invalidation.
-The Apprise sidecar and Caddy pair still require independent qualification
-and serial activation. W-024 returns both timer results after renewal.
-Separate [security acceptance](../../../personal-codex-skills/changes/2026-12-15-engineering-methodology/WORK.md#next-action)
-also needs disposition and authorized rescan.
-
-The two priority Registry histories still led with e259f0a and 06452d7.
-[Published reductions](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-25-published-delta)
-are not charged usage. Check eligibility December 26 at 13:55 CST and
-actual usage before December 29. No manual sync or provider change.
-The Netdata memory review must separate the December 25 Parent restart.
-No overdue review or attendance requirement surfaced across 16 tracked
-records and the native dates. Fifteen legacy ledgers remain outside the
-structured views. No timetable change, publication or deployment.
+[Original record](https://github.com/Racerx323/homelab-docs/blob/d90580b64eb6bde48b42a0734b092f7fcb014e0d/changes/2026-12-19-engineering-portfolio/RESULT.md#L490-L515)
 
 ## December 26 pause handoff
 
@@ -584,3 +389,70 @@ restricted receipts through their recorded review triggers. Docs retains
 private fleet-advance-sEIFpdCv publication checks through the next
 portfolio review. No live operation, resend or publication follows
 from this handoff.
+
+## December 28 portfolio review
+
+W-011, 16:59 CST. The reader found 16 standardized records, 15 legacy
+records and no audit errors. Three of the [six scheduled reviews](#reviews-and-custody)
+are overdue. Retention limits are unknown. Recover evidence promptly,
+record gaps and avoid replay. A missed review does not establish job failure.
+
+| Due CST | Owner and return evidence |
+| --- | --- |
+| 07:15 | [Registry W-005 and W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action). The reviewer checks the completed scan and exact revisions. Aaron checks charges and continuity before December 29. The December 26 retry time has passed. |
+| 09:15 | Aaron checks [Netdata W-059](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/WORK.md#next-action) for the WSL user journal, SSH agent, five results and pending state. Check waking catch-up if missed. |
+| 10:15 | Aaron checks [Notification W-035 and W-038](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/WORK.md#next-action) for both journals, timers, pending state and due receipts. Follow an active sender within its one-hour limit. |
+
+No pending decision, attendance window or reminder gap surfaced in the
+structured views. Notification W-028 owns delivery checks and retirement
+of verified unchanged reminders. This records review did not establish
+scheduler execution, recipient receipt, provider usage or host state.
+The December 31 and January reviews remain scheduled in the owner records.
+
+The [December 26 holds and parallel work](#open-work-and-resume-conditions)
+still apply. Keep .51 administration read-only pending token disposition.
+Docs and Webmin can trace the rebuild now. Caddy can qualify W-069 and
+W-070 separately. Nautobot can seek the original controller archive.
+A new NTP trial decision and a security rescan remain separate from this review.
+
+## December 28 follow-up
+
+This supersedes the earlier overdue list. [Registry W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-28-follow-up)
+failed capacity. Confirm account continuity before December 29.
+[W-059](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-28-follow-up)
+and [W-035 and W-038](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-28-follow-up)
+passed. W-028 retired the three completed reminders. The review owners
+retain private portfolio-dec28-p6YfgihJ readbacks through acceptance
+and separate disposal approval.
+
+[Webmin W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-28-follow-up)
+confirmed mapping and listener removal. W-011 traced the startup guard
+and corrected the recovery instructions. Verify replacement recovery
+and renewal scope before relying on six-host coverage. Keep external
+IPv4 denial and NAT trust open. [W-069](../../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/RESULT.md#december-28-follow-up)
+passed isolated checks only. [W-008B](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#december-28-follow-up)
+remains retired. [Security W-015](../../../personal-codex-skills/changes/2026-12-15-engineering-methodology/RESULT.md#december-28-follow-up)
+retains scanner verification.
+
+## December 28 evening review
+
+W-011, 19:29 CST. The [follow-up](#december-28-follow-up) stands.
+The audit found 11 projects in progress, one blocked, four resolved
+and 15 legacy records outside those totals. No overdue review, attendance
+window, reminder gap or structured decision appeared. [Notification W-028](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-28-follow-up)
+verified the three remaining definitions. Aaron owns the December 31
+Netdata, January 6 Nautobot and January 22 NTP reviews. Retention limits
+remain unknown for Netdata and NTP. Retrieve evidence promptly if missed.
+
+- P0. [Registry W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#server-configs-lifecycle-review)
+  has no measured credit for local reductions. Aaron needs the cutoff
+  and processing window before December 29. Preserve all ten vaults.
+- Corrected the index to point to [Caddy W-016 and W-017](../../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/WORK.md#next-action).
+  Paired proof and replacement inventory can proceed independently of
+  Registry accounting. Selector retirement still needs recovery evidence.
+- [Webmin W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-28-follow-up)
+  distinguishes three-host staged renewal from six-host installation.
+  Keep access acceptance separate from the disposable rebuild check.
+
+This review used owner records. No live state, new authority or human
+receipt was inferred.

@@ -2,11 +2,9 @@
 
 ## Current position
 
-December 26 CST. [Pause handoff](RESULT.md#december-26-pause-handoff).
-All seven repositories reached verified main revisions. The previous
-wildcard is retired. The December 28 trial attendance and January 4
-certificate reminder are cancelled. Six independent reviews remain.
-Keep .51 Webmin read-only and both alert listeners available.
+December 28, 19:29 CST. [W-011 evening review](RESULT.md#december-28-evening-review).
+All three scheduled reviews were performed. Registry capacity failed.
+Keep .51 read-only and both notification listeners available.
 
 ## Previous position
 
@@ -66,11 +64,10 @@ W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#we
 
 ## Next action
 
-W-011. Docs and Webmin should trace a replacement host from the managed
-profile through startup, renewal and recovery using the [review queue](../../portfolio/documentation-review.md).
-Verify that no path depends on retired MiniServ files. Aaron should
-check Registry eligibility December 26 at 13:55 CST before any retry.
-Keep historical records intact.
+W-011. Docs and Webmin should test replacement recovery without retired
+files and verify how staged renewal covers all six hosts. In parallel,
+Aaron should confirm the [Registry cutoff and processing time](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action)
+before December 29.
 
 ## Tasks and findings
 
@@ -86,7 +83,7 @@ Keep historical records intact.
 | W-008 | AC-006 | Resolved | Skills to install and verify guidance, templates and audit checks. [Evidence](RESULT.md#ledger-and-documentation-review). |
 | W-009 | AC-006 | Resolved | Service owners to normalize active records and preserve historical evidence. [Evidence](RESULT.md#ledger-and-documentation-review). |
 | W-010 | AC-007 | Resolved | Docs to verify six read-only portfolio views and invalid input handling. [Evidence](RESULT.md#ledger-and-documentation-review). |
-| W-011 | AC-008 | In progress | Docs to establish the risk-ordered review with ownership and evidence. [Evidence](RESULT.md#ledger-and-documentation-review). |
+| W-011 | AC-008 | In progress | Docs to establish the risk-ordered review with ownership and evidence. [Evidence](RESULT.md#ledger-and-documentation-review) and [December 28 review](RESULT.md#december-28-portfolio-review). |
 | W-012 | AC-008 | Resolved | Docs and Skills to confirm status accuracy, discovery and behavior. [Evidence](RESULT.md#ledger-and-documentation-review). |
 | W-013 | AC-009 | Resolved | Integrated workflow review. Docs owns [review and disposition](RESULT.md#intake-and-lifecycle). |
 | W-014 | AC-009 | Resolved | Universal intake. Skills owns [review and disposition](RESULT.md#intake-and-lifecycle). |
@@ -111,7 +108,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-26",
+  "last_reconciled": "2026-12-28",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

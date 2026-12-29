@@ -165,14 +165,14 @@ monitoring repository owns the [Kuma operations guide](https://github.com/Racerx
 
 ### MCP discovery
 
-The December 20 Ubuntu configuration includes these registrations.
+The December 29 Ubuntu configuration includes these registrations.
 Use the active client’s tool list to check availability for the task.
 Plugin-managed tools can also appear in a session.
 
 | Task | Registered servers |
 | --- | --- |
 | Code navigation and context | `vexp`, `codebase-memory`, `serena`, `headroom` |
-| Architecture and version control | `likec4`, `GitKraken` |
+| Architecture, version control and findings | `likec4`, `GitKraken`, `coderegistry` |
 | Documentation and browser work | `context7`, `firecrawl`, `playwright` |
 | Sites, notes and mail | `divi`, `evernote`, `proton_mail` |
 | Read-only monitoring | `netdata` — [Cloud MCP, Doppler helper and dashboard fallback](../../homelab-monitoring-observability/netdata/docs/CODEX_MCP.md) |
@@ -195,7 +195,14 @@ then Codebase Memory for unresolved questions about callers, dependencies, or
 architecture. Match the indexed repository’s absolute root and check freshness
 before relying on its graph. After explicit indexing from a parent session,
 check each target’s `index_status.watch` for registration and scan state.
-Use Serena for targeted symbol work.
+Use Serena for targeted symbol work. Skip repeat searches when the answer
+is already in hand. For named files, configuration or literal matches, use
+the owning checkout directly.
+
+Keep `/.local-evidence/` and `/.local-workspaces/` in the workspace
+`.vexpignore`. If a search returns a receipt or temporary copy, check
+the owning source, refresh the index and verify exclusions. An empty
+workspace result cannot establish that a component has no consumers.
 
 For cross-checkout verification, collect reviewed paths from each owner
 including new files. Pass them to vexp `verify_done` through its `files`

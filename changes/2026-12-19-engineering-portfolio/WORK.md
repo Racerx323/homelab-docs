@@ -2,9 +2,11 @@
 
 ## Current position
 
-December 28, 19:29 CST. [W-011 evening review](RESULT.md#december-28-evening-review).
-All three scheduled reviews were performed. Registry capacity failed.
-Keep .51 read-only and both notification listeners available.
+December 29. [W-011 recovery review](RESULT.md#december-29-recovery-review) returned local proof. Access and live acceptance remain open.
+
+December 29, 11:06 CST. [W-011 review](RESULT.md#december-29-review).
+Registry continuity is unconfirmed. Keep .51 read-only and both notification
+listeners available. The next scheduled review is Netdata on December 31.
 
 ## Previous position
 
@@ -64,10 +66,9 @@ W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#we
 
 ## Next action
 
-W-011. Docs and Webmin should test replacement recovery without retired
-files and verify how staged renewal covers all six hosts. In parallel,
-Aaron should confirm the [Registry cutoff and processing time](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action)
-before December 29.
+W-011. Webmin and Network should verify routed external IPv4 denial. [SVMF isolation is active](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-svmf-webmin-isolation). Keep managed renewal acceptance with the next authorized wave. Aaron can
+check [Registry continuity](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action)
+independently today.
 
 ## Tasks and findings
 
@@ -108,7 +109,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-28",
+  "last_reconciled": "2026-12-29",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

@@ -456,3 +456,33 @@ remain unknown for Netdata and NTP. Retrieve evidence promptly if missed.
 
 This review used owner records. No live state, new authority or human
 receipt was inferred.
+
+## December 29 review
+
+W-011, 11:06 CST. Eleven projects in progress, one blocked, four resolved.
+The audit also lists 15 legacy ledgers outside those counts. No scheduled
+review is overdue. The [Registry W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-29-continuity-check)
+pre-cutoff check is overdue outside the calendar. W-005 still lacks full
+exports and revision evidence. Security W-015 needs dispositions and
+separate rescan authority.
+
+Restored two decisions to the portfolio view. [Webmin W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-28-follow-up)
+needs a workload trust decision and a routed external IPv4 denial.
+Test recovery without retired files independently. Three-host staging
+leaves six-host renewal unproven. [NTP W-008](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#december-28-follow-up)
+needs a decision on a new attended baseline. No replay. Caddy W-016
+paired checks and W-017 installation inventory can proceed separately.
+
+Reconciled [Netdata W-060](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#resolver-alert-tuning).
+The [three retained reminders](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-28-follow-up)
+still match the upcoming reviews. No attendance or reminder gap appeared.
+Netdata and NTP retention limits remain unknown. Review promptly if missed.
+This records review changed no service, schedule or acceptance criterion.
+
+## December 29 recovery review
+
+W-011. [Webmin W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-29-managed-renewal)
+returned local managed renewal and recovery proof on six profiles.
+Keep the .51 access decision separate. [Caddy W-017](../../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/RESULT.md#w-017-replacement-inventory)
+mapped replacement dependencies. [Nautobot](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#fresh-observation-interval)
+needs a fresh observed interval. No live change or pilot start.

@@ -2,10 +2,27 @@
 
 ## Current position
 
+[W-011 conversion review](RESULT.md#december-29-ledger-conversion).
+All registered projects now report status. The Nautobot roadmap owns
+the updater and membership work. The Registry check remains overdue.
+
+[December 29 evening review](RESULT.md#december-29-evening-review).
+Registry continuity remains overdue. Nautobot can select a consumer independently.
+
+[December 29 operating decisions](RESULT.md#december-29-operating-decisions) settle the NTP and Nautobot questions. [Gateway review and inventory comparison](RESULT.md#december-29-gateway-and-inventory) complete.
+
+[December 29 workstream follow-up](RESULT.md#december-29-workstream-follow-up). No immediate NTP or Nautobot pilot. Keep the December 31 review.
+
+[December 29 afternoon review](RESULT.md#december-29-afternoon-review).
+Registry continuity remains overdue. Webmin HTTPS replaced the exception.
+Aaron released the .51 Webmin administration hold.
+
+## Earlier December 29 reviews
+
 December 29. [W-011 recovery review](RESULT.md#december-29-recovery-review) returned local proof. Access and live acceptance remain open.
 
 December 29, 11:06 CST. [W-011 review](RESULT.md#december-29-review).
-Registry continuity is unconfirmed. Keep .51 read-only and both notification
+Registry continuity is unconfirmed. Keep both notification
 listeners available. The next scheduled review is Netdata on December 31.
 
 ## Previous position
@@ -66,9 +83,8 @@ W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#we
 
 ## Next action
 
-W-011. Webmin and Network should verify routed external IPv4 denial. [SVMF isolation is active](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-svmf-webmin-isolation). Keep managed renewal acceptance with the next authorized wave. Aaron can
-check [Registry continuity](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action)
-independently today.
+W-011. Aaron should check [Registry continuity](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action) now. Recheck VLAN 200 isolation on policy change. [SVMF isolation is active](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-svmf-webmin-isolation). Keep managed renewal acceptance with the next authorized wave.
+Docs can [trace fresh Webmin installation](../../portfolio/documentation-review.md#next-review) independently.
 
 ## Tasks and findings
 

@@ -159,6 +159,9 @@ def read(text, owner, today):
     return dict(data, step=step)
 
 
+NAUTOBOT = "homelab-server-configs/Nautobot/docs/ROADMAP.md"
+
+
 def report(root, view, today, now=None):
     index = root / "homelab-docs/portfolio/README.md"
     errors, legacy, seen, rows = [], [], set(), []
@@ -184,17 +187,22 @@ def report(root, view, today, now=None):
             continue
         if owner == heading:
             paths.update(base.glob("*/WORK.md"))
+        if owner == "homelab-server-configs":
+            paths.add(root / NAUTOBOT)
         for line in links.splitlines():
             if not line.strip():
                 continue
             match = re.fullmatch(r"- \[[^\]]+\]\(([^)]+)\)", line)
             prefix = "../" if owner == "homelab-docs" else f"../../{owner}/"
-            if not match or not re.fullmatch(
+            if owner == "homelab-server-configs" and match and match[1] == "../../" + NAUTOBOT:
+                path = root / NAUTOBOT
+            elif not match or not re.fullmatch(
                 re.escape(prefix) + r"changes/[a-z0-9][a-z0-9._-]*/WORK\.md", match[1]
             ):
                 errors.append(f"{owner}: invalid ledger link")
                 continue
-            path = base / Path(match[1]).parent.name / "WORK.md"
+            else:
+                path = base / Path(match[1]).parent.name / "WORK.md"
             if path in indexed:
                 errors.append(f"{owner}: repeated ledger")
             indexed.add(path)
@@ -212,7 +220,9 @@ def report(root, view, today, now=None):
             record = read(path.read_text(), path.parts[-4], today)
             if record is None:
                 legacy.append(label)
-                continue
+                raise ValueError("missing portfolio summary and disposition")
+            if path == root / NAUTOBOT and record["project"] != "nautobot":
+                raise ValueError("wrong Nautobot project ID")
             name = record["owner"] + "/" + record["project"]
             if name in seen:
                 raise ValueError("duplicate project ID")
@@ -233,7 +243,6 @@ def report(root, view, today, now=None):
     # Native service owners retain their own roadmaps and acceptance criteria.
     for owner, name, suffix in (
         ("homelab-ntp", "ntp-readiness", "ntpsec/docs/PRODUCTION-READINESS.md"),
-        ("homelab-server-configs", "nautobot", "Nautobot/docs/ROADMAP.md"),
     ):
         if owner not in owners:
             continue

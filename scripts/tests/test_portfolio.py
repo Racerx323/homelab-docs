@@ -66,6 +66,26 @@ class Portfolio(unittest.TestCase):
         self.assertTrue(list(rows([moved], "overdue", now.date(), now)))
         self.assertTrue(list(rows([moved], "upcoming", now.date(), now)))
 
+    def test_nautobot_is_a_full_project(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            index = root / "homelab-docs/portfolio/README.md"
+            index.parent.mkdir(parents=True)
+            header = "## Change records by owner\n### homelab-server-configs\n"
+            path = root / reader["NAUTOBOT"]
+            path.parent.mkdir(parents=True)
+            path.write_text(self.ledger(owner="homelab-server-configs", project="nautobot"))
+            index.write_text(header)
+            self.assertTrue(reader["report"](root, "audit", today)["errors"])
+            index.write_text(header + "- [Nautobot](../../" + reader["NAUTOBOT"] + ")\n")
+            for view in ("status", "next", "blocked", "decisions", "overdue"):
+                result = reader["report"](root, view, today)
+                self.assertFalse(result["errors"])
+                self.assertEqual([row["project"] for row in result["records"]],
+                                 ["homelab-server-configs/nautobot"])
+            path.write_text("## Portfolio reviews\n\n```json\n[]\n```\n")
+            self.assertTrue(reader["report"](root, "audit", today)["errors"])
+
     def test_native_review(self):
         with TemporaryDirectory() as d:
             root = Path(d)
@@ -133,6 +153,11 @@ class Portfolio(unittest.TestCase):
                 self.assertEqual(len(result["records"]), int(view != "audit"))
             self.assertEqual(path.read_text(), self.ledger())
             self.assertFalse(reader["report"](root, "overdue", date(2026, 12, 18))["records"])
+            path.write_text("# Undispositioned")
+            gap = reader["report"](root, "audit", today)
+            self.assertEqual(gap["legacy"], [str(path.relative_to(root))])
+            self.assertTrue(gap["errors"])
+            path.write_text(self.ledger())
             index.write_text("")
             self.assertTrue(reader["report"](root, "audit", today)["errors"])
 

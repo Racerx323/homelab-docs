@@ -486,3 +486,96 @@ returned local managed renewal and recovery proof on six profiles.
 Keep the .51 access decision separate. [Caddy W-017](../../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/RESULT.md#w-017-replacement-inventory)
 mapped replacement dependencies. [Nautobot](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#fresh-observation-interval)
 needs a fresh observed interval. No live change or pilot start.
+
+## December 29 afternoon review
+
+W-011. The audit found 11 projects in progress, one blocked and five
+resolved. The [cleanup skill](../../../personal-codex-skills/changes/2026-11-27-project-cleanup-audit/WORK.md#current-position)
+now has a summary, leaving 14 legacy ledgers outside those counts.
+[Registry W-013](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action)
+remains overdue outside the scheduled views. Aaron owns the account check.
+
+Reconciled [Registry W-009](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-29-webmin-transport-review)
+against the HTTPS replacement. [SVMF isolation](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-svmf-webmin-isolation)
+leaves a boot or network change recheck. Webmin and Network still need
+routed external IPv4 denial. Keep .51 read-only. The sole listed decision
+is [NTP W-008](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#december-28-follow-up).
+
+No overdue scheduled review, attendance window or reminder gap surfaced.
+The three upcoming reviews match the retained reminder record. Netdata
+and NTP still lack firm retention deadlines. No live checks or changes.
+
+## December 29 workstream follow-up
+
+W-011. [NTP](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/WORK.md#december-29-test-reassessment)
+recommends keeping zero. [Nautobot](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#duration-review)
+retains the week for expansion. Neither needs an immediate new test.
+[Netdata](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-29-interim-memory-and-patch-review)
+has mixed candidates. Preserve the December 31 review.
+
+[Proxy roles](../../../homelab-server-configs/changes/2026-12-19-caddy-workflow-modernization/RESULT.md#december-29-replacement-comparison)
+matched. [Webmin](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-29-foundation-readback)
+still needs an external source. [Apprise](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-access-boundaries)
+keeps client access passwordless. Verify origin before trusting translated
+traffic. [Registry](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-29-individual-reconciliation)
+sample review does not establish billing or scan completeness.
+
+## December 29 operating decisions
+
+Aaron retained [zero NTP correction](../../../homelab-ntp/changes/2026-12-13-serial-shm-trial/PLAN.md#current-decision)
+and deferred [Nautobot expansion review](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#duration-review).
+One independently verified scheduled cycle with trends, workload and
+recovery evidence replaces the fixed week. No current expansion decision.
+Keep [Netdata versions aligned](../../../homelab-monitoring-observability/netdata/docs/OPERATIONS.md#attended-patch-upgrades)
+unless a specific reviewed need justifies divergence.
+
+[Webmin](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-29-routed-check-and-mail-readiness)
+needs a routed client that can reach the canonical TLS name. The phone
+could not resolve it. [Android and browser routes](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-browser-qualification)
+passed isolated forwarding. Actual application and network acceptance
+remain open. Keep both listeners. No deployment or DNS publication.
+
+## December 29 gateway and inventory
+
+[Foundation W-015](../../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-29-gateway-review)
+verified the gateway rule for VLAN 200. No laptop check remains.
+[Nautobot W-006](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#first-authority-transfer)
+now prioritizes server inventory reconciliation. Semaphore stays deferred.
+
+## December 29 evening review
+
+W-011. The audit found 11 projects in progress, one blocked, five resolved
+and 14 legacy ledgers. No scheduled review was overdue. The three upcoming
+checks match the [retained reminder record](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-28-follow-up).
+Netdata and NTP retention deadlines remain unknown. Aaron still owns the
+overdue [Registry account check](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action).
+
+Updated [Nautobot W-006](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#first-authority-transfer)
+to reflect verified synthetic removal and matching memberships. Select a
+consumer before seeking cutover approval. Updated the [Docs queue](../../portfolio/documentation-review.md#next-review)
+to reuse Webmin recovery evidence. No live checks or changes.
+
+W-011 correction. The initial review omitted [Nautobot W-042](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#w-042-recovery-sequence). Linked it from the portfolio and corrected the Notification handoff. Release selection for rehearsal is complete. Production approval remains separate.
+
+## December 29 ledger conversion
+
+W-011. Reviewed the fourteen previously unclassified records against
+their later dispositions. Preserved plans, historical failures, IDs and
+receipts. [Owner index](../../portfolio/README.md#change-records-by-owner).
+
+| Disposition | Owners and remaining work |
+| --- | --- |
+| Resolved | Workstation tools, Kuma installation, Pi 3 Munin registration, Apache and component moves. Caddy cleanup returned the dormant pair to W-061 and rebuild work to modernization W-014 and W-017. |
+| Active follow-up | Monitoring W-005 checks delivery on the next route change. Kuma APT W-006 owns camera compatibility. Notification W-008 verifies automatic pin reconciliation on the next real upgrade. |
+| Active tools | Book-to-Skill, Codebase Memory, Harness Engineering, LikeC4 DSL and Playwright CLI retain accepted installations and event-based maintenance. |
+| Nautobot | The reader previously loaded only its review dates. The [roadmap](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#next-action) now participates directly. W-043 retains the rotation occurrence. W-042 and W-006 advance independently until cutover. |
+
+The audit now covers 32 projects without unclassified records. No
+schedule changed. These are administrative dispositions only.
+
+The reader now fails validation on an undispositioned record. Eight
+tests and all ten views passed. The verification helper omitted the
+extensionless reader, which the direct suite exercised. W-042 returned
+[isolated restore acceptance](../../../homelab-server-configs/Nautobot/HISTORY.md#december-29-isolated-restore)
+and [local Job and recovery proof](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#december-29-dispatch-and-recovery).
+Its production migration remains open.

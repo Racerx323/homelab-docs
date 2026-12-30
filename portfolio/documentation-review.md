@@ -15,12 +15,11 @@ changes. Do not require a fleet audit before unrelated deployments.
 
 ## Next review
 
-Docs and Webmin should trace a fresh managed HTTPS installation, startup
-guard, later renewal and recovery against the
-[retired credentials](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#wildcard-retirement-complete).
-Verify that the managed path works without legacy MiniServ files or
-the previous NEXT values. Record reproducible evidence or return each
-gap to the installer owner. Preserve the .51 read-only restriction.
+Docs and Webmin should trace fresh installation from current inputs
+through the startup guard without the [retired credentials](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#wildcard-retirement-complete).
+Reuse the [six local recovery checks and first installation regression](../../homelab-server-configs/changes/2026-12-20-pihole-foundation/RESULT.md#december-29-managed-renewal).
+Return any missing installation steps to Webmin. Verify the controller
+with the operator at the next authorized renewal.
 
 ## Review loop
 

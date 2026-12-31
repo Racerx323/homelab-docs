@@ -2,6 +2,12 @@
 
 ## Current position
 
+December 30 CST. [W-011 review](RESULT.md#december-30-evening-review).
+Registry continuity remains overdue. Nautobot 3.3.2 is serving.
+Protection and Netdata backfill both need review on December 31.
+
+## December 29 position
+
 [W-011 conversion review](RESULT.md#december-29-ledger-conversion).
 All registered projects now report status. The Nautobot roadmap owns
 the updater and membership work. The Registry check remains overdue.
@@ -83,7 +89,12 @@ W-021 closed the MCP inventory gap. Docs added the [Webmin handoff](RESULT.md#we
 
 ## Next action
 
-W-011. Aaron should check [Registry continuity](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action) now. Recheck VLAN 200 isolation on policy change. [SVMF isolation is active](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-svmf-webmin-isolation). Keep managed renewal acceptance with the next authorized wave.
+W-011. Aaron should check [Registry continuity](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/WORK.md#next-action) now.
+On December 31 Aaron should resume [Nautobot at 07:15 and Netdata at 18:15 CST](RESULT.md#december-30-portfolio-review).
+
+## Independent actions
+
+Recheck VLAN 200 isolation on policy change. [SVMF isolation is active](../../../homelab-notification/changes/2026-12-19-fleet-notification-security/RESULT.md#december-29-svmf-webmin-isolation). Keep managed renewal acceptance with the next authorized wave.
 Docs can [trace fresh Webmin installation](../../portfolio/documentation-review.md#next-review) independently.
 
 ## Tasks and findings
@@ -125,7 +136,7 @@ authority carries forward from a dated record.
   "project": "engineering-portfolio",
   "owner": "homelab-docs",
   "status": "in-progress",
-  "last_reconciled": "2026-12-29",
+  "last_reconciled": "2026-12-30",
   "next_action": "W-011",
   "blocked_by": [],
   "decisions": [],

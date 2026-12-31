@@ -1,5 +1,43 @@
 # Portfolio reconciliation results
 
+## December 30 evening review
+
+W-011. The 32 records now include 19 in progress, 12 resolved and one
+blocked. [Kuma W-006](../../../homelab-monitoring-observability/changes/2026-11-25-kuma-apt-updates/RESULT.md#december-30-camera-removal)
+closed the package question. No timed review is overdue. Registry
+continuity remains overdue outside the timed queue. The December 31
+review windows below still apply.
+
+[W-018](../../../homelab-ntp/changes/2026-12-09-source-upgrades/RESULT.md#december-30-https-cutover)
+now has a manual January 4 review at 10:05 CST. Retention is unknown.
+Keep .50 held. [Nautobot W-031](../../../homelab-server-configs/changes/2026-12-19-caddy-notification-integration/RESULT.md#paired-activation)
+has a staged identity and a live edge. Corrected the registry and
+roadmap without accepting the sender. Preserve the current queue and
+transport until client delivery and recovery pass. No live actions,
+reminder changes, cleanup or publication.
+
+## December 30 portfolio review
+
+W-011. Of 32 records, 20 are in progress, 11 resolved and one blocked.
+No timed review is overdue. The [Registry account check](../../../personal-codex-skills/changes/2026-12-15-code-registry-review/RESULT.md#december-30-continuity-check)
+is overdue outside the timed queue. Methodology W-015 still needs
+dispositions and separate rescan authority. Its December 30 evidence
+covers local failure reporting.
+
+Corrected the predecessor claim in the portfolio. [Nautobot W-042](../../../homelab-server-configs/Nautobot/docs/ROADMAP.md#december-30-production-upgrade)
+reports transient HTTPS 503 responses followed by verified recovery.
+Aaron should review the backup, independent snapshot and freshness on
+December 31 at 07:15 CST, before January 1 at 03:20. Preserve the
+checkpoint until isolated restore acceptance, both release inputs through
+archive verification and staging pending separate retirement approval.
+
+At 18:15 CST on December 31, check [Netdata backfill](../../../homelab-monitoring-observability/changes/2026-12-14-netdata/RESULT.md#december-30-stream-recovery)
+before interpreting the memory trend. Route restoration did not settle
+persistent recovery. Review retained data promptly if missed. Both
+check-ins have saved occurrences. Verify delivery and reconcile unchanged
+definitions with Notification W-028 after review. Netdata and January 22
+NTP retention limits remain unknown. No operation or delivery requested.
+
 ## Inventory
 
 December 19, 2026. The initial scan found 24 change ledgers across the
